@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin · INDIGENE</title>
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js">
+<link rel="modulepreload" href="./supabase-js.mjs">
 <link rel="modulepreload" href="./auth.js">
 <style>
   :root{--bg:#0b0706; --char:#120b09; --line:rgba(255,122,26,0.18); --ember:#ff7a1a; --hot:#ffb066; --deep:#d9480f; --text:#f6e9db; --dim:#a89888; --ok:#7ddc8a; --bad:#ff7a6a;}
@@ -132,6 +130,12 @@
   </nav>
 
   <section class="pane" data-pane="students">
+  <h2>Monetization</h2>
+  <div class="card" id="mon-card">
+    <div id="mon-state" class="sub">Loading...</div>
+    <button class="btn" id="mon-btn" type="button" disabled style="margin-top:10px; width:100%;">...</button>
+  </div>
+
   <h2>Unlock a student</h2>
   <div class="card">
     <input type="email" id="em" placeholder="Student email" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -238,11 +242,9 @@ Keep each HTML file under 900 KB. Do not use localStorage or Firebase inside it.
 </div>
 
 <script type="module">
-  import { auth, db, watchAuthState, loginWithGoogle, logout } from "./auth.js";
-  import { doc, getDoc, setDoc, deleteDoc, getDocs, collection, serverTimestamp }
-    from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+  import { auth, db, watchAuthState, loginWithGoogle, logout, doc, getDoc, setDoc, deleteDoc, getDocs, collection, serverTimestamp } from "./auth.js";
 
-  // Must match the email in firestore.rules
+  // Must match the admin account (the database decides who is really admin)
   const ADMIN_EMAIL = "omololaoluwatola@gmail.com";
   const GROUPS = [
     { key: "100-1", label: "100 level · 1st semester" },
@@ -996,16 +998,38 @@ Keep each HTML file under 900 KB. Do not use localStorage or Firebase inside it.
   try { const t = sessionStorage.getItem("indigene_admin_tab"); if (t) showTab(t); } catch (e) {}
 
   buildChecks();
+  // Monetization master switch: config/settings.monetizationActive (ON = free students get locked out of CBTs and past questions)
+  let monOn = false, monArm = null;
+  function paintMon(known) {
+    $("mon-state").innerHTML = known ? "Monetization is <b>" + (monOn ? "ON" : "OFF") + "</b>. " + (monOn ? "Free students are locked out of CBTs and past questions. Premium students are open." : "Everything is open to everyone.") : "Could not read the setting. Check your internet.";
+    $("mon-btn").textContent = monOn ? "Turn OFF (open to everyone)" : "Turn ON (lock for free students)";
+    $("mon-btn").disabled = !known;
+  }
+  async function loadMon() {
+    try { const s = await getDoc(doc(db, "config", "settings")); monOn = !!(s.exists() && s.data().monetizationActive === true); paintMon(true); }
+    catch (e) { paintMon(false); }
+  }
+  $("mon-btn").addEventListener("click", async () => {
+    const b = $("mon-btn");
+    if (!monArm) { // first tap asks to confirm
+      monArm = setTimeout(() => { monArm = null; paintMon(true); }, 4000);
+      b.textContent = "Tap again to turn " + (monOn ? "OFF" : "ON"); return;
+    }
+    clearTimeout(monArm); monArm = null; b.disabled = true;
+    try { await setDoc(doc(db, "config", "settings"), { monetizationActive: !monOn }, { merge: true }); monOn = !monOn; paintMon(true); say("Monetization is now " + (monOn ? "ON" : "OFF") + ". Students see it within a minute.", true); }
+    catch (e) { paintMon(true); say("Could not change it. Check your internet and try again.", false); }
+  });
+
   let started = false;
   watchAuthState(user => {
-    if (!user) { started = false; return gate("Sign in with the admin Google account.", "Sign in with Google", async () => { try { await loginWithGoogle(); } catch (e) {} }); }
+    if (!user) { started = false; return gate("Sign in with the admin Google account.", "Sign in with Google", async () => { try { await loginWithGoogle("/admin.html"); } catch (e) {} }); }
     const ok = (user.email || "").toLowerCase() === ADMIN_EMAIL && user.emailVerified;
     if (!ok) {
       return gate("This account is not the admin: " + (user.email || "") + ". Log out and sign in with the admin Google account.", "Log out", () => logout());
     }
     $("gate").hidden = true; $("panel").hidden = false;
     $("who-am-i").textContent = user.email;
-    if (!started) { started = true; loadAll(); }
+    if (!started) { started = true; loadAll(); loadMon(); }
   });
 </script>
 </body>

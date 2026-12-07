@@ -2,9 +2,7 @@
 <html lang="en">
 <head>
 <script src="/protect.js"></script>
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js">
+<link rel="modulepreload" href="./supabase-js.mjs">
 <link rel="modulepreload" href="./auth.js">
 <script>
   // Instant auth pre-check: if this browser was previously logged in, render normally.
@@ -365,8 +363,7 @@ try{Promise.all([document.fonts.load('900 1em "Big Shoulders Display"'),document
 <body>
 <div id="off-bar" role="status">Offline. Your saved CBTs and PDFs still work.</div>
 <script type="module">
-  import { auth, db, watchAuthState, getUserProfile, hasProfile, syncIdentity, logout } from "./auth.js";
-  import { doc, getDoc, updateDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+  import { auth, db, watchAuthState, getUserProfile, hasProfile, syncIdentity, logout, doc, getDoc, updateDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp } from "./auth.js";
   function identKey(uid) { return "indigene_ident3_" + uid; }
 
   // Name + level for the mock WhatsApp message. Read once from the profile, then cached on this device.

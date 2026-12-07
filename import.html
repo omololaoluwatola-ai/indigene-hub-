@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Import - INDIGENE</title>
+<meta name="theme-color" content="#07050a">
+<style>
+  body{margin:0; background:#07050a; color:#e8dccb; font-family:system-ui,sans-serif; padding:24px 16px; line-height:1.5;}
+  h1{font-size:1.6rem; margin:0 0 4px; color:#ffb020;} .sub{color:#9a8c7c; margin-bottom:20px;}
+  .wrap{max-width:520px; margin:0 auto;} .card{margin:0 0 14px; padding:16px; border:1px solid #3a2416; border-radius:10px; background:#120b09;}
+  button{width:100%; min-height:48px; border:0; border-radius:10px; font-size:1.05rem; font-weight:700; color:#fff; background:linear-gradient(135deg,#ff7a1a,#8a2c0c); margin-top:10px;}
+  button:disabled{opacity:.5} input[type=file]{width:100%; margin-top:10px; color:#e8dccb;}
+  #log div{padding:6px 0; border-bottom:1px solid #2a1a10; font-size:.95rem;} .ok{color:#7ddc8a} .bad{color:#ff6b5c}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>INDIGENE import</h1>
+  <div class="sub">Admin only. Loads the backup file into Supabase. Safe to run again: anything already there is skipped, never overwritten.</div>
+  <div class="card">
+    <div id="who">Checking your login...</div>
+    <input id="file" type="file" accept=".json,application/json" disabled />
+    <button id="check" disabled>1. Check the file</button>
+    <button id="go" disabled>2. Import now</button>
+  </div>
+  <div class="card" id="logbox" style="display:none"><div id="log"></div></div>
+</div>
+
+<script type="module">
+  import { supabase } from "./supa.js";
+  import { watchAuthState } from "./auth.js";
+  import { planImport } from "./import-core.js";
+
+  const $ = (id) => document.getElementById(id);
+  const say = (t, c) => { const d = document.createElement("div"); d.className = c || ""; d.textContent = t; $("log").appendChild(d); $("logbox").style.display = ""; };
+  let plan = null;
+
+  watchAuthState((u) => {
+    if (!u) { $("who").innerHTML = 'Not signed in. <a style="color:#ffb020" href="login.html">Log in with the admin email</a>, then come back here.'; return; }
+    $("who").textContent = "Signed in as " + u.email; $("file").disabled = false;
+  });
+  $("file").onchange = () => { $("check").disabled = !$("file").files.length; $("go").disabled = true; plan = null; };
+
+  $("check").onclick = async () => {
+    $("log").innerHTML = "";
+    try {
+      const backup = JSON.parse(await $("file").files[0].text());
+      plan = planImport(backup);
+      for (const [k, v] of Object.entries(plan.summary)) say(k + ": " + v);
+      say("Total: " + plan.rows.length + " records ready", "ok"); $("go").disabled = plan.rows.length === 0;
+    } catch (e) { say("That file could not be read: " + e.message, "bad"); }
+  };
+
+  $("go").onclick = async () => {
+    if (!plan) return;
+    $("go").disabled = true; $("check").disabled = true;
+    // send in pieces (by size) so big exam pages do not make one request too large
+    const chunks = []; let cur = [], size = 0;
+    for (const r of plan.rows) { const n = JSON.stringify(r).length; if (cur.length && (size + n > 1.5e6 || cur.length >= 100)) { chunks.push(cur); cur = []; size = 0; } cur.push(r); size += n; }
+    if (cur.length) chunks.push(cur);
+    let sent = 0, failed = 0;
+    for (let i = 0; i < chunks.length; i++) {
+      const { error } = await supabase.from("docs").upsert(chunks[i], { onConflict: "collection,id", ignoreDuplicates: true });
+      if (error) { failed += chunks[i].length; say("Part " + (i + 1) + " failed: " + error.message, "bad"); }
+      else { sent += chunks[i].length; }
+      $("who").textContent = "Importing... " + Math.round(((i + 1) / chunks.length) * 100) + "%";
+    }
+    say("Finished. Sent " + sent + " records" + (failed ? ", " + failed + " failed (run it again)" : "") + ".", failed ? "bad" : "ok");
+    $("who").textContent = "Done."; $("check").disabled = false;
+  };
+</script>
+</body>
+</html>
