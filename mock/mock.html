@@ -6,9 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0706">
 <title>Exam Mock · INDIGENE</title>
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js">
+<link rel="modulepreload" href="../supabase-js.mjs">
 <link rel="modulepreload" href="../auth.js">
 <style>
   :root{--bg:#0b0706; --char:#120b09; --line:rgba(255,122,26,0.18); --ember:#ff7a1a; --hot:#ffb066; --deep:#d9480f; --text:#f6e9db; --dim:#a89888; --ok:#7ddc8a; --bad:#ff7a6a;}
@@ -93,9 +91,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="module">
-  import { auth, db, watchAuthState, getUserProfile } from "../auth.js";
-  import { doc, getDoc, setDoc, getDocs, deleteDoc, collection, serverTimestamp, onSnapshot }
-    from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+  import { auth, db, watchAuthState, getUserProfile, doc, getDoc, setDoc, getDocs, deleteDoc, collection, serverTimestamp, onSnapshot } from "../auth.js";
 
   const LABEL = { "100-1": "100 level · 1st semester", "100-2": "100 level · 2nd semester", "200-1": "200 level · 1st semester", "200-2": "200 level · 2nd semester" };
   const WINDOW_MS = 3 * 60 * 60 * 1000;
