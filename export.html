@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backup - INDIGENE</title>
+<meta name="theme-color" content="#07050a">
+<style>
+  body{margin:0; background:#07050a; color:#e8dccb; font-family:system-ui,sans-serif; padding:24px 16px; line-height:1.5;}
+  h1{font-size:1.6rem; margin:0 0 4px; color:#ffb020;} .sub{color:#9a8c7c; margin-bottom:20px;}
+  .card{max-width:520px; margin:0 auto 14px; padding:16px; border:1px solid #3a2416; border-radius:10px; background:#120b09;}
+  button{width:100%; min-height:48px; border:0; border-radius:10px; font-size:1.05rem; font-weight:700; color:#fff; background:linear-gradient(135deg,#ff7a1a,#8a2c0c); margin-top:10px;}
+  button:disabled{opacity:.5}
+  #log div{padding:6px 0; border-bottom:1px solid #2a1a10; font-size:.95rem;} .ok{color:#7ddc8a} .bad{color:#ff6b5c}
+  .wrap{max-width:520px; margin:0 auto;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>INDIGENE backup</h1>
+  <div class="sub">Admin only. Saves everything from the old database into one file.</div>
+  <div class="card">
+    <div id="who">Checking your login...</div>
+    <button id="go" disabled>Download backup file</button>
+    <button id="google" style="display:none">Sign in with Google</button>
+  </div>
+  <div class="card" id="logbox" style="display:none"><div id="log"></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  const ADMIN_EMAIL = "omololaoluwatola@gmail.com";
+  const app = initializeApp({
+    apiKey: "AIzaSyA7PzG9dzoGdp_eoNWVGpQIld_evqHOMls", authDomain: "indigene-hub.firebaseapp.com", projectId: "indigene-hub",
+    storageBucket: "indigene-hub.firebasestorage.app", messagingSenderId: "839726253668", appId: "1:839726253668:web:b2ec508edb5c73f14a8171",
+  });
+  const auth = getAuth(app), db = getFirestore(app);
+  const $ = (id) => document.getElementById(id);
+  const COLLECTIONS = ["users", "premiumUnlocks", "mockUnlocks", "mockResults", "mockAttempts", "mockAnswers", "mockPages", "mockIndex", "mockSwitches", "config", "payments"];
+
+  // Firestore values -> plain JSON (dates become {__t: milliseconds})
+  function toPlain(v) {
+    if (v === null || typeof v !== "object") return v;
+    if (typeof v.toMillis === "function") return { __t: v.toMillis() };
+    if (Array.isArray(v)) return v.map(toPlain);
+    const o = {}; for (const k of Object.keys(v)) o[k] = toPlain(v[k]); return o;
+  }
+
+  onAuthStateChanged(auth, (u) => {
+    if (!u) { $("who").textContent = "Not signed in."; $("google").style.display = ""; $("go").disabled = true; return; }
+    $("google").style.display = "none";
+    if ((u.email || "").toLowerCase() !== ADMIN_EMAIL || !u.emailVerified) { $("who").textContent = "This account is not the admin: " + u.email; $("go").disabled = true; return; }
+    $("who").textContent = "Signed in as " + u.email; $("go").disabled = false;
+  });
+  $("google").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => { $("who").textContent = "Sign-in failed: " + (e.code || e.message); });
+
+  $("go").onclick = async () => {
+    $("go").disabled = true; $("logbox").style.display = ""; $("log").innerHTML = "";
+    const say = (t, c) => { const d = document.createElement("div"); d.className = c || ""; d.textContent = t; $("log").appendChild(d); };
+    const out = { exportedAt: Date.now(), collections: {} };
+    for (const name of COLLECTIONS) {
+      try {
+        const snap = await getDocs(collection(db, name));
+        const bucket = {}; snap.forEach((d) => { bucket[d.id] = toPlain(d.data()); });
+        out.collections[name] = bucket; say(name + ": " + snap.size + " saved", "ok");
+      } catch (e) { say(name + ": NOT saved (" + (e.code || e.message) + ")", "bad"); }
+    }
+    const blob = new Blob([JSON.stringify(out)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "indigene-firebase-backup.json"; document.body.appendChild(a); a.click(); a.remove();
+    say("Done. Check your Downloads for indigene-firebase-backup.json", "ok");
+    $("go").disabled = false;
+  };
+</script>
+</body>
+</html>
