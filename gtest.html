@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google test</title>
+<style>body{background:#111;color:#eee;font:16px/1.5 system-ui;padding:16px}button{font-size:18px;padding:14px 18px;margin:8px 0;width:100%}pre{white-space:pre-wrap;word-break:break-all;background:#1c1c1c;padding:10px;border-radius:8px}</style>
+</head><body>
+<h3>Google sign-in test</h3>
+<button id="go">1. Start Google sign-in</button>
+<button id="out">2. Sign out here</button>
+<pre id="log">loading...</pre>
+<script type="module">
+import { supabase } from "./supa.js";
+const log = document.getElementById("log"); const L = [];
+const say = (s) => { L.push(s); log.textContent = L.join("\n"); };
+const h = location.hash || "", q = location.search || "";
+say("hash has access_token: " + /access_token=/.test(h));
+say("hash has error: " + (/error/.test(h) ? decodeURIComponent(h.replace(/access_token=[^&]*/g, "")).slice(0, 300) : "no"));
+say("query has code: " + /[?&]code=/.test(q));
+say("query has error: " + (/error/.test(q) ? decodeURIComponent(q).slice(0, 300) : "no"));
+supabase.auth.onAuthStateChange((ev, s) => { say("event: " + ev + " / session: " + (s ? "YES " + (s.user.email || "") : "none")); });
+setTimeout(async () => {
+  try { const { data, error } = await supabase.auth.getSession();
+    say("getSession: " + (data && data.session ? "YES " + data.session.user.email : "none") + (error ? " ERR " + error.message : ""));
+    say("providers: " + (data && data.session ? (data.session.user.app_metadata.providers || []).join(",") : "-"));
+  } catch (e) { say("getSession crashed: " + e.message); }
+}, 1500);
+document.getElementById("go").onclick = () => supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/gtest.html" } });
+document.getElementById("out").onclick = async () => { await supabase.auth.signOut(); say("signed out"); };
+</script></body></html>
