@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lock check</title>
+<style>body{background:#111;color:#eee;font:16px/1.5 system-ui;padding:16px}pre{white-space:pre-wrap;word-break:break-all;background:#1c1c1c;padding:10px;border-radius:8px}</style>
+</head><body>
+<h3>Lock check (read only)</h3>
+<pre id="log">loading... wait 8 seconds</pre>
+<script type="module">
+const log = document.getElementById("log"); const L = [];
+const say = (s) => { L.push(s); log.textContent = L.join("\n"); };
+const ls = (k) => { try { return localStorage.getItem(k); } catch (e) { return "ERR"; } };
+try {
+  const A = await import("./auth.js");
+  const P = await import("./premium.js");
+  say("page time: " + new Date().toISOString());
+  say("saved monetization (before): " + ls("indigene_monetization_active"));
+  say("saved trial until: " + ls("indigene_trial_until"));
+  say("saved premium copy: " + ls("indigene_premium_ent"));
+  const user = await P.waitForUser();
+  say("logged in as: " + (user ? user.email : "NOBODY"));
+  try {
+    const s = await A.getDoc(A.doc(A.db, "config", "settings"));
+    say("config read: exists=" + s.exists() + " fromCache=" + s.metadata.fromCache + " data=" + JSON.stringify(s.exists() ? s.data() : null));
+  } catch (e) { say("config read FAILED: " + (e.code || "") + " " + e.message); }
+  await new Promise((r) => setTimeout(r, 3500));
+  say("saved monetization (after): " + ls("indigene_monetization_active"));
+  say("isMonetizationActive(): " + (await P.isMonetizationActive()));
+  const st = await P.getPremiumState();
+  say("premium state: " + JSON.stringify(st));
+  say("checkPremiumAccess(): " + JSON.stringify(await P.checkPremiumAccess()));
+  say("service worker cache names: " + (await caches.keys()).join(", "));
+} catch (e) { say("ERROR: " + (e && e.message)); }
+</script>
+</body></html>
