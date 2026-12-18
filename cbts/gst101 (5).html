@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/protect.js"></script>
+<script src="/history.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INDIGENE — GST 101 Use of English CBT</title>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8MQXCOH4G8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8MQXCOH4G8');
+</script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://indigene-console.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120a07; --bg2:#1a0f0a; --card:#1c110b; --line:#4a2a17;
+  --fire:#ff6a1a; --fire2:#d4400f; --gold:#ffb347; --text:#f3e7dc; --mute:#b49a88;
+  --ok:#2ecc71; --okbg:rgba(46,204,113,.12); --bad:#ff4d4d; --badbg:rgba(255,77,77,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(ellipse at 50% -10%,#3a1a0b 0%,var(--bg) 55%) fixed;
+  color:var(--text);font-family:'Exo 2',system-ui,sans-serif;min-height:100vh;
+  padding:20px 16px 40px;line-height:1.5;
+}
+#app{max-width:720px;margin:0 auto}
+h1.brand{font-family:'Orbitron',sans-serif;font-weight:900;color:var(--fire);text-align:center;
+  letter-spacing:.08em;font-size:2.1rem;margin:8px 0 6px;text-shadow:0 0 18px rgba(255,106,26,.35)}
+.sub{font-family:'Orbitron',sans-serif;text-align:center;color:var(--mute);font-size:.9rem;letter-spacing:.06em;margin:0 0 20px}
+.panel{background:linear-gradient(180deg,var(--card),#150c08);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+.panel h2{font-family:'Orbitron',sans-serif;color:var(--gold);text-align:center;font-size:1.35rem;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.run{background:#150c08;border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;color:var(--text);
+  font-family:'Exo 2',sans-serif;font-size:1.05rem;font-weight:600;cursor:pointer;transition:.15s}
+.run .n{display:block;font-family:'Orbitron',sans-serif;font-weight:700;color:var(--gold);font-size:1.5rem;margin-bottom:2px}
+.run.sel{background:linear-gradient(135deg,var(--fire),var(--fire2));border-color:var(--gold);box-shadow:0 0 16px rgba(255,106,26,.35)}
+.run.sel .n{color:#fff}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;margin-top:18px;cursor:pointer;
+  background:linear-gradient(135deg,var(--fire),var(--fire2));color:#fff;font-family:'Exo 2',sans-serif;font-weight:700;
+  font-size:1.15rem;letter-spacing:.03em;box-shadow:0 8px 22px rgba(255,106,26,.28)}
+.btn:active{transform:scale(.99)}
+.btn.ghost{background:#150c08;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.foot{color:var(--mute);text-align:center;font-size:.92rem;margin-top:16px}
+.chaps{margin-top:14px;display:none}
+.chaps.show{display:block}
+.chaps .tools{display:flex;gap:8px;margin-bottom:8px}
+.chaps .tools button{flex:1;background:#150c08;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:8px;font-family:inherit;font-weight:600;cursor:pointer}
+.chap{display:flex;align-items:center;gap:10px;background:#150c08;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.chap.on{border-color:var(--gold);background:#24140c}
+.chap .box{width:26px;height:26px;height:20px;border-radius:6px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#000}
+.chap.on .box{background:var(--gold);border-color:var(--gold)}
+.chap .nm{flex:1;font-size:.98rem}
+.chap .ct{color:var(--gold);font-family:'Orbitron',sans-serif;font-size:.85rem}
+
+/* progress + sections */
+.secs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px 4px}
+.sec{border:1px solid var(--line);background:#150c08;color:var(--text);border-radius:20px;padding:5px 11px;font-size:.82rem;cursor:pointer;font-family:inherit}
+.sec.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+details.cres{border:1px solid var(--line);background:#150c08;border-radius:14px;margin-top:10px}
+details.cres>summary{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+details.cres>summary::-webkit-details-marker{display:none}
+.cres .sr,.revise .sr{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
+.cres .sr{padding:8px 14px;border-top:1px solid var(--line)}
+.revise{border:1px solid var(--bad);background:var(--badbg);border-radius:14px;padding:12px 14px;margin-top:14px}
+.revise .sr{padding:6px 0}
+
+/* quiz */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.92rem;color:var(--mute);margin-bottom:8px}
+.top .sc{font-family:'Orbitron',sans-serif;font-size:.85rem}
+.top .sc b.g{color:var(--ok)} .top .sc b.r{color:var(--bad)}
+.bar{height:6px;background:#2a170d;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fire),var(--gold));transition:width .25s}
+.chtag{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:3px 10px;margin-bottom:10px}
+.q{font-size:1.15rem;font-weight:600;margin:0 0 14px;white-space:pre-wrap}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#150c08;border:1.5px solid var(--line);
+  color:var(--text);border-radius:14px;padding:13px 14px;margin-bottom:10px;font-family:inherit;font-size:1.02rem;cursor:pointer}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:#2a170d;color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.85rem}
+.opt:not(.locked):hover{border-color:var(--fire)}
+.opt.locked{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.correct .l{background:var(--ok);color:#001a0a}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .l{background:var(--bad);color:#2a0000}
+.fb{border:1px solid var(--line);border-left:4px solid var(--gold);background:#1a0f0a;border-radius:12px;padding:12px 14px;margin-top:6px}
+.fb .v{font-weight:700;margin-bottom:6px}
+.fb .v.ok{color:var(--ok)} .fb .v.no{color:var(--bad)}
+.fb .trap{display:inline-block;background:var(--fire);color:#fff;font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.fb .ex{margin:0 0 8px}
+.fb .hk{color:var(--gold);font-weight:600}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{flex:1;border:1px solid var(--line);background:#150c08;color:var(--text);border-radius:12px;padding:13px 8px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.nav button.primary{background:linear-gradient(135deg,var(--fire),var(--fire2));border:0;color:#fff}
+.nav button:disabled{opacity:.35;cursor:default}
+
+/* map */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.show{display:flex}
+.ov .box{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:16px}
+.ov h3{font-family:'Orbitron',sans-serif;color:var(--gold);margin:0 0 10px;font-size:1.05rem}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.map button{height:38px;border-radius:8px;border:1px solid var(--line);background:#150c08;color:var(--mute);font-family:inherit;font-weight:600;cursor:pointer;font-size:.82rem}
+.map button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.map button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.map button.cur{outline:2px solid var(--gold)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute);margin:10px 0}
+
+/* result */
+.big{font-family:'Orbitron',sans-serif;font-size:3rem;color:var(--gold);text-align:center;margin:6px 0}
+.stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:8px;color:var(--mute)}
+.stats b{color:var(--text)}
+.msg{text-align:center;color:var(--text);margin:8px 0 6px}
+.rv{border:1px solid var(--line);background:#150c08;border-radius:14px;padding:12px 14px;margin-top:12px}
+.rv .rq{font-weight:600;margin-bottom:6px}
+.rv .you{color:var(--bad)} .rv .cor{color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2a170d;border:1px solid var(--gold);color:var(--text);padding:10px 16px;border-radius:12px;font-size:.95rem;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+@media (max-width:420px){.q{font-size:1.08rem}h1.brand{font-size:1.8rem}}
+/* ===== NSC207 timed-run additions ===== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.modes button{background:#150c08;border:1px solid var(--line);border-radius:14px;padding:12px 8px;color:var(--text);font-family:inherit;font-weight:700;font-size:.98rem;cursor:pointer}
+.modes button small{display:block;font-weight:500;color:var(--mute);font-size:.75rem}
+.modes button.sel{background:linear-gradient(135deg,var(--fire),var(--fire2));border-color:var(--gold);box-shadow:0 0 14px rgba(255,106,26,.3)}
+.modes button.sel small{color:#ffe6d2}
+.tools2{display:flex;gap:8px;margin:4px 0 10px}
+.tools2 button{flex:1;background:#150c08;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:9px;font-family:inherit;font-weight:600;cursor:pointer}
+.mrow{display:flex;align-items:center;gap:10px;background:#150c08;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.mrow.g{background:#24140c;border-color:var(--fire)}
+.mrow.t{margin-left:12px}
+.mrow.s{margin-left:26px;padding:8px 10px;font-size:.93rem}
+.mrow.on{border-color:var(--gold)}
+.mrow .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#000}
+.mrow .box.on{background:var(--gold);border-color:var(--gold)}
+.mrow .nm{flex:1;line-height:1.3}
+.mrow .ct{color:var(--gold);font-family:'Orbitron',sans-serif;font-size:.7rem;white-space:nowrap;text-align:right}
+.mrow .chev{color:var(--mute);width:14px;text-align:center}
+.sumline{text-align:center;color:var(--gold);font-family:'Orbitron',sans-serif;font-size:.95rem;margin:12px 0 0}
+.resume{border:1px solid var(--gold);background:#24140c;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.resume b{color:var(--gold)}
+.resume .rb{display:flex;gap:8px;margin-top:8px}
+.resume .rb button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#150c08;color:var(--text);font-family:inherit;font-weight:700;cursor:pointer}
+.resume .rb button.p{background:linear-gradient(135deg,var(--fire),var(--fire2));border:0;color:#fff}
+.clock{font-family:'Orbitron',sans-serif;font-weight:700;color:var(--gold);font-size:1.05rem}
+.clock.low{color:var(--bad)}
+.top2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;color:var(--mute);margin-bottom:8px}
+.opt.picked{border-color:var(--gold);background:#2a170d}
+.opt.picked .l{background:var(--gold);color:#000}
+.tbar{display:flex;gap:8px;margin-top:10px}
+.tbar button{flex:1;border:1px solid var(--line);background:#150c08;color:var(--text);border-radius:12px;padding:11px 8px;font-family:inherit;font-weight:700;cursor:pointer}
+.tbar button.fl.on{border-color:var(--gold);color:var(--gold);background:#2a170d}
+.warnb{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#3a1a0b;border:1.5px solid var(--fire);color:var(--text);padding:10px 18px;border-radius:12px;font-weight:700;z-index:60;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.warnb.show{display:block}
+.map button.ans{background:rgba(255,179,71,.15);border-color:var(--gold);color:var(--gold)}
+.map button.flg{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.pass{color:var(--ok)} .fail{color:var(--bad)} .na{color:var(--mute)}
+.topicres{border:1px solid var(--line);background:#150c08;border-radius:14px;margin-top:10px}
+.topicres>summary{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+.topicres>summary::-webkit-details-marker{display:none}
+.topicres .sr{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:8px 14px;border-top:1px solid var(--line)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.filters button{border:1px solid var(--line);background:#150c08;color:var(--text);border-radius:20px;padding:6px 12px;font-family:inherit;font-size:.85rem;cursor:pointer}
+.filters button.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.rvc{border:1px solid var(--line);background:#150c08;border-radius:14px;padding:12px 14px;margin-top:12px}
+.rvc .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--mute);margin-bottom:6px}
+.rvc .meta span{border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.rvc .rq{font-weight:600;margin-bottom:8px}
+.ro{padding:6px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;font-size:.95rem}
+.ro.c{border-color:var(--ok);background:var(--okbg)}
+.ro.w{border-color:var(--bad);background:var(--badbg)}
+.dt{margin-top:8px}
+.dt .h{color:var(--gold);font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:.04em;margin:10px 0 3px}
+.dt p{margin:0 0 4px;font-size:.95rem}
+.dt .xc{border:1px dashed var(--fire);border-radius:10px;padding:8px 10px;margin-top:4px}
+.dt .xc em{color:var(--fire);font-style:normal;font-weight:700}
+@media (max-width:420px){.mrow .ct{font-size:.62rem}}
+
+.tmr{display:flex;align-items:center;gap:10px;margin-top:16px}
+.tbtn{flex:none;border:1px solid var(--gold);background:#2a170d;color:var(--gold);border-radius:20px;padding:7px 14px;font-family:'Orbitron',sans-serif;font-size:.74rem;font-weight:700;cursor:pointer}
+.tbtn.off{border-color:var(--line);background:#150c08;color:var(--mute)}
+.tmr span{font-size:.78rem;color:var(--mute);line-height:1.3}
+
+/* ===== fixes: red bar, review, times ===== */
+.redbar{position:fixed;left:0;right:0;top:0;z-index:80;display:none;text-align:center;background:linear-gradient(90deg,#8a0000,#e00000,#8a0000);color:#fff;font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:.08em;font-size:.82rem;padding:10px 10px;box-shadow:0 6px 22px rgba(255,0,0,.55);border-bottom:2px solid #ff8a8a}
+.redbar.show{display:block}
+.redbar.big{font-size:1.05rem;padding:20px 10px;animation:rbp .7s infinite alternate}
+.redbar.one{animation:rbp .35s infinite alternate}
+@keyframes rbp{from{filter:brightness(.85)}to{filter:brightness(1.4)}}
+body.hasbar{padding-top:66px}
+.run small{display:block;font-family:'Exo 2',sans-serif;font-weight:500;color:var(--mute);font-size:.72rem;margin-top:2px}
+.run.sel small{color:#ffe6d2}
+.chap .ct{text-align:right;font-size:.7rem;line-height:1.3}
+.opt em.you{margin-left:auto;font-style:normal;font-size:.68rem;color:var(--gold);white-space:nowrap;font-family:'Orbitron',sans-serif}
+.clock.pass{color:var(--ok)} .clock.fail{color:var(--bad)} .clock.na{color:var(--mute)}
+#rvf{margin:0 0 10px}
+
+#qfig{margin:0}
+#qfig .qimg{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff;margin:0 0 4px;cursor:zoom-in}
+#qfig .cap{font-size:.8rem;color:var(--mute);margin:0 0 4px;text-align:center}
+#qfig .tapnote{font-size:.75rem;color:var(--mute);margin:0 0 12px;text-align:center}
+.iov{position:fixed;inset:0;background:#000;z-index:80;display:none;flex-direction:column}
+.iov.show{display:flex}
+.iov .bar2{display:flex;gap:8px;padding:10px;background:#120a07;border-bottom:1px solid var(--line)}
+.iov .bar2 button{flex:1;border:1px solid var(--line);background:#150c08;color:var(--text);border-radius:10px;padding:10px;font-family:inherit;font-weight:700;font-size:1rem}
+.iov .scr{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#fff}
+.iov .scr img{display:block;width:100%;height:auto;max-width:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1 class="brand">INDIGENE</h1>
+  <p class="sub" id="subtitle">GST 101 — Use of English CBT</p>
+
+  <!-- SETUP -->
+  <div class="panel" id="setup">
+    <div id="resume"></div>
+    <h2>Choose Your Run</h2>
+    <div class="grid" id="runs"></div>
+    <div class="tmr" style="margin:12px 0 0"><button id="timerBtn" class="tbtn">⏱ Timer: ON</button><span id="timerNote"></span></div>
+    <div class="chaps" id="chaps"><div id="chapList"></div></div>
+    <button class="btn" id="startBtn">START QUIZ</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="panel hidden" id="quiz">
+    <div class="top2"><span id="qpos">Q 1 / 1</span><span class="clock" id="clock">00:00</span></div>
+    <div class="filters hidden" id="rvf"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <span class="chtag" id="chtag"></span>
+    <p class="q" id="qtext"></p>
+    <div id="qfig"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <div class="nav">
+      <button id="prev">◀ Prev</button>
+      <button id="mapBtn">Map</button>
+      <button id="next" class="primary">Next ▶</button>
+    </div>
+    <div class="tbar"><button class="fl" id="flagBtn">🚩 Flag</button></div>
+    <button class="btn ghost" id="finishBtn" style="margin-top:12px;padding:12px">Finish &amp; see score</button>
+  </div>
+
+  <!-- RESULT / REVIEW -->
+  <div class="panel hidden" id="result"></div>
+  <div class="panel hidden" id="review"></div>
+</div>
+
+<div class="warnb" id="warn"></div>
+<div class="redbar" id="redbar"></div>
+<div class="ov" id="ov"><div class="box">
+  <h3>Question Map</h3>
+  <div class="leg" id="leg"><span>🟧 answered</span><span>🟥 flagged</span><span>⬛ unanswered</span></div>
+  <div class="map" id="map"></div>
+  <button class="btn ghost" id="closeMap" style="margin-top:14px;padding:12px">Close</button>
+</div></div>
+<div class="ov" id="cov"><div class="box">
+  <h3>Finish the run?</h3>
+  <p id="cmsg" style="margin:0 0 6px"></p>
+  <button class="btn" id="cYes" style="padding:13px">Finish now</button>
+  <button class="btn ghost" id="cNo" style="padding:13px">Go back</button>
+</div></div>
+<div class="iov" id="iov"><div class="bar2"><button id="zOut">Zoom −</button><button id="zIn">Zoom +</button><button id="zClose">Close</button></div><div class="scr" id="iscr"><img id="iimg" alt="Figure"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = {"groups":[{"t":"Course outline: Chapters 1 to 13","topics":[{"id":"1","t":"Chapter 1: Introduction to the Course and Note-Taking","subs":[{"id":"1.1","t":"1.1 What Is Language?","q":[["Who defined language in 1921 as a method of communicating ideas, emotions and desires by voluntarily produced symbols?",["Chomsky","Saussure","Halliday","Sapir"],3,0,10,"Sapir (1921) is the scholar the book quotes.","","Voluntary symbols = Sapir.",[],"",0,"",0],["Language is fundamentally a system of:",["Numbers","Sounds","Gestures only","Pictures"],1,0,10,"Organs of speech produce the sounds that make communication possible.","","Language = sounds.",[],"",0,"",0],["Besides speech, communication can also happen through:",["Sign or body language","Printing only","Music only","Silence only"],0,0,10,"The book notes sign and body language also communicate.","","Signs also communicate.",[],"",0,"",0]]},{"id":"1.2","t":"1.2 What Is English?","q":[["The beginning of English is traced to about:",["400 A.D.","1740 A.D.","1789 A.D.","1066 A.D."],0,0,10,"Germanic tribes migrated to England then.","","English begins 400 A.D.",[],"",0,"",0],["Which tribes migrated to England and used Anglo-Saxon?",["Celts and Picts","Angles and Saxons","Normans and Vikings","Romans and Greeks"],1,0,10,"The area they controlled was called Angle-isc-land.","","Angles + Saxons.",[],"",0,"",0],["Old English is a blend of Germanic and which language?",["Arabic","Greek","Celtic","Hausa"],2,0,10,"French and Latin also found their way in.","","Germanic + Celtic.",[],"",0,"",0],["English is the official language in how many countries, per the book?",["112","54","200","36"],0,0,10,"The book quotes Wikipedia 2010.","","112 countries.",[],"",0,"",0],["English is spoken by over how many people in the world?",["5 billion","1 billion","2 billion","500 million"],2,0,10,"It is the top language by number of countries using it officially.","","2 billion speakers.",[],"",0,"",0]]},{"id":"1.3","t":"1.3 The Advent of English in Nigeria","q":[["English came to Nigeria in the early nineteenth century through:",["Freed slaves returning","Railway builders","Oil companies","Radio stations"],0,0,10,"It also came through evangelism and colonial partition.","","Freed slaves returned.",[],"",0,"",0],["The industrial revolution in Europe started in:",["1740","1960","1789","1914"],0,0,10,"The book links it to the spread of English.","","Industrial revolution = 1740.",[],"",0,"",0],["The book dates English use in Nigeria from:",["400 A.D.","1960 A.D.","1740 A.D.","1789 A.D."],3,0,10,"It says more than 200 years.","","Nigeria = 1789.",[],"",0,"",0]]},{"id":"1.4","t":"1.4 English as a Tool of Academic Excellence","q":[["English is the medium of instruction in Nigerian schools from:",["Primary three to tertiary level","Primary one only","Secondary to tertiary level","Nursery to primary six"],0,0,10,"It is also a prerequisite for admission into tertiary institutions.","","Primary 3 up.",[],"",0,"",0],["English is a prerequisite for:",["Voting in elections","Getting a driving licence","Entry into primary school","Admission into university"],3,0,10,"The book says so.","","English = admission.",[],"",0,"",0],["Use of English is designed as a course that is:",["Optional","Developmental","Postgraduate","Remedial"],1,0,10,"It is taught in all universities, polytechnics and colleges of education.","","Developmental, not remedial.",[],"",0,"",0],["English is the language of commerce, law and:",["Local trading","Administration","Folk songs","Village councils"],1,0,10,"The book also lists media, sports, science and technology.","","Commerce, law, administration.",[],"",0,"",0]]},{"id":"1.5","t":"1.5 Purposes and Rules of Note-Taking","q":[["Taking notes involves the student in the:",["Examination marking","Payment system","Library service","Learning process"],3,0,10,"It is an essential part of studying.","","Notes = learning.",[],"",0,"",0],["Notes for each course should be written in:",["One loose sheet only","A single diary","Separate bound notebooks","One shared book"],2,0,10,"The book advises a separate notebook per course.","","One book per course.",[],"",0,"",0],["When taking notes from a book, always write down the:",["Shelf number","Colour of the cover","Author, publisher and year","Price of the book"],2,0,10,"This helps you trace the source.","","Author, publisher, year.",[],"",0,"",0],["Which is a purpose of note-taking?",["It shortens the exam","It replaces lectures","It aids quick revision","It avoids reading"],2,0,10,"The book also lists summary of basic facts and better concentration.","","Notes = revision.",[],"",0,"",0],["To write faster in lectures you should:",["Use abbreviations and symbols","Write in capital letters","Copy word for word","Write in pencil only"],0,0,10,"Abbreviations enhance your speed in writing.","","Abbreviate.",[],"",0,"",0],["When taking notes you should not:",["Note the topic","Underline key words","Crowd the page","Draw diagrams"],2,0,10,"The book says leave space for points omitted.","","Leave space.",[],"",0,"",0],["Key words in notes should be:",["Written small","Crossed out","Left plain","Underlined or boxed"],3,0,10,"The book advises marking important words.","","Mark key words.",[],"",0,"",0],["You should arrive for a lecture early to:",["Avoid the lecturer","Sit where you can hear","Collect notes","Pick the best desk"],1,0,10,"It helps you pay rapt attention.","","Early = hear well.",[],"",0,"",0]]},{"id":"1.6","t":"1.6 Note-Making and Abbreviations","q":[["Note-making differs from note-taking because it is:",["Done during the lecture only","Done by the lecturer","Not done under pressure","Done without sources"],2,0,10,"The student looks for other sources to complement the class notes.","","Making = no pressure.",[],"",0,"",0],["In note-making you should be careful because the note:",["Is shared online","Is always short","Is for the lecturer","Could outlive its owner"],3,0,10,"The book says it is an important document.","","Notes may outlive you.",[],"",0,"",0],["The abbreviation \"e.g.\" means:",["Especially","Example","That is","Editor"],1,0,10,"\"i.e.\" means that is.","","e.g. = example.",[],"",0,"",0],["The abbreviation \"i.e.\" means:",["Including","That is","Example","Excluding"],1,0,10,"\"e.g.\" means example.","","i.e. = that is.",[],"",0,"",0],["The abbreviation \"NB\" means:",["New book","Number","Note well","National bank"],2,0,10,"It tells the reader to take note.","","NB = note well.",[],"",0,"",0],["The abbreviation \"esp.\" means:",["Especially","Essay","Especial","Except"],0,0,10,"It is a common note-taking abbreviation.","","esp. = especially.",[],"",0,"",0],["The abbreviation \"excl.\" means:",["Including","Excluding","Example","Editor"],1,0,10,"\"incl.\" is including.","","excl. = excluding.",[],"",0,"",0],["The abbreviation \"imp.\" means:",["Imperial","Impossible","Improve","Important"],3,0,10,"It is used in fast note-taking.","","imp. = important.",[],"",0,"",0]]}]},{"id":"2","t":"Chapter 2: Reading Comprehension","subs":[{"id":"2.1","t":"2.1 Reading and Its Definitions","q":[["How many basic language skills does the book list?",["Five","Three","Four","Six"],2,0,10,"They are listening, speaking, reading and writing.","","Skills = 4.",[],"",0,"",0],["Who defined reading as searching for the thought in the mind of the author?",["Unoh (1968)","Busayo (2004)","Leady (1956)","Sapir (1921)"],2,0,10,"Leady describes reading this way.","","Leady = author's thought.",[],"",0,"",0],["Who defined reading as an information-gathering process?",["Sapir (1921)","Unoh (1968)","Leady (1956)","Alaba (2007)"],1,0,10,"It is through reading that we get information to solve problems.","","Unoh = information gathering.",[],"",0,"",0],["Reading is described as a mental activity involving the eyes and the mind to perceive:",["Colours and shapes","Graphical symbols","Sounds and noises","Smells and tastes"],1,0,10,"The book gives this as the common view of reading.","","Reading = symbols.",[],"",0,"",0]]},{"id":"2.2","t":"2.2 Purposes of Reading","q":[["Which is a purpose of reading?",["To lose weight and relax","To avoid study and class work","To prepare for an examination","To waste time between classes"],2,0,10,"The book also lists getting information and acquiring a skill.","","Read to pass.",[],"",0,"",0],["Reading for relaxation is an example of reading for:",["Pleasure and fun","Skills only","Directions only","Examinations only"],0,0,10,"The book lists pleasure, relaxation and entertainment.","","Relax = pleasure.",[],"",0,"",0]]},{"id":"2.3","t":"2.3 Reading Speed","q":[["A good reader should pick a block of how many words at a glance?",["Twenty","One to two","Ten to twelve","Three to five"],3,0,10,"This develops rhythmic eye movement.","","Block = 3 to 5 words.",[],"",0,"",0],["Reading speed is worked out by dividing the number of words by the:",["Number of lines","Number of minutes","Number of pages","Number of paragraphs"],1,0,10,"Example: 600 words in 3 minutes gives 200 w.p.m.","","Words / minutes.",[],"",0,"",0],["A passage of 600 words read in 3 minutes gives a speed of:",["180 w.p.m.","1800 w.p.m.","200 w.p.m.","300 w.p.m."],2,3,10,"600 divided by 3 is 200.","","600/3 = 200.",[],"",0,"",0],["Experts found that comprehension and reading speed are:",["Opposites","Equal","Unrelated","Correlated"],3,0,10,"The faster one reads, the better one comprehends.","","Speed and comprehension go together.",[],"",0,"",0]]},{"id":"2.4","t":"2.4 Types of Reading","q":[["Reading far and wide beyond your area of specialisation is:",["Intensive reading","Skimming","Scanning","Extensive reading"],3,0,10,"Newspapers, novels and magazines are examples.","","Wide = extensive.",[],"",0,"",0],["Reading for detailed information, used for tests, is:",["Extensive reading","Scanning","Intensive reading","Reading for pleasure"],2,0,10,"It needs a great deal of concentration.","","Detail = intensive.",[],"",0,"",0],["Reading with questioning, inferring and evaluating is:",["Critical reading","Extensive reading","Skimming","Intensive reading"],0,0,10,"It aims at a well-seasoned judgement.","","Judging = critical.",[],"",0,"",0],["Fast reading to locate a name, date or figure is:",["Critical reading","Skimming","Extensive reading","Scanning"],3,0,10,"You do not read every word.","","Find a fact = scanning.",[],"",0,"",0],["Reading in which the eyes jump from paragraph to paragraph to find where an answer might be is:",["Critical reading","Scanning","Skimming","Intensive reading"],2,0,10,"It looks for longer stretches of information.","","Paragraph jump = skimming.",[],"",0,"",0],["Reading for recreation, not meant for exams, is:",["Reading for pleasure","Skimming","Intensive reading","Critical reading"],0,0,10,"It is neither stressful nor tied to tests.","","Leisure = pleasure.",[],"",0,"",0]]},{"id":"2.5","t":"2.5 Reading Deficiencies","q":[["Whispering and reading aloud to yourself is:",["Sub-vocalisation","Regression","Vocalisation","Omission"],2,0,10,"It happens unconsciously and slows reading.","","Whisper = vocalisation.",[],"",0,"",0],["Moving the lips without sound while reading is:",["Vocalisation","Insertion","Regression","Sub-vocalisation"],3,0,10,"The voice is not heard.","","Lips only = sub-vocalisation.",[],"",0,"",0],["Reading a line or sentence twice or more is:",["Omission","Regression","Insertion","Vocalisation"],1,0,10,"It slows the reading rate.","","Re-reading = regression.",[],"",0,"",0],["Leaving out words while reading is:",["Insertion","Regression","Vocalisation","Omission"],3,0,10,"It comes from bad eyesight or poor concentration.","","Skip words = omission.",[],"",0,"",0],["Adding words that are not in the text while reading is:",["Insertion","Omission","Regression","Sub-vocalisation"],0,0,10,"It is the opposite of omission.","","Add words = insertion.",[],"",0,"",0],["Running a finger along the lines as you read is:",["Head movement","Finger pointing","Vocalisation","Regression"],1,0,10,"The solution is to occupy or fold the hand.","","Finger = pointing.",[],"",0,"",0],["The solution to unnecessary use of the dictionary is to:",["Buy a bigger dictionary","Read aloud","Form meanings from context","Skip the passage"],2,0,10,"Many meanings are clear from how the word is used.","","Use context.",[],"",0,"",0]]},{"id":"2.6","t":"2.6 Study Skills","q":[["Which is a factor to consider before effective study?",["Games","Concentration","Television","Sleep only"],1,0,10,"The factors include purpose, time, environment, resources, concentration and strategies.","","Study needs concentration.",[],"",0,"",0],["How many factors does the book list for effective study?",["Six","Five","Eight","Four"],0,0,10,"They run from study purposes to study strategies.","","Factors = 6.",[],"",0,"",0]]},{"id":"2.7","t":"2.7 The SQ3R Method","q":[["SQ3R stands for survey, question and:",["Read, recall, review","Read, rewrite, remember","Write, repeat, revise","Reflect, recite, record"],0,0,10,"R1 is read, R2 recall, R3 review.","","S-Q-3R.",[],"",0,"",0],["In SQ3R, \"S\" stands for:",["Skim","Survey","Summary","Study"],1,0,10,"To survey is to get a general overview of the text.","","S = survey.",[],"",0,"",0],["Surveying a textbook starts with the:",["Glossary","Index","Last chapter","Title page"],3,0,10,"The title page gives the subject area, author, qualification and date.","","Survey starts at title page.",[],"",0,"",0],["The preface and foreword tell the reader:",["The shelf number","The price of the book","The printer's name","Who the book is for"],3,0,10,"They also give the purpose and outline.","","Preface = scope and purpose.",[],"",0,"",0],["The table of contents shows the:",["Arrangement of topics and sub-topics","The year the book was printed","The name of the printer","The author's name and title"],0,0,10,"It outlines the topics.","","Contents = arrangement.",[],"",0,"",0],["In SQ3R, \"Q\" stands for:",["Questions","Quotes","Quiz","Quality"],0,0,10,"The student forms questions while surveying.","","Q = questions.",[],"",0,"",0],["The recall step involves:",["Copying the text word for word","Surveying the whole book","Reading the passage again","Reciting main points from memory"],3,0,10,"It is a good way to test yourself.","","Recall = from memory.",[],"",0,"",0],["The review step in SQ3R is:",["Reading the passage aloud again","Copying the text into a notebook","Repeating the earlier steps","The first step in the method"],2,0,10,"If you cannot recall the points you read the passage again.","","Review = repeat steps.",[],"",0,"",0]]},{"id":"2.8","t":"2.8 Private and Group Study","q":[["The ideal size for a study group is:",["Between 15 and 20","Between 5 and 7","Between 10 and 15","Two only"],1,0,10,"The group should not be too large.","","Group = 5 to 7.",[],"",0,"",0],["Study done by a student alone whenever he chooses is:",["Private study","Group study","Extensive reading","Intensive reading"],0,0,10,"The only companion is the study materials.","","Alone = private.",[],"",0,"",0],["A study group should have a:",["Tutor","Leader","Lecturer","Sponsor"],1,0,10,"It may also have a secretary.","","Group needs a leader.",[],"",0,"",0]]}]},{"id":"3","t":"Chapter 3: Use of Library","subs":[{"id":"3.1","t":"3.1 What Is a Library?","q":[["A functional library has how many main divisions in the book?",["Five","Four","Three","Two"],3,0,10,"They are the technical division and the readers' service division.","","Divisions = 2.",[],"",0,"",0],["Which is a section of the technical division?",["Government documents","Acquisition","Circulation","Reference"],1,0,10,"Others are classification, serials and bindery.","","Technical = acquisition, classification, serials, bindery.",[],"",0,"",0],["Which is a section of the readers' service division?",["Acquisition","Circulation","Bindery","Serials"],1,0,10,"Reference is another.","","Readers' = reference, circulation.",[],"",0,"",0],["What first must be ascertained before a book is issued on loan?",["The reader's room","The reader's ticket","The reader's age","The reader's course"],1,0,10,"Its validity must be guaranteed.","","Ticket first.",[],"",0,"",0],["The thing that separates a library from a mere store of books is:",["Having a big building","Having many books","Having enough chairs","Order and control of materials"],3,0,10,"The book names acquisition, processing, organisation and dissemination.","","Order makes a library.",[],"",0,"",0]]},{"id":"3.2","t":"3.2 Academic Libraries","q":[["Academic libraries are set up within:",["Prisons","Primary schools","Tertiary institutions","Churches"],2,0,10,"Examples are universities, polytechnics and colleges of education.","","Academic = tertiary.",[],"",0,"",0],["Which is a function of an academic library?",["Printing money for the school","Selling books to the public","Providing rooms for postgraduate students","Running examinations for students"],2,0,10,"It also provides research resources and cooperates with other libraries.","","Academic = postgraduate rooms.",[],"",0,"",0],["An academic library cooperates with other libraries to give:",["Fewer books","Shorter hours","Better services","Higher fines"],2,0,10,"Cooperation is one of its listed functions.","","Cooperate for better service.",[],"",0,"",0]]},{"id":"3.3","t":"3.3 Special Libraries","q":[["Special libraries serve:",["Primary school pupils","A particular group of users","The general public","Everyone"],1,0,10,"They are not open to the general public.","","Special = one group.",[],"",0,"",0],["Special libraries are owned by:",["Students and lecturers","Local markets and traders","Primary schools and churches","Government, ministries and NGOs"],3,0,10,"The book lists these owners.","","Owners = government and NGOs.",[],"",0,"",0],["NIHORT and CRIN are examples of:",["Special libraries","School libraries","Academic libraries","Public libraries"],0,0,10,"The book also lists the Medical Library of UCH.","","NIHORT = special.",[],"",0,"",0],["Which is an example of a special library?",["Law library of U.I.","A primary school library","A village reading room","A bookshop"],0,0,10,"It serves a specific group of professionals.","","Law library = special.",[],"",0,"",0],["Special libraries should emphasise:",["Novels and comic materials","Game and sports materials","Electronic and journal materials","Textbooks for pupils"],2,0,10,"They keep a living collection.","","Special = journals and abstracts.",[],"",0,"",0]]},{"id":"3.4","t":"3.4 School Libraries","q":[["A school library is usually:",["A private club","A state library","An arm of an existing school","A separate national body"],2,0,10,"All nursery, primary and secondary schools should have one.","","School library = arm of school.",[],"",0,"",0],["A modern school library should hold books, periodicals, films and:",["Computers","Cooking tools","Sports kits","Furniture only"],0,0,10,"The book lists video tapes and study kits too.","","School library = also computers.",[],"",0,"",0],["Besides academic, special and school, two other library types named are:",["Public and national","Home and office","Private and church","State and local"],0,0,10,"The book says other types are public libraries and national libraries.","","Public and national.",[],"",0,"",0]]},{"id":"3.5","t":"3.5 Circulation Department","q":[["The department in charge of lending materials is:",["Serials","Reference","Bindery","Circulation"],3,0,10,"Only qualified users may borrow at the circulation desk.","","Lending = circulation.",[],"",0,"",0],["To use the circulation department a person must:",["Register","Take an exam","Pay tax","Bring a gift"],0,0,10,"Registration forms and cards capture the user's details.","","Register first.",[],"",0,"",0],["A registration form asks for name, address, occupation, phone number and:",["A passport photograph","A bank account","A birth certificate","A tax number"],0,0,10,"The book lists these particulars.","","Photo on the form.",[],"",0,"",0],["A student's number of borrower tickets in the book is:",["Six","Two","Four","One"],1,0,10,"Lecturers get four.","","Student = 2 tickets.",[],"",0,"",0],["A lecturer or senior staff is issued how many borrower's tickets?",["Two","Six","Four","One"],2,0,10,"He can borrow four books at a time.","","Staff = 4 tickets.",[],"",0,"",0],["A book may be loaned for:",["Two weeks","One year","Ten minutes","One day"],0,0,10,"The library policy sets the standard.","","Loan = 2 weeks.",[],"",0,"",0],["The date stamped on a borrowed book is the:",["Date of the author's birth","Date of purchase","Date it is expected back","Date it was printed"],2,0,10,"It is the expiry date.","","Stamp = return date.",[],"",0,"",0],["A user who keeps a book after the due date pays:",["Exempted from the fee","Sent to prison","A prize for the user","A small token fee"],3,0,10,"The fee discourages keeping books too long.","","Late = fee.",[],"",0,"",0],["The catalogue cabinet is labelled by:",["Author, title and subject entries","Year of publication only","Publisher and place only","Colour, size and shelf number"],0,0,10,"The user copies the call number from it.","","Catalogue = author/title/subject.",[],"",0,"",0]]},{"id":"3.6","t":"3.6 Reference Department","q":[["Reference materials are:",["Sold to students","Not to be borrowed","Free to borrow","For lending only"],1,0,10,"They are consulted in the library.","","Reference stays in.",[],"",0,"",0],["The reference department is called the library's:",["Treasury","Printing house","Store","Public relations unit"],3,0,10,"It is the image making of the library.","","Reference = public relations.",[],"",0,"",0],["Which is a reference material?",["Comic","Novel","Magazine only","Atlas"],3,0,10,"The book also lists dictionaries, handbooks and almanacs.","","Atlas = reference.",[],"",0,"",0],["S.D.I. stands for:",["Standard Data Interface for Information","Special Digital Index of Information","Selective Dissemination of Information","Serial Document Index of Information"],2,0,10,"It matches publications to recipients' interests.","","SDI = selective dissemination.",[],"",0,"",0],["Sharing resources among libraries is called:",["Binding","Inter-library loan","Circulation","Indexing"],1,0,10,"It is illustrated by a union catalogue.","","Library sharing = inter-library loan.",[],"",0,"",0],["Inter-library loan is shared by reference and:",["Acquisition","Bindery","Serials","Circulation"],3,0,10,"Both departments handle it.","","ILL = reference + circulation.",[],"",0,"",0],["Systematic listing of the essential content of a document to speed retrieval is:",["Lending books to readers","Indexing and abstracting","Binding and repair of books","Stamping and issuing books"],1,0,10,"The reference department compiles indexes.","","Listing contents = indexing.",[],"",0,"",0]]}]},{"id":"4","t":"Chapter 4: Listening Comprehension","subs":[{"id":"4.1","t":"4.1 Meaning of Listening","q":[["Listening is the absorption of information and the ability of the ears to:",["Repeat the message","Decode the message","Hide the message","Record the message"],1,0,10,"It is an active and dynamic act.","","Listening = decode.",[],"",0,"",0],["For effective listening, the speaker and listener must use the same:",["Book","Room","Code","Voice"],2,0,10,"The code is the language.","","Same code.",[],"",0,"",0],["To comprehend is to:",["Record what a speaker says","Understand what a speaker says","Repeat what a speaker says","Ignore what a speaker says"],1,0,10,"It means giving meaning to the message.","","Comprehend = understand.",[],"",0,"",0],["The receiver shows that a message was understood by giving a:",["Frown","Bow","Gift","Reply"],3,0,10,"The sender-message-receiver chain ends with a reply.","","Reply = understood.",[],"",0,"",0]]},{"id":"4.2","t":"4.2 Types of Listening","q":[["Which is a type of listening named in the book?",["Dancing listening","Loud listening","Silent listening","Appreciation listening"],3,0,10,"Others are active, passive, social, serious, selective and critical.","","Appreciation is a type.",[],"",0,"",0],["Which two types of listening does the book focus on?",["Social and serious listening","Active and passive listening","Selective and concentrative listening","Listening for gist and critical listening"],3,0,10,"It also treats listening for inference.","","Gist and critical.",[],"",0,"",0]]},{"id":"4.3","t":"4.3 Listening for Gist","q":[["Listening for gist means finding out the:",["Purpose of the message","Length of the message","Name of the speaker","Age of the speaker"],0,0,10,"Purpose decides which parts matter most.","","Gist = purpose.",[],"",0,"",0],["In a news broadcast, a politically minded listener will recall details of:",["The political stories","Sports stories","Economic stories","Social stories"],0,0,10,"He listens for gist in the other parts.","","Interest = detail.",[],"",0,"",0],["For parts of the broadcast he has little need for, a listener listens for the:",["Time","Speaker's name","Exact words","General gist"],3,0,10,"He does not need much detail.","","Little interest = gist.",[],"",0,"",0]]},{"id":"4.4","t":"4.4 Critical Listening","q":[["Critical listening is also described as detecting:",["Sense from nonsense","Sound from music","Noise from silence","Speaker from audience"],0,0,10,"The listener must know the language well.","","Sense from nonsense.",[],"",0,"",0],["A critical listener must be sensitive to the situation and:",["Time on the clock","Social factors","Colour of the room","Weather"],1,0,10,"The book says situational and social factors matter.","","Situation and social factors.",[],"",0,"",0],["A critical listener selects a single appropriate meaning when the text has:",["A long meaning","No meaning","Different meanings","One meaning"],2,0,10,"He relies on language knowledge and the social relationship.","","Many meanings, pick one.",[],"",0,"",0]]},{"id":"4.5","t":"4.5 Listening for Inference","q":[["Listening for inference involves:",["Casual attention","No attention","Concentrated attention","Writing only"],2,0,10,"It is a selective process.","","Inference = concentration.",[],"",0,"",0],["In listening for inference, the listener depends largely on:",["Volume","Linguistic cues","Gestures only","Seating"],1,0,10,"He infers meaning through the cues.","","Cues.",[],"",0,"",0],["Listening for inference is related to:",["Critical listening","Social listening","Gist listening","Passive listening"],0,0,10,"The book says the two are related.","","Inference = critical.",[],"",0,"",0]]}]},{"id":"5","t":"Chapter 5: Phonetics","subs":[{"id":"5.1","t":"5.1 Phonetics and Speech Organs","q":[["Phonetics is the study of:",["Written words and their spelling","Types of sentences in writing","Grammar rules of a language","Speech sounds and how they are produced"],3,0,10,"It deals with the sounds humans make.","","Phonetics = sounds.",[],"",0,"",0],["Organs used to produce speech are called organs of:",["Articulation","Digestion","Circulation","Respiration only"],0,0,10,"They include lips, tongue, palate and larynx.","","Speech organs = articulation.",[],"",0,"",0],["Which is an organ of articulation?",["Tongue","Liver","Kidney","Heart"],0,0,10,"The book lists lips, teeth, tongue, nose, mouth, lungs, palate, glottis and larynx.","","Tongue = articulation.",[],"",0,"",0],["How many sounds are in English per the book?",["44","24","20","26"],0,0,10,"They split into vowels and consonants.","","English = 44 sounds.",[],"",0,"",0],["The 44 English sounds are broken into:",["Stress and tone","Vowels and consonants","Nouns and verbs","Letters and words"],1,0,10,"Twenty vowels and twenty-four consonants.","","Vowels + consonants.",[],"",0,"",0],["Vowel sounds are produced:",["Only with the nose","Without obstruction to the airstream","With obstruction to the airstream","Only with the lips"],1,0,10,"Consonants have obstruction.","","Vowel = open air.",[],"",0,"",0],["Consonants are produced:",["Without obstruction to the airstream","Without using the tongue","With obstruction to the flow of air","Only when whispering"],2,0,10,"Vowels have no obstruction.","","Consonant = blocked air.",[],"",0,"",0]]},{"id":"5.2","t":"5.2 Vowel Sounds","q":[["How many vowel sounds are in English per the book?",["Twenty","Twenty-four","Twelve","Eight"],0,0,10,"Twelve monophthongs and eight diphthongs.","","Vowels = 20.",[],"",0,"",0],["The number of pure single vowels is:",["Twelve","Twenty","Seven","Eight"],0,0,10,"Seven are short and five long.","","Pure vowels = 12.",[],"",0,"",0],["Of the twelve pure vowels, how many are short?",["Seven","Five","Twelve","Eight"],0,0,10,"Five are long.","","Short = 7.",[],"",0,"",0],["Of the twelve pure vowels, how many are long?",["Twelve","Eight","Seven","Five"],3,0,10,"Seven are short.","","Long = 5.",[],"",0,"",0],["The vowel sound /i:/ is in:",["Ship","Sheep","Bit","Pit"],1,0,10,"/I/ is in ship, pit and bit.","","Sheep = /i:/.",[],"",0,"",0],["The vowel sound /I/ is in:",["Sheep","Ship","Deep","Key"],1,0,10,"/i:/ is in sheep, key and deep.","","Ship = /I/.",[],"",0,"",0],["The vowel sound /a:/ is in:",["Cup","Farm","Bird","Cot"],1,0,10,"/Λ/ is in cup and /3:/ in bird.","","Farm = /a:/.",[],"",0,"",0],["The vowel sound /Λ/ is in:",["Bird","Farm","Cup","Food"],2,0,10,"/3:/ is in bird.","","Cup = /Λ/.",[],"",0,"",0],["The vowel sound /3:/ is in:",["Cot","Cup","Bird","Farm"],2,0,10,"It is a long vowel.","","Bird = /3:/.",[],"",0,"",0],["The vowel sound /u:/ is in:",["Put","Foot","Food","Good"],2,0,10,"/u/ is in good, foot and put.","","Food = /u:/.",[],"",0,"",0],["The vowel sound /u/ is in:",["Fruit","Rude","Food","Foot"],3,0,10,"/u:/ is in food, fruit and rude.","","Foot = /u/.",[],"",0,"",0]]},{"id":"5.3","t":"5.3 Diphthongs","q":[["Diphthongs are made of:",["Two separate words","Two sounds glided into one","Three consonants","One short sound"],1,0,10,"The first sound glides slowly to the second.","","Diphthong = glide.",[],"",0,"",0],["How many diphthongs are in English per the book?",["Twelve","Eight","Twenty","Five"],1,0,10,"They make up the twenty vowels with twelve pure vowels.","","Diphthongs = 8.",[],"",0,"",0],["The diphthong /eI/ is in:",["High","Boy","Home","Day"],3,0,10,"/∂u/ is in home and /aI/ in high.","","Day = /eI/.",[],"",0,"",0],["The diphthong /aI/ is in:",["High","Home","Boy","Day"],0,0,10,"/eI/ is in day.","","High = /aI/.",[],"",0,"",0],["The diphthong /эI/ is in:",["Boy","Day","High","Home"],0,0,10,"It is in coin, toy and oil.","","Boy = /эI/.",[],"",0,"",0],["The diphthong /I∂/ is in:",["Hair","Pure","Now","Near"],3,0,10,"/ea/ is in hair and /u∂/ is in pure.","","Near = /I∂/.",[],"",0,"",0]]},{"id":"5.4","t":"5.4 Consonant Sounds","q":[["How many consonant sounds are in English per the book?",["Twenty","Twelve","Twenty-four","Forty-four"],2,0,10,"Twenty vowels plus these make 44.","","Consonants = 24.",[],"",0,"",0],["The sound /θ/ is in:",["Those","This","Thin","That"],2,0,10,"/∂/ is in those, that and this.","","Thin = /θ/.",[],"",0,"",0],["The sound /∂/ is in:",["Thin","Mother","Both","Think"],1,0,10,"/θ/ is in thin, think and both.","","Mother = /∂/.",[],"",0,"",0],["The sound /ŋ/ is in:",["Man","Know","Nap","Sing"],3,0,10,"/n/ is in nap and know.","","Sing = /ŋ/.",[],"",0,"",0],["The sound /ζ/ is in:",["Vision","Measure","Treasure","Nation"],3,0,10,"/з/ is in vision, measure and treasure.","","Nation = /ζ/.",[],"",0,"",0],["The sound /з/ is in:",["Nation","Machine","Vision","Bush"],2,0,10,"/ζ/ is in nation, machine and bush.","","Vision = /з/.",[],"",0,"",0],["The sound /j/ is in:",["Gem","Yes","Judge","Jam"],1,0,10,"/dz/ is in jam, judge and gem.","","Yes = /j/.",[],"",0,"",0],["The sound /dz/ is in:",["Chair","Church","Yes","Judge"],3,0,10,"/ts/ is in chair and church.","","Judge = /dz/.",[],"",0,"",0],["The sound /ts/ is in:",["Gem","Judge","Church","Jam"],2,0,10,"/dz/ is in judge, gem and jam.","","Church = /ts/.",[],"",0,"",0]]},{"id":"5.5","t":"5.5 Speaking Good English","q":[["Many Nigerians have problems with English sounds because some sounds:",["Do not exist in indigenous languages","Are too loud for Nigerians","Are silent in Nigerian languages","Are too short for Nigerians"],0,0,10,"They transfer the mother-tongue sounds to English.","","Transfer from mother tongue.",[],"",0,"",0],["A good speaker of a language is one who is:",["Quiet with a small vocabulary","Able to speak without any pause","Fluent with a wide range of vocabulary","Fast and loud in every speech"],2,0,10,"The book states this.","","Good speaker = fluent.",[],"",0,"",0],["To speak English well, one should listen to experts such as:",["Newscasters and presenters","Drivers and traders only","Friends and family only","Singers and musicians only"],0,0,10,"The book names BBC, VOA and CNN.","","Listen to newscasters.",[],"",0,"",0],["The book quotes Ben Johnson saying the oral skill is the:",["Key to wealth","Mirror of the mind","Voice of the elite","Instrument of the society"],3,0,10,"He used it of spoken English.","","Johnson = instrument of society.",[],"",0,"",0]]}]},{"id":"6","t":"Chapter 6: Sentence Elements and Types","subs":[{"id":"6.1","t":"6.1 The Sentence and the Subject","q":[["A sentence is a group of words that expresses:",["A single sound","A letter","A complete thought","A list"],2,0,10,"It usually has a subject and a predicate.","","Sentence = complete thought.",[],"",0,"",0],["The two main elements of a sentence are:",["Object and adjunct","Noun and verb","Subject and predicate","Verb and adverb"],2,0,10,"They combine to make it meaningful.","","Subject + predicate.",[],"",0,"",0],["The subject of a sentence is the:",["Place of the action","Time of the action","Performer of the action","Receiver of the action"],2,0,10,"It is the naming part of the sentence.","","Subject = performer.",[],"",0,"",0],["The subject can be a noun, a noun phrase or a:",["Verb phrase","Noun clause","Preposition","Adverb"],1,0,10,"\"What happened to her is quite sad\" is an example.","","Subject = noun, phrase, clause.",[],"",0,"",0],["In \"The boy arrived at the right time\", the subject is a:",["Single noun","Noun phrase","Noun clause","Verb"],1,0,10,"\"The boy\" is the subject.","","The boy = noun phrase.",[],"",0,"",0]]},{"id":"6.2","t":"6.2 The Predicate","q":[["The predicate is:",["The performer of the action","The receiver only","The adverb only","What is said about the subject"],3,0,10,"It may be one word or a group of words.","","Predicate = said about subject.",[],"",0,"",0],["In \"John / came\", the predicate is:",["John","Came","John came","None"],1,0,10,"The slash separates subject and predicate.","","Came = predicate.",[],"",0,"",0]]},{"id":"6.3","t":"6.3 Verb and Complement","q":[["The most important part of the predicate is the:",["Adjunct","Complement","Verb","Object"],2,0,10,"It links the subject to the rest of the predicate.","","Verb = most important.",[],"",0,"",0],["The verb expresses the:",["Place where the action happens","Action performed by the subject","Object that receives the action","Time the action happens"],1,0,10,"It is described as an action word.","","Verb = action.",[],"",0,"",0],["A word that completes the expression of a non-action verb is a:",["Subject","Adjunct","Object","Complement"],3,0,10,"It talks about the state of being.","","Complement = completes.",[],"",0,"",0],["In \"The lecturer appears diligent\", the complement is:",["Diligent","Appears","The lecturer","None"],0,0,10,"Appears links the subject to its complement.","","Diligent = complement.",[],"",0,"",0]]},{"id":"6.4","t":"6.4 Object","q":[["The noun that receives the action of the subject is the:",["Verb","Adjunct","Object","Complement"],2,0,10,"It is called the receiver of an action.","","Receiver = object.",[],"",0,"",0],["In \"I ate the rice\", the direct object is:",["Ate","The rice","I","None"],1,0,10,"It receives the action of the verb.","","Rice = object.",[],"",0,"",0],["In \"David lost some money\", the direct object is:",["None","Some money","David","Lost"],1,0,10,"It receives the action.","","Money = object.",[],"",0,"",0],["The two types of object are:",["Active and passive","Simple and complex","Direct and indirect","Main and subordinate"],2,0,10,"The direct object receives the action of the verb.","","Direct and indirect.",[],"",0,"",0]]},{"id":"6.5","t":"6.5 Adverbials or Adjuncts","q":[["A word that gives information on time, place, manner or reason is an:",["Adverbial","Object","Complement","Subject"],0,0,10,"It modifies the verb.","","Time/place/manner = adverbial.",[],"",0,"",0],["In \"John ate the food hungrily\", \"hungrily\" shows:",["Time","Place","Reason","Manner"],3,0,10,"It tells how John ate.","","Hungrily = manner.",[],"",0,"",0],["In \"John ate the food in the kitchen\", \"in the kitchen\" shows:",["Place","Time","Reason","Manner"],0,0,10,"It tells where he ate.","","Kitchen = place.",[],"",0,"",0],["In \"John ate the food yesterday\", \"yesterday\" shows:",["Reason","Place","Manner","Time"],3,0,10,"It tells when he ate.","","Yesterday = time.",[],"",0,"",0]]},{"id":"6.6","t":"6.6 Sentence Types by Structure","q":[["The book classifies sentences by structure into how many types?",["Four","Three","Two","Five"],0,0,10,"They are simple, compound, complex and compound-complex.","","Structure = 4 types.",[],"",0,"",0],["A sentence with one finite verb and a single main clause is:",["Compound","Complex","Compound-complex","Simple"],3,0,10,"\"Bola washed the clothes\" is an example.","","One verb = simple.",[],"",0,"",0],["A sentence with more than one finite verb, joined by a coordinating conjunction, is:",["Complex","Declarative","Simple","Compound"],3,0,10,"\"Boil the egg or fry it\" is an example.","","Joined by and/or = compound.",[],"",0,"",0],["A sentence with one main clause and one or more subordinate clauses is:",["Complex","Compound","Simple","Exclamatory"],0,0,10,"\"I am marrying you because you are rich\" is an example.","","Main + subordinate = complex.",[],"",0,"",0],["Which is a subordinate conjunction?",["Or","And","But","Although"],3,0,10,"Because, when, if and since are others.","","Although = subordinate.",[],"",0,"",0],["A sentence with two or more main clauses and one or more subordinate clauses is:",["Compound-complex","Complex","Simple","Compound"],0,0,10,"It combines the two types.","","2 main + sub = compound-complex.",[],"",0,"",0]]},{"id":"6.7","t":"6.7 Sentence Types by Function","q":[["A statement of fact is a:",["Imperative sentence","Declarative sentence","Exclamatory sentence","Interrogative sentence"],1,0,10,"\"The book I read was interesting\" is an example.","","Fact = declarative.",[],"",0,"",0],["A sentence that asks a question is:",["Exclamatory","Interrogative","Declarative","Imperative"],1,0,10,"It ends with a question mark.","","Question = interrogative.",[],"",0,"",0],["A command, request or wish is:",["Imperative","Declarative","Interrogative","Exclamatory"],0,0,10,"\"Stop your nonsense\" is an example.","","Command = imperative.",[],"",0,"",0],["A sentence expressing surprise, anger, joy or fear is:",["Exclamatory","Interrogative","Imperative","Declarative"],0,0,10,"\"What a pleasant surprise!\" is an example.","","Emotion = exclamatory.",[],"",0,"",0],["\"Please come to the party\" is:",["Exclamatory","Interrogative","Imperative","Declarative"],2,0,10,"It is a request.","","Request = imperative.",[],"",0,"",0],["\"Where have you been?\" is:",["Exclamatory","Declarative","Imperative","Interrogative"],3,0,10,"It asks a question.","","Where = interrogative.",[],"",0,"",0]]}]},{"id":"7","t":"Chapter 7: Punctuation","subs":[{"id":"7.1","t":"7.1 Purpose of Punctuation","q":[["Punctuation marks are used to:",["Organise and clarify meaning in writing","Shorten long words in writing","Change the spelling of words","Decorate writing and make it neat"],0,0,10,"They show pauses, questions and emphasis.","","Punctuation = clarity.",[],"",0,"",0],["How many punctuation marks does the book list?",["Five","Eleven","Fifteen","Eight"],1,0,10,"The list starts with the full stop and ends with the exclamation mark.","","Listed = 11.",[],"",0,"",0]]},{"id":"7.2","t":"7.2 Full Stop","q":[["Another name for the full stop is:",["Period","Colon","Dash","Hyphen"],0,0,10,"It marks the end of a sentence.","","Full stop = period.",[],"",0,"",0],["Which uses a full stop?",["UNICEF","ECOWAS","Dr.","PHCN"],2,0,10,"Titles like Dr. and Mr. take full stops.","","Titles take full stops.",[],"",0,"",0],["Which abbreviation does not take full stops in the book?",["govt.","UNESCO","pry.","U.S.A."],1,0,10,"PHCN, UK, EU, ECOWAS and UNICEF are others.","","UNESCO = no stops.",[],"",0,"",0],["A full stop is used in the time:",["7,30 am","7-30 am","7:30 am","7.30 a.m."],3,0,10,"It is used with sums, dates and time.","","Time uses a full stop.",[],"",0,"",0]]},{"id":"7.3","t":"7.3 Comma","q":[["A comma shows a:",["Question","Strong emotion","Full stop","Slight pause"],3,0,10,"It is a partial stop.","","Comma = slight pause.",[],"",0,"",0],["Commas are used to separate items in a:",["Question only","Date only","List","Title only"],2,0,10,"Example: apples, pears and grapes.","","List = commas.",[],"",0,"",0],["Marking off words in apposition uses:",["Commas","Apostrophes","Dashes","Hyphens"],0,0,10,"Example: Mr Jeje, the slim driver, is humble.","","Apposition = commas.",[],"",0,"",0],["A comma separates a subordinate clause from the:",["Address","Date","Main clause","Title"],2,0,10,"Example: When it started raining, everyone was happy.","","Sub clause, comma.",[],"",0,"",0],["A comma is placed between the month and the:",["Day of the week","Place","Year","Time"],2,0,10,"Example: July 20, 1992.","","Month, year.",[],"",0,"",0],["A comma separates a question tag, as in:",["You will go: won't you?","You will go. won't you?","You will go won't you?","You will go, won't you?"],3,0,10,"The tag is set off by a comma.","","Tag = comma.",[],"",0,"",0],["A comma is used after the salutation in:",["Dear Sir;","Dear Sir,","Dear Sir.","Dear Sir:"],1,0,10,"It is also used in \"Yours sincerely,\".","","Letters use commas.",[],"",0,"",0]]},{"id":"7.4","t":"7.4 Question Mark and Exclamation Mark","q":[["A question mark ends:",["A direct question","A greeting","An exclamation","A command"],0,0,10,"Requests sometimes close with a full stop.","","Direct question = ?.",[],"",0,"",0],["An exclamation mark expresses:",["A pause","A date","Strong emotion","A list"],2,0,10,"It shows surprise, anger, joy or disappointment.","","! = strong feeling.",[],"",0,"",0],["Which sentence needs an exclamation mark?",["What a delicious experience","How was your trip","Stop the car","Where is the school"],0,0,10,"It expresses strong emotion.","","Delicious = !.",[],"",0,"",0]]},{"id":"7.5","t":"7.5 Apostrophe","q":[["An apostrophe shows:",["A list","Possession","A question","A pause"],1,0,10,"Example: the boy's pen.","","Apostrophe = possession.",[],"",0,"",0],["The possessive of \"the men\" is:",["The men room","The men's room","The mens room","The mens' room"],1,0,10,"Plural nouns not ending in s take 's.","","Men's.",[],"",0,"",0],["An apostrophe is used to show:",["Lists","Contracted words","Strong emotion","Titles"],1,0,10,"Example: did not becomes didn't.","","Contraction.",[],"",0,"",0],["The contraction of \"will not\" is:",["Won't","Willn't","Wouldn't","Wan't"],0,0,10,"The book lists it with didn't and I've.","","Will not = won't.",[],"",0,"",0],["An apostrophe shows duration in:",["Yearly time","Year time","A year's time","Years time"],2,0,10,"It also shows month's time.","","Duration = 's.",[],"",0,"",0],["A singular name ending in s can take:",["No mark after the name","Only s' after the name","Only 's after the name","'s or just an apostrophe"],3,0,10,"James's car or James' car are both given.","","Both forms accepted.",[],"",0,"",0]]},{"id":"7.6","t":"7.6 Hyphen and Dash","q":[["A hyphen is used to join words in:",["Dates and months in a letter","Compound words like son-in-law","Titles of books and plays","Addresses of the writer"],1,0,10,"It also forms well-known and pig-headed.","","Compound = hyphen.",[],"",0,"",0],["A hyphen is used with prefixes like:",["Co, ex, anti, pro","Pre, post, sub","Re, de, mis","Un, in, dis"],0,0,10,"Examples are co-author and ex-minister.","","co, ex, anti, pro.",[],"",0,"",0],["A dash is used mostly in:",["Exam scripts","Legal texts","Dictionaries","Informal notes"],3,0,10,"It can introduce an afterthought.","","Dash = informal.",[],"",0,"",0],["A dash can be used to introduce an:",["Title","Address","Afterthought","Date"],2,0,10,"Example: I can lend you the money - but only till Tuesday.","","Dash = afterthought.",[],"",0,"",0]]},{"id":"7.7","t":"7.7 Inverted Commas and Ellipsis","q":[["Inverted commas show:",["The end of a sentence","Possession","Words spoken by someone","A pause"],2,0,10,"They may be single or double.","","Quotes = spoken words.",[],"",0,"",0],["Inverted commas set off:",["Dates of the week","Salutations of letters","Titles of essays and articles","Names of the months"],2,0,10,"Example: \"Things Fall Apart\".","","Titles in quotes.",[],"",0,"",0],["Inverted commas enclose:",["Names of months","Dates in a letter","Numbers in a list","Foreign or strange words"],3,0,10,"Example: the 'agbada'.","","Foreign words in quotes.",[],"",0,"",0],["An ellipsis stands for:",["A question","A list","A short pause","Omitted words"],3,0,10,"At the end of a sentence it comes with a full stop.","","Ellipsis = omitted.",[],"",0,"",0]]},{"id":"7.8","t":"7.8 Capitalisation","q":[["Capital letters are used to begin:",["Every verb","A sentence","Every adjective","Every word"],1,0,10,"They also begin proper nouns.","","Sentence start = capital.",[],"",0,"",0],["Which should begin with a capital letter?",["Tuesday","afternoon","season","morning"],0,0,10,"Days and months take capitals.","","Days = capital.",[],"",0,"",0],["Which should begin with a capital letter?",["a river","a lake","the sea","River Niger"],3,0,10,"Rivers, mountains and lakes take capitals.","","River Niger.",[],"",0,"",0],["Titles of books and newspapers:",["Take no marks","Begin with capitals","Never begin with capitals","Are in lowercase"],1,0,10,"Examples are The Nation and Things Fall Apart.","","Titles = capitals.",[],"",0,"",0],["Religious names like Islam and Bible:",["Begin with capitals","Take no capitals","Are in brackets","Are in lowercase"],0,0,10,"The book lists them under capitalisation.","","Religion = capitals.",[],"",0,"",0]]}]},{"id":"8","t":"Chapter 8: Vocabulary Development I","subs":[{"id":"8.1","t":"8.1 Word Formation","q":[["Knowing how words are formed helps you to:",["Spell words faster and better","Write shorter sentences always","Know the word's grammatical class","Avoid reading long passages"],2,0,10,"It also builds your vocabulary.","","Word formation = grammar class.",[],"",0,"",0]]},{"id":"8.2","t":"8.2 Synonyms","q":[["Words with identical or similar meanings are:",["Homonyms","Synonyms","Antonyms","Acronyms"],1,0,10,"Unemployed and jobless are an example.","","Same meaning = synonym.",[],"",0,"",0],["A synonym of \"unemployed\" is:",["Elderly","Callous","Jobless","Strict"],2,0,10,"The book gives this pair.","","Unemployed = jobless.",[],"",0,"",0],["A synonym of \"elderly\" is:",["Strict","Holy","Old","Callous"],2,0,10,"The book gives this pair.","","Elderly = old.",[],"",0,"",0],["A synonym of \"strict\" is:",["Holy","Elderly","Educated","Harsh"],3,0,10,"The book gives this pair.","","Strict = harsh.",[],"",0,"",0],["A synonym of \"callous\" is:",["Learned","Diligent","Holy","Unsympathetic"],3,0,10,"The book also gives wicked and unfeeling.","","Callous = unsympathetic.",[],"",0,"",0],["A synonym of \"hardworking\" is:",["Diligent","Strict","Callous","Lazy"],0,0,10,"It also has industrious.","","Hardworking = diligent.",[],"",0,"",0],["A synonym of \"sack\" is:",["Hire","Elect","Dismiss","Promote"],2,0,10,"Fire, relieve, lay-off and retrench are others.","","Sack = dismiss.",[],"",0,"",0],["A synonym of \"educated\" is:",["Jobless","Literate","Harsh","Pious"],1,0,10,"Learned, informed and enlightened are others.","","Educated = literate.",[],"",0,"",0]]},{"id":"8.3","t":"8.3 Antonyms","q":[["Words with opposite meanings are:",["Antonyms","Homophones","Acronyms","Synonyms"],0,0,10,"They show a binary opposition.","","Opposite = antonym.",[],"",0,"",0],["The antonym of \"legible\" is:",["Illegible","Special","Gentle","Safe"],0,0,10,"The book gives this pair.","","Legible = illegible.",[],"",0,"",0],["The antonym of \"gentle\" is:",["Violent","Tolerant","Ordinary","Safe"],0,0,10,"The book gives this pair.","","Gentle = violent.",[],"",0,"",0],["The antonym of \"knowledge\" is:",["Ordinary","Ignorance","Gentle","Build"],1,0,10,"The book gives this pair.","","Knowledge = ignorance.",[],"",0,"",0],["The antonym of \"build\" is:",["Gentle","Safe","Destroy","Ordinary"],2,0,10,"The book gives this pair.","","Build = destroy.",[],"",0,"",0]]},{"id":"8.4","t":"8.4 Homonyms","q":[["Two distinct words with the same spelling but different meanings are:",["Antonyms","Homonyms","Homophones","Synonyms"],1,0,10,"Fair (market) and fair (just) is an example.","","Same spelling = homonym.",[],"",0,"",0],["\"Bank\" as a financial institution and \"bank\" of a river are:",["Antonyms","Homophones","Synonyms","Homonyms"],3,0,10,"They share spelling but differ in meaning.","","Bank = homonym.",[],"",0,"",0],["\"Tail\" as a body part and \"tail\" as to follow are:",["Homonyms","Antonyms","Homophones","Acronyms"],0,0,10,"The book gives this example.","","Tail = homonym.",[],"",0,"",0]]},{"id":"8.5","t":"8.5 Homophones","q":[["Words with the same sound but different spellings and meanings are:",["Synonyms","Antonyms","Homophones","Homonyms"],2,0,10,"Meet and meat is an example.","","Same sound = homophone.",[],"",0,"",0],["The homophone of \"meat\" is:",["Mate","Melt","Mean","Meet"],3,0,10,"Meat is flesh for food.","","Meat = meet.",[],"",0,"",0],["The homophone of \"wait\" is:",["Wake","Wire","Weight","Wade"],2,0,10,"The book gives this pair.","","Wait = weight.",[],"",0,"",0],["The homophone of \"peace\" is:",["Place","Piece","Pace","Peach"],1,0,10,"The book gives this pair.","","Peace = piece.",[],"",0,"",0],["The homophone of \"price\" is:",["Prise","Prince","Pride","Prize"],3,0,10,"The book gives this pair.","","Price = prize.",[],"",0,"",0],["The homophone of \"allowed\" is:",["Aloof","Aloud","Alone","Allow"],1,0,10,"Aloud means to speak out.","","Allowed = aloud.",[],"",0,"",0],["The homophone of \"weather\" is:",["Wither","Weaver","Water","Whether"],3,0,10,"The book gives this pair.","","Weather = whether.",[],"",0,"",0]]},{"id":"8.6","t":"8.6 Polysemy and Hyponymy","q":[["The existence of many meanings of the same word is:",["Polysemy","Synonymy","Homophony","Hyponymy"],0,0,10,"Head and staff are examples.","","Many meanings = polysemy.",[],"",0,"",0],["A word whose meaning includes several others is a:",["Synonym word","Acronym word","Homophone word","Super-ordinate word"],3,0,10,"Cutlery includes knife, fork and spoon.","","Umbrella word = super-ordinate.",[],"",0,"",0],["The super-ordinate word for knife, fork and spoon is:",["Cutlery","Fruits","Furniture","Flowers"],0,0,10,"Furniture covers chair, bed and wardrobe.","","Knife, fork = cutlery.",[],"",0,"",0],["The super-ordinate word for chair, bed and wardrobe is:",["Cutlery","Fruits","Furniture","Institution"],2,0,10,"Stool is another.","","Chair, bed = furniture.",[],"",0,"",0],["The super-ordinate word for mango, pawpaw and apple is:",["Furniture","Flowers","Cutlery","Fruits"],3,0,10,"Banana is another.","","Mango = fruits.",[],"",0,"",0]]},{"id":"8.7","t":"8.7 Acronyms","q":[["Words formed from the initial letters of a group of words are:",["Synonyms","Acronyms","Homonyms","Antonyms"],1,0,10,"JAMB and OPEC are examples.","","Initials = acronym.",[],"",0,"",0],["OPEC stands for:",["Organization of Peaceful Exporting Countries","Organization of Petroleum Exporting Countries","Oil Producers and Exporters Council","Organization of Petroleum and Energy Companies"],1,0,10,"The book lists it among acronyms.","","OPEC = petroleum exporters.",[],"",0,"",0],["NAFDAC stands for:",["National Agency for Food Drug Administration and Control","National Agency for Food and Drug Associations","Nigerian Agency for Food Drug and Chemicals","National Authority for Food and Drug Control"],0,0,10,"The book lists it among acronyms.","","NAFDAC = food drug administration and control.",[],"",0,"",0],["NPC stands for:",["Nigerian Police Corps","National Population Commission","National Press Council","National Planning Council"],1,0,10,"The book lists it among acronyms.","","NPC = population commission.",[],"",0,"",0],["ECOWAS stands for:",["Economic Council of West African States","Economic Community of Western African Societies","Economic Community of West African States","Economic Commission of West African States"],2,0,10,"The book lists it among acronyms.","","ECOWAS = economic community.",[],"",0,"",0],["FBI stands for:",["Federal Bureau of Investigation","Federal Board of Investigation","Foreign Bureau of Intelligence","Federal Bureau of Information"],0,0,10,"The book lists it among acronyms.","","FBI = bureau of investigation.",[],"",0,"",0]]}]},{"id":"9","t":"Chapter 9: The Paragraph","subs":[{"id":"9.1","t":"9.1 Meaning of a Paragraph","q":[["A paragraph is a combination of sentences dealing with a:",["Single theme","Different themes","Single word","List of titles"],0,0,10,"It forms a distinct section of a piece of writing.","","One theme.",[],"",0,"",0],["A paragraph is set off by:",["Indenting the first line","A full stop","Capital letters","A hyphen"],0,0,10,"Subsequent lines start from the margin.","","Indent the first line.",[],"",0,"",0],["The length of a paragraph is usually decided by:",["The topic at hand","The font","A fixed rule","The lecturer"],0,0,10,"The book says there is no hard and fast rule.","","Topic decides length.",[],"",0,"",0],["A paragraph can consist of:",["One sentence","Only a hundred words","Only ten sentences","Only five sentences"],0,0,10,"Business letters often use single-sentence paragraphs.","","One sentence is fine.",[],"",0,"",0]]},{"id":"9.2","t":"9.2 Features of a Good Paragraph","q":[["Singling out a main idea for treatment in a paragraph is:",["Contrast","Coherence","Transition","Thematic unity"],3,0,10,"Every sentence must relate to the main idea.","","Main idea = unity.",[],"",0,"",0],["How a paragraph hangs together as a structural whole is:",["Contrast","Coherence","Thematic unity","Emphasis"],1,0,10,"It covers logical presentation of related ideas.","","Hangs together = coherence.",[],"",0,"",0],["Coherence is achieved with:",["Very long words","Capital letters","Short sentences only","Transitional words"],3,0,10,"They are cohesive markers showing the relationship of ideas.","","Coherence = transitions.",[],"",0,"",0]]},{"id":"9.3","t":"9.3 Transitional Words and Phrases","q":[["\"Indeed\" and \"in fact\" are used to:",["Conclude","Emphasise a point","Show contrast","Show result"],1,0,10,"They add emphasis.","","Indeed = emphasis.",[],"",0,"",0],["\"Therefore\" and \"consequently\" show:",["Similarity","Contrast","Sequence","Result"],3,0,10,"\"As a result\" and \"thus\" do the same.","","Therefore = result.",[],"",0,"",0],["\"For example\" and \"as an illustration\" are used to:",["Show contrast","Show result","Conclude","Give an example"],3,0,10,"They illustrate a point.","","For example = illustrate.",[],"",0,"",0],["\"Similarly\" and \"likewise\" show:",["Result","Contrast","Similarity","Conclusion"],2,0,10,"\"In the same way\" does the same.","","Likewise = similarity.",[],"",0,"",0],["\"However\" and \"on the other hand\" show:",["Contrast","Result","Similarity","Sequence"],0,0,10,"\"Nevertheless\" is another.","","However = contrast.",[],"",0,"",0],["\"First\", \"next\" and \"finally\" show:",["Result","Similarity","Contrast","Sequence"],3,0,10,"They enumerate points.","","First, next = sequence.",[],"",0,"",0],["\"Furthermore\" and \"in other words\" are used to:",["Contrast","Show result","Amplify or expand","Conclude"],2,0,10,"They add to a point.","","Furthermore = expand.",[],"",0,"",0],["\"To sum up\" and \"in conclusion\" are used to:",["Show similarity","Give an example","Indicate a conclusion","Show contrast"],2,0,10,"\"In a nutshell\" is another.","","Sum up = conclude.",[],"",0,"",0]]},{"id":"9.4","t":"9.4 Types of Paragraph","q":[["The paragraph that announces the purpose of the essay is the:",["Transitional paragraph","Concluding paragraph","Introductory paragraph","Body paragraph"],2,0,10,"It prepares the reader for what to expect.","","Start = introductory.",[],"",0,"",0],["Every essay or report must have an:",["Opening quotation","Introductory paragraph","Appendix","Diagram"],1,0,10,"The introduction is the beginning.","","Always an introduction.",[],"",0,"",0],["The paragraph that shows how the essay moves from one point to another is the:",["Concluding paragraph","Introductory paragraph","Transitional paragraph","Opening paragraph"],2,0,10,"It links what was written to what comes next.","","Move on = transitional.",[],"",0,"",0],["The paragraph that rounds off the discussion is the:",["Introductory paragraph","Concluding paragraph","Transitional paragraph","Body paragraph"],1,0,10,"It summarises what has been said.","","End = concluding.",[],"",0,"",0],["\"In closing\" and \"to conclude\" are found in the:",["Introductory paragraph","Concluding paragraph","Title","Transitional paragraph"],1,0,10,"They round off the essay.","","Closing words = concluding.",[],"",0,"",0]]}]},{"id":"10","t":"Chapter 10: Essay or Continuous Writing","subs":[{"id":"10.1","t":"10.1 Tips for Good Writing","q":[["A good writer sets his goals:",["Before writing","During editing","Never","After writing"],0,0,10,"It is the first tip for good writing.","","Goals first.",[],"",0,"",0],["A good writer should employ:",["Native language words","Rare words","Simple English words","Slang"],2,0,10,"He should also be economical with words.","","Keep words simple.",[],"",0,"",0],["A good writer arranges facts in order of:",["Length","Alphabet","Importance","Spelling"],2,0,10,"The book lists this tip.","","Facts by importance.",[],"",0,"",0],["A good writer should avoid interference from:",["The use of spelling","The use of paragraphs","The use of punctuation","His native language"],3,0,10,"He should divorce his mind from native language features.","","Avoid mother-tongue interference.",[],"",0,"",0]]},{"id":"10.2","t":"10.2 Types of Writing and Essay","q":[["An essay that tells a story or gives an account of an event is:",["Descriptive","Expository","Argumentative","Narrative"],3,0,10,"It retells past events in order.","","Story = narrative.",[],"",0,"",0],["An essay that creates a mental picture of an object, person or scene is:",["Descriptive","Expository","Narrative","Argumentative"],0,0,10,"\"An Excursion to Olumo Rock\" is an example.","","Picture = descriptive.",[],"",0,"",0],["An essay that persuades the reader to agree with the writer is:",["Descriptive","Expository","Argumentative","Narrative"],2,0,10,"The writer argues for or against a motion.","","Persuade = argumentative.",[],"",0,"",0],["An essay that explains an idea or how to do something is:",["Descriptive","Expository","Narrative","Argumentative"],1,0,10,"It explains a process or how things work.","","Explain = expository.",[],"",0,"",0],["\"A wedding ceremony I attended recently\" is a:",["Argumentative essay","Narrative essay","Descriptive essay","Expository essay"],1,0,10,"It tells of an event.","","Wedding story = narrative.",[],"",0,"",0],["\"An Excursion to Olumo Rock\" is a:",["Descriptive essay","Narrative essay","Argumentative essay","Expository essay"],0,0,10,"It describes a place.","","Excursion = descriptive.",[],"",0,"",0],["Which is a type of writing named in the book?",["Song writing","Poem writing","Article writing","Script writing"],2,0,10,"Others are letter writing and report writing.","","Letter, article, report.",[],"",0,"",0]]},{"id":"10.3","t":"10.3 Stages in Writing","q":[["How many stages of writing does the book list?",["Three","Two","Four","Five"],0,0,10,"They are pre-writing, writing and re-writing.","","Stages = 3.",[],"",0,"",0],["Thinking about what the topic requires is:",["Writing","Brainstorming","Outlining","Re-writing"],1,0,10,"It draws on observation, reading and lectures.","","Think = brainstorm.",[],"",0,"",0],["Jotting down points on the topic is:",["Brainstorming","Re-writing","Outlining","Conclusion"],2,0,10,"It comes in the pre-writing stage.","","Points = outline.",[],"",0,"",0],["The part of an essay that must arouse the reader's interest is the:",["Body","Title","Conclusion","Introduction"],3,0,10,"It should hold the reader spell-bound.","","Intro = interest.",[],"",0,"",0],["The bulk of the mechanics of essay writing appears in the:",["Introduction","Body","Title","Conclusion"],1,0,10,"Punctuation, concord and tense show here.","","Body = mechanics.",[],"",0,"",0],["The writer makes his stand known in the:",["Conclusion","Introduction","Body","Title"],0,0,10,"It rounds off the essay.","","Stand = conclusion.",[],"",0,"",0],["Reading through an essay to correct mistakes is:",["Drafting","Re-writing","Outlining","Brainstorming"],1,0,10,"It is the last stage.","","Correct = re-writing.",[],"",0,"",0]]},{"id":"10.4","t":"10.4 Report Writing","q":[["Report writing is the documentation of:",["A story told to children","A diary of private thoughts","An account of an event or work","A poem about an event"],2,0,10,"It includes conclusions and recommendations.","","Report = account.",[],"",0,"",0],["A report is guided by the:",["Title page of the work","Terms of reference","Footnote of the work","Index of the work"],1,0,10,"They are directives from whoever assigns the report.","","Terms of reference.",[],"",0,"",0],["Which is part of the terms of reference?",["Font","Colour of the paper","Price","Purpose of the report"],3,0,10,"Others are subject matter, audience and scope.","","Purpose and scope.",[],"",0,"",0],["The scope of a report refers to its:",["Cover","Time limit","Colour","Title"],1,0,10,"The book gives time limit as the scope.","","Scope = time limit.",[],"",0,"",0],["Which is NOT a type of report in the book?",["Personal report","Routine report","Annual report","Statutory report"],0,0,10,"Others are informal, formal and auditor's reports.","","No \"personal\" report.",[],"",0,"",0],["Recommendations are part of a:",["Letter of love","Diary","Poem","Report"],3,0,10,"The sample report on office security ends with them.","","Recommendations in report.",[],"",0,"",0],["Reports of meetings and committees are written in:",["Third person, past tense","First person, past tense","Third person, future tense","Second person, past tense"],0,0,10,"The book says so.","","Meeting report = third person, past.",[],"",0,"",0]]},{"id":"10.5","t":"10.5 Memorandum","q":[["A memorandum is used to:",["Write poems for a company magazine","Tell stories to company staff","Draw maps of the grounds","Pass a message in a company"],3,0,10,"It is like a letter without a formal address.","","Memo = message.",[],"",0,"",0],["A memo within a company has no:",["The date of the memo","The body of the memo","The message of the memo","Formal address at the top"],3,0,10,"It is like a letter without it.","","No formal address.",[],"",0,"",0]]}]},{"id":"11","t":"Chapter 11: Letter, Speech and Summary Writing","subs":[{"id":"11.1","t":"11.1 Formal Letters","q":[["Formal letters are written to people who are:",["Our parents","Our siblings","Our friends","Not close to us"],3,0,10,"They are official or business letters.","","Formal = not close.",[],"",0,"",0],["Which is a formal letter?",["A letter to a sister","Application for a job","A letter to a friend","A letter to a loved one"],1,0,10,"Letters to the editor and letters of admission are also formal.","","Application = formal.",[],"",0,"",0],["In a formal letter, the writer's address goes at the:",["Top left-hand corner","Top right-hand corner","Bottom left corner","Centre of the page"],1,0,10,"Reference numbers go on the left.","","Address top right.",[],"",0,"",0],["Reference numbers in a formal letter go on the:",["Centre","Left-hand side","Bottom","Right-hand side"],1,0,10,"The writer's address is at the right.","","Reference left.",[],"",0,"",0],["The salutation in a formal letter is:",["Dear Sir or Dear Madam","Dear sister","Dear Diran","My dear daddy"],0,0,10,"It comes after the addressee's address.","","Formal = Dear Sir.",[],"",0,"",0],["The title or heading of a formal letter comes:",["After the salutation","After the signature","At the very end","Before the address"],0,0,10,"It sits on the next line after the salutation.","","Heading after salutation.",[],"",0,"",0],["A complimentary close for a formal letter is:",["Yours faithfully","Your loving son","Yours truly love","Yours affectionately"],0,0,10,"The example in the book is Yours faithfully.","","Formal close = faithfully.",[],"",0,"",0]]},{"id":"11.2","t":"11.2 Informal Letters","q":[["Informal letters are written to people who are:",["Officials in an office","Strangers to us","Close or related to us","Employers of ours"],2,0,10,"Examples are parents, siblings and friends.","","Informal = close.",[],"",0,"",0],["Which is an informal salutation?",["To whom it may concern","My dear daddy","Dear Sir","Dear Madam"],1,0,10,"It is written to a relative.","","Informal = my dear.",[],"",0,"",0],["Which is a complimentary close in an informal letter?",["Respectfully yours truly","With regards sir","Yours affectionately","Yours faithfully"],2,0,10,"The book also gives Your loving son.","","Informal close = affectionately.",[],"",0,"",0],["An informal letter's closing is followed by the writer's:",["Matric number","Full title","Address","First name"],3,0,10,"The book gives Nneka and Alimot as examples.","","Sign with first name.",[],"",0,"",0],["In an informal letter, the opening paragraph should:",["Be written in capital letters","Arouse the interest of the reader","Be formal and fixed","Be left out of the letter"],1,0,10,"No specific style is required.","","Opening interests the reader.",[],"",0,"",0]]},{"id":"11.3","t":"11.3 Speech Writing","q":[["Speech is a skill of:",["Drawing","Numeracy","Oracy","Literacy"],2,0,10,"It is a verbal representation of opinion.","","Speech = oracy.",[],"",0,"",0],["A formal speech is presented to:",["Artisans in a workshop","Market women in a village","Local communities and artisans","A formal audience such as a seminar"],3,0,10,"Informal speeches go to informal audiences.","","Formal = seminar.",[],"",0,"",0],["An informal speech is presented to:",["A workshop for staff members","A lecture for university students","Informal audience, like market women","A seminar of formal guests"],2,0,10,"The book gives local communities and artisans.","","Informal = market women.",[],"",0,"",0],["Which is a quality of a good speaker?",["Verbal fluency","Loud voice only","Silence","Long pauses"],0,0,10,"He also needs mastery of sounds and sentences.","","Speaker = fluency.",[],"",0,"",0],["The occasion that calls for a speech is its:",["Audience","Context","Medium","Objective"],1,0,10,"It may be political, social, religious or academic.","","Occasion = context.",[],"",0,"",0],["What a speaker aims to achieve at the end is the:",["Context","Audience","Objective","Time"],2,0,10,"The book calls it the objective or purpose.","","Aim = objective.",[],"",0,"",0],["A speech should not be too short or too long. This is about:",["Audience","Medium","Time","Context"],2,0,10,"The speaker should allocate a specific time.","","Length = time.",[],"",0,"",0]]},{"id":"11.4","t":"11.4 Summary Writing","q":[["A summary is the essential content of a text in:",["A different language","A longer form","A new topic","A shorter form"],3,0,10,"It must not misrepresent the central theme.","","Summary = shorter.",[],"",0,"",0],["The aim of a summary is to reduce the length without:",["Misrepresenting the theme","Using too many commas","Changing the title","Using too many verbs"],0,0,10,"The book states this.","","Keep the theme.",[],"",0,"",0],["In a summary, the main points of each paragraph are best put in an:",["Outline","Essay","Letter","Poem"],0,0,10,"Other important points go under them.","","Points in outline.",[],"",0,"",0],["A good summary is written:",["In capital letters","In a different language","In the author's words","In the writer's own words"],3,0,10,"It avoids extraneous material.","","Own words.",[],"",0,"",0],["In a summary you should avoid:",["Linking words","An outline","Extraneous materials","Reporting verbs"],2,0,10,"The book says do not bring in extra material to impress the marker.","","No extras.",[],"",0,"",0],["The first step in summarising is to:",["Count the words first","Write a title first","Rewrite the draft","Read and understand the text"],3,0,10,"The reader should get an overall impression after the first reading.","","Read first.",[],"",0,"",0]]}]},{"id":"12","t":"Chapter 12: Vocabulary Development II (Registers)","subs":[{"id":"12.1","t":"12.1 Health and Medicine","q":[["Which is a place where medical facilities are obtained?",["Dispensary","Toll gate","Motor park","Garage"],0,0,10,"Others are clinic, sick bay, health centre and maternity centre.","","Dispensary = medical.",[],"",0,"",0],["The hospital unit that deals with emergencies is the:",["Radiology","Casualty unit","Pharmacy","Mortuary"],1,0,10,"It is also called the emergency unit.","","Emergency = casualty.",[],"",0,"",0],["The hospital department where drugs are given out is the:",["Labour room","Mortuary","Pharmacy","Radiology"],2,0,10,"A pharmacist works there.","","Drugs = pharmacy.",[],"",0,"",0],["The hospital department for X-rays is:",["Physiotherapy","Orthopaedics","Pathology","Radiology"],3,0,10,"A radiologist works there.","","X-ray = radiology.",[],"",0,"",0],["A place where dead bodies are kept is the:",["Dressing room","Mortuary","Blood bank","Pharmacy"],1,0,10,"It is also called the morgue.","","Dead = mortuary.",[],"",0,"",0],["A place where blood is stored is the:",["Pharmacy","Labour room","Blood bank","Casualty"],2,0,10,"It is one of the parts of a hospital.","","Blood = blood bank.",[],"",0,"",0],["A doctor who treats children is a:",["Ophthalmologist","Paediatrician","Gynaecologist","Dermatologist"],1,0,10,"Ophthalmologist treats eyes.","","Children = paediatrician.",[],"",0,"",0],["A doctor who treats the eyes is an:",["Anaesthetist","Ophthalmologist","Paediatrician","Dermatologist"],1,0,10,"The book lists this specialist.","","Eyes = ophthalmologist.",[],"",0,"",0],["A doctor who treats the skin is a:",["Radiologist","Dermatologist","Paediatrician","Ophthalmologist"],1,0,10,"The book lists this specialist.","","Skin = dermatologist.",[],"",0,"",0],["A doctor who gives anaesthesia before an operation is an:",["Radiologist","Surgeon","Pharmacist","Anaesthetist"],3,0,10,"The book lists this specialist.","","Anaesthesia = anaesthetist.",[],"",0,"",0],["A doctor who treats women's reproductive health is a:",["Paediatrician","Dermatologist","Anaesthetist","Gynaecologist"],3,0,10,"The book lists this specialist.","","Women = gynaecologist.",[],"",0,"",0],["Which is a common disease listed in the book?",["Tuberculosis","Rickets","Scurvy","Rabies"],0,0,10,"The list includes malaria, cholera, typhoid and asthma.","","TB is listed.",[],"",0,"",0],["The medical instrument for checking the heart and lungs is the:",["Ambulance","Thermometer","Stretcher","Stethoscope"],3,0,10,"A thermometer measures temperature.","","Heart = stethoscope.",[],"",0,"",0],["A thermometer is used to measure:",["Pulse","Blood pressure","Temperature","Weight"],2,0,10,"The book lists it among health words.","","Thermometer = temperature.",[],"",0,"",0],["A vehicle for carrying the sick to hospital is an:",["Ambulance","Bandage","Stretcher","Drip"],0,0,10,"It is among the words for health.","","Sick transport = ambulance.",[],"",0,"",0]]},{"id":"12.2","t":"12.2 Road Transportation","q":[["A person walking on the road is a:",["Traffic warden","Driver","Pedestrian","Mechanic"],2,0,10,"The book lists road users.","","Walker = pedestrian.",[],"",0,"",0],["The person who controls traffic on the road is the:",["Mechanic","Driver","Pedestrian","Traffic warden"],3,0,10,"Traffic lights also control traffic.","","Control = warden.",[],"",0,"",0],["The part of a vehicle used for stopping it is the:",["Brake","Accelerator","Spanner","Ignition"],0,0,10,"The accelerator increases speed.","","Stop = brake.",[],"",0,"",0],["The part of a vehicle used to increase speed is the:",["Brake","Boot","Bonnet","Accelerator"],3,0,10,"The book lists both.","","Speed up = accelerator.",[],"",0,"",0],["The car's luggage compartment at the back is the:",["Bonnet","Boot","Radiator","Ignition"],1,0,10,"The bonnet covers the engine.","","Luggage = boot.",[],"",0,"",0],["The cover of a car engine is the:",["Bonnet","Boot","Spanner","Jack"],0,0,10,"The boot is at the back.","","Engine cover = bonnet.",[],"",0,"",0],["A tool used to lift a vehicle is a:",["Jack","Spanner","Radiator","Screwdriver"],0,0,10,"The book lists it among road words.","","Lift = jack.",[],"",0,"",0],["A road where fees are collected is at the:",["Flyover","Roundabout","Toll gate","Junction"],2,0,10,"The book lists toll collection.","","Fee = toll gate.",[],"",0,"",0],["A road structure that passes over another road is a:",["Roundabout","Check point","Flyover","Junction"],2,0,10,"An overhead bridge is for pedestrians.","","Over road = flyover.",[],"",0,"",0]]}]},{"id":"13","t":"Chapter 13: Denotation and Connotation","subs":[{"id":"13.1","t":"13.1 Denotation","q":[["The ordinary, surface meaning of a word is its:",["Connotation","Polysemy","Denotation","Homonymy"],2,0,10,"It is the dictionary meaning.","","Surface = denotation.",[],"",0,"",0],["The direct, explicit meaning given in the dictionary is:",["Connotation","Denotation","Hyponymy","Synonymy"],1,0,10,"It has no figurative meaning.","","Dictionary = denotation.",[],"",0,"",0],["The word denotation comes from the Greek word:",["Signum","Connotatum","Logos","Denotatum"],3,0,10,"To denote means to signify.","","Greek = denotatum.",[],"",0,"",0],["To denote means to:",["Signify","Suggest","Hide","Repeat"],0,0,10,"Every object has a reference or signifier.","","Denote = signify.",[],"",0,"",0],["In \"The word rabbit\", the denotation is:",["A fast runner in a race","An animal with long ears","A shy person who runs away","A pet name for a child"],1,0,10,"The reader can picture its reference in life.","","Rabbit = the animal.",[],"",0,"",0],["\"The cripple was carried on the shoulder of the man\" uses \"cripple\" in a:",["Denotative sense","Figurative sense","Connotative sense","Idiomatic sense"],0,0,10,"It means a physically disabled person.","","Literal = denotative.",[],"",0,"",0],["\"The stench of the dead animal has polluted the environment\" uses \"stench\" in a:",["Connotative sense","Denotative sense","Figurative sense","Idiomatic sense"],1,0,10,"It is literal there.","","Literal stench = denotative.",[],"",0,"",0]]},{"id":"13.2","t":"13.2 Connotation","q":[["The meaning a word suggests beyond its ordinary meaning is its:",["Acronym","Denotation","Homonym","Connotation"],3,0,10,"It is the deep-level meaning.","","Suggested = connotation.",[],"",0,"",0],["Connotation is often the result of:",["Grammar rules","Spelling rules","Dictionary rules","Feelings about a word"],3,0,10,"It is extra linguistic.","","Feelings = connotation.",[],"",0,"",0],["Connotation is meant to arouse:",["Feelings","Dates","Spellings","Numbers"],0,0,10,"The feelings may be pleasant or unpleasant.","","Connotation = feelings.",[],"",0,"",0],["\"Power supply in Nigeria is epileptic\" uses \"epileptic\" in a:",["Dictionary sense","Denotative sense","Literal sense","Connotative sense"],3,0,10,"It means unreliable.","","Figurative = connotative.",[],"",0,"",0],["\"ASUU strike has crippled the university system\" uses \"crippled\" in a:",["Dictionary sense","Literal sense","Connotative sense","Denotative sense"],2,0,10,"It means damaged badly.","","Crippled here = connotation.",[],"",0,"",0],["\"Don't be a woman at the trial\" uses \"woman\" to mean:",["Mother","Female","Emotional","Adult"],2,0,10,"It is used connotatively.","","Woman here = emotional.",[],"",0,"",0],["The denotative meaning of \"woman\" in the book is:",["An adult female","A mother of many","A weak person","An emotional person"],0,0,10,"Connotative uses carry other meanings.","","Woman = adult female.",[],"",0,"",0],["Calling a person a \"rat\" or \"pig\" is an example of:",["Acronym","Synonymy","Connotation","Denotation"],2,0,10,"It depends on our attitude to him.","","Rat = connotation.",[],"",0,"",0],["\"You are the light of the world\" uses \"light\" in a:",["Denotative sense","Connotative sense","Dictionary sense","Literal sense"],1,0,10,"It means a guide or example.","","Figurative light = connotation.",[],"",0,"",0]]}]}]}]};
+const COURSE='GST101', SUBJECT_KEY='gst101', RUN_KEY='gst101_run_v1';
+const TYPES=['Recall','Understanding','Clinical case','Calculation'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0');};
+
+const IMGS={};
+const CAPS={};
+let ft=esc;
+
+function figHTML(q){
+  if(!(q.x&&typeof q.x==='string'&&IMGS[q.x]))return '';
+  return '<img class="qimg" id="qimgEl" src="'+IMGS[q.x]+'" alt="Figure for this question">'+(CAPS[q.x]?'<div class="cap">'+esc(CAPS[q.x])+'</div>':'')+'<div class="tapnote">Tap the picture to open it full screen and zoom</div>';
+}
+let zoom=100;
+function setZoom(z){zoom=Math.max(100,Math.min(400,z));$('iimg').style.width=zoom+'%';}
+function openImg(src){$('iimg').src=src;setZoom(100);$('iscr').scrollTo(0,0);$('iov').classList.add('show');}
+$('zIn').onclick=()=>setZoom(zoom+50);$('zOut').onclick=()=>setZoom(zoom-50);
+$('zClose').onclick=()=>$('iov').classList.remove('show');
+$('iimg').onclick=()=>setZoom(zoom>=200?100:200);
+
+function showStem(q,rev){
+  $('qtext').textContent=q.stem;
+  $('qfig').innerHTML=figHTML(q);
+  const im=$('qimgEl');if(im)im.onclick=()=>openImg(IMGS[q.x]);
+}
+
+/* ---------- flatten the DATA block ---------- */
+const TOPICS=[],SUBS=[],SUBBY={},QBY={};
+D.groups.forEach((g,gi)=>g.topics.forEach(t=>{
+  const T={id:t.id,t:t.t,gi,ti:TOPICS.length,subs:[]};TOPICS.push(T);
+  t.subs.forEach(s=>{
+    const S={id:s.id,t:s.t,ti:T.ti,gi,qs:[]};
+    s.q.forEach((q,i)=>{const Q={id:s.id+'#'+i,sub:S,stem:q[0],opts:q[1],ans:q[2],type:q[3],secs:q[3]===3?20:10,x:q[12],exp:q[5],trap:q[6],hack:q[7],wrong:q[8],recall:q[9],clin:q[10],src:q[11]};S.qs.push(Q);QBY[Q.id]=Q;});
+    S.secs=S.qs.reduce((a,q)=>a+q.secs,0);S.mins=Math.ceil(S.secs/60);S.idx=SUBS.length;
+    SUBS.push(S);SUBBY[S.id]=S;T.subs.push(S);
+  });
+}));
+TOPICS.forEach(t=>{t.n=t.subs.reduce((a,s)=>a+s.qs.length,0);t.mins=t.subs.reduce((a,s)=>a+s.mins,0);});
+const GROUPS=D.groups.map((g,gi)=>{const tp=TOPICS.filter(t=>t.gi===gi);return {t:g.t,topics:tp,n:tp.reduce((a,t)=>a+t.n,0),mins:tp.reduce((a,t)=>a+t.mins,0)};});
+const shortT=t=>{const p=t.t.split(': ');const rest=p.slice(1).join(': ')||t.t;return (/^\d+$/.test(t.id)?'Ch '+t.id:'App '+t.id)+' · '+rest;};
+const cut=(s,n)=>{s=s.split(/ \(|,|:/)[0].trim();if(s.length<=n)return s;const w=s.slice(0,n).replace(/\s+\S*$/,'');return (w||s.slice(0,n))+'…';};
+const topicName=t=>cut(t.t.replace(/^Chapter \d+:\s*/,'').replace(/^Appendix [A-Z]:?\s*/,''),24);
+const subName=s=>cut(s.t.replace(/^[A-Z]?\d+(?:\.\d+)?\s+/,''),24);
+const tagOf=q=>topicName(TOPICS[q.sub.ti])+' › '+subName(q.sub);
+try{if(window.IndigeneHistory&&IndigeneHistory.registerStruct)IndigeneHistory.registerStruct(COURSE,{title:"GST 101 · Use of English",chapters:TOPICS.map(t=>({t:t.t,n:t.n,s:t.subs.map(s=>s.t)}))});}catch(e){}
+
+/* access gate: cbt-lock.js, same as bio101 and chm102 */
+let lock=null;
+async function loadLock(){
+  try{lock=await import('../cbt-lock.js');}
+  catch(e){try{lock=await import('/cbt-lock.js');}catch(e2){lock=null;}}
+}
+const lockReady=loadLock();
+async function gate(){
+  try{await lockReady;}catch(e){}
+  const lockDown=()=>{$('app').innerHTML='<div style="max-width:380px;margin:30px auto;padding:26px 20px;text-align:center;background:#130a05;border:1.5px solid #6b3a1a;border-radius:20px;color:#bf9d86;line-height:1.5"><div style="font-weight:800;font-size:20px;color:#ffc24a;margin-bottom:8px">Connect once</div>We could not check your access. Connect to the internet and refresh this page.</div>';};
+  if(!lock||typeof lock.checkCbtAccess!=='function'){lockDown();return false;}
+  try{
+    const r=await lock.checkCbtAccess(SUBJECT_KEY);
+    if(r&&r.blocked){lock.renderCbtLockScreen($('app'),r.reason);return false;}
+  }catch(e){lockDown();return false;}
+  return true;
+}
+
+/* ---------- grading ---------- */
+const grade=p=>p>=70?'A':p>=60?'B':p>=50?'C':p>=45?'D':p>=40?'E':'F';
+const PASS=50;
+
+/* ---------- menu ---------- */
+let R=null,timer=null,curId=null,curT0=0;
+const AVG_SECS=SUBS.reduce((a,s)=>a+s.secs,0)/SUBS.reduce((a,s)=>a+s.qs.length,0);
+const TIME_KEY='gst101_timer_on';
+let timerOn=true;try{timerOn=localStorage.getItem(TIME_KEY)!=='0';}catch(e){}
+let runMode='full';const selSet=new Set(),openCh=new Set();
+const selSubs=()=>SUBS.filter(s=>selSet.has(s.id));
+const TOTAL=SUBS.reduce((a,s)=>a+s.qs.length,0);
+const FULL_N=Math.min(500,TOTAL),HALF_N=TOTAL>=500?250:Math.round(TOTAL/2),QUICK_N=Math.min(50,TOTAL);
+const minsOf=secs=>Math.max(1,Math.ceil(secs/60));
+/* questions served in earlier runs are kept per browser so new runs favour fresh ones */
+let SEEN=new Set();try{SEEN=new Set(JSON.parse(localStorage.getItem('gst101_seen')||'[]'));}catch(e){}
+function saveSeen(){try{localStorage.setItem('gst101_seen',JSON.stringify([...SEEN]));}catch(e){}}
+function freshFirst(arr){const a=shuffle(arr.slice());return a.filter(q=>!SEEN.has(q.id)).concat(a.filter(q=>SEEN.has(q.id)));}
+function markSeen(pool){pool.forEach(q=>SEEN.add(q.id));if(SEEN.size>=TOTAL)SEEN=new Set();saveSeen();}
+/* fair sample: every chapter appears in proportion to its size */
+function sampleFair(n){
+  const groups=TOPICS.map(t=>freshFirst(t.subs.flatMap(s=>s.qs)));
+  const total=groups.reduce((a,g)=>a+g.length,0);
+  const exact=groups.map(g=>g.length*n/total),take=exact.map(Math.floor);
+  let left=n-take.reduce((a,b)=>a+b,0);
+  exact.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]).forEach(([f,i])=>{if(left>0&&take[i]<groups[i].length){take[i]++;left--;}});
+  let out=[];groups.forEach((g,i)=>{out=out.concat(g.slice(0,take[i]));});
+  return shuffle(out);
+}
+function pickPool(){
+  if(runMode==='full')return sampleFair(FULL_N);
+  if(runMode==='half')return sampleFair(HALF_N);
+  if(runMode==='quick')return sampleFair(QUICK_N);
+  return shuffle(selSubs().flatMap(s=>s.qs));
+}
+function clockFor(pool){
+  if(runMode==='session')return selSubs().reduce((a,s)=>a+s.mins,0)*60;
+  return minsOf(pool.reduce((a,q)=>a+q.secs,0))*60;
+}
+function sumText(){
+  if(runMode==='session'&&!selSet.size)return 'Tick one or more topics';
+  let n,m;
+  if(runMode==='session'){const subs=selSubs();n=subs.reduce((a,s)=>a+s.qs.length,0);m=subs.reduce((a,s)=>a+s.mins,0);}
+  else{const N={full:FULL_N,half:HALF_N,quick:QUICK_N}[runMode];n=N;m=minsOf(N*AVG_SECS);}
+  return n+' questions · '+(timerOn?(runMode==='session'?'':'about ')+(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m)+' min':'untimed study');
+}
+function renderMenu(){
+  const hm=m=>m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min':m+' min';
+  const cardT=m=>m==='session'?'pick below':(timerOn?'about '+hm(minsOf(({full:FULL_N,half:HALF_N,quick:QUICK_N})[m]*AVG_SECS)):'untimed');
+  const cards=[['full',FULL_N,'Full CBT'],['quick',QUICK_N,'Quick Drill'],['half',HALF_N,'Half Run'],['session','🎯','By Chapter']];
+  $('runs').innerHTML=cards.map(c=>`<button class="run${c[0]===runMode?' sel':''}" data-m="${c[0]}"><span class="n">${c[1]}</span>${c[2]}<small>${cardT(c[0])}</small></button>`).join('');
+  document.querySelectorAll('.run').forEach(b=>b.onclick=()=>{runMode=b.dataset.m;renderMenu();});
+  $('chaps').classList.toggle('show',runMode==='session');
+  const tot=selSubs().reduce((a,s)=>({n:a.n+s.qs.length,m:a.m+s.mins}),{n:0,m:0});
+  let h='<div class="tools"><button id="selAll">Select all</button><button id="selNone">Clear</button></div>';
+  h+=TOPICS.map((t,i)=>{
+    const k=t.subs.filter(s=>selSet.has(s.id)).length,all=k===t.subs.length,open=openCh.has(i);
+    let x=`<div class="chap${k?' on':''}" data-i="${i}"><span class="box" data-b="${i}">${all?'✓':k?'–':''}</span><span class="nm">${esc(shortT(t))}<br><small style="color:#bf9d8a">${k?k+' of '+t.subs.length+' sections ticked':'tap to open sections'}</small></span><span class="ct">${t.n}${timerOn?'<br>'+hm(t.mins):''}</span></div>`;
+    if(open)x+='<div class="secs">'+t.subs.map((s,si)=>'<button class="sec'+(selSet.has(s.id)?' on':'')+'" data-s="'+s.id+'">'+(selSet.has(s.id)?'✓ ':'')+esc(s.t)+' · '+s.qs.length+(timerOn?' · '+hm(s.mins):'')+'</button>').join('')+'</div>';
+    return x;
+  }).join('');
+  if(selSet.size)h+=`<div class="msg" style="margin:8px 0;color:var(--gold);text-align:center"><b>${selSet.size} section${selSet.size>1?'s':''} ticked · ${tot.n} questions${timerOn?' · '+hm(tot.m):''}</b></div>`;
+  $('chapList').innerHTML=h;
+  document.querySelectorAll('.chap').forEach(d=>d.onclick=e=>{
+    const i=+d.dataset.i,t=TOPICS[i];
+    if(e.target.closest('.box')){const all=t.subs.every(s=>selSet.has(s.id));t.subs.forEach(s=>all?selSet.delete(s.id):selSet.add(s.id));openCh.add(i);}
+    else{openCh.has(i)?openCh.delete(i):openCh.add(i);}
+    renderMenu();});
+  document.querySelectorAll('.sec').forEach(b=>b.onclick=()=>{const id=b.dataset.s;selSet.has(id)?selSet.delete(id):selSet.add(id);renderMenu();});
+  $('selAll').onclick=()=>{SUBS.forEach(s=>selSet.add(s.id));renderMenu();};
+  $('selNone').onclick=()=>{selSet.clear();renderMenu();};
+  const tb=$('timerBtn');tb.classList.toggle('off',!timerOn);
+  tb.textContent=timerOn?'⏱ Timer: ON':'⏱ Timer: OFF';
+  $('timerNote').textContent=timerOn?'10 s a question, 20 s a calculation.':'No clock, instant answers.';
+}
+$('timerBtn').onclick=()=>{timerOn=!timerOn;try{localStorage.setItem(TIME_KEY,timerOn?'1':'0');}catch(e){}renderMenu();};
+
+/* ---------- saved run (resume) ---------- */
+function loadRun(){try{const r=JSON.parse(localStorage.getItem(RUN_KEY)||'null');return(r&&r.order&&!r.done)?r:null;}catch(e){return null;}}
+function saveRun(){try{if(R)localStorage.setItem(RUN_KEY,JSON.stringify(R));}catch(e){}}
+function clearRun(){try{localStorage.removeItem(RUN_KEY);}catch(e){}}
+function renderResume(){
+  const r=loadRun();
+  if(!r){$('resume').innerHTML='';return;}
+  const left=r.practice?null:Math.max(0,Math.round((r.endAt-Date.now())/1000));
+  const done=Object.keys(r.pick).length;
+  $('resume').innerHTML=`<div class="resume"><b>Unfinished run</b><br>${done} of ${r.order.length} answered${r.practice?' · practice':' · '+(left>0?fmt(left)+' left on the clock':'time is up')}<div class="rb"><button class="p" id="rsY">${!r.practice&&left<=0?'See my score':'Resume'}</button><button id="rsN">Discard</button></div></div>`;
+  $('rsY').onclick=()=>{R=r;showQuiz();};
+  $('rsN').onclick=()=>{clearRun();renderResume();};
+}
+
+/* ---------- starting a run ---------- */
+async function startFromMenu(){
+  if(runMode==='session'&&!selSet.size){toast('Tick at least one topic');return;}
+  if(loadRun()){toast('Finish or discard the unfinished run first');return;}
+  if(!(await gate()))return;
+  const pool=pickPool();
+  if(!pool.length){toast('Nothing to practise there');return;}
+  markSeen(pool);
+  beginRun(pool.map(q=>q.id),!timerOn,timerOn?clockFor(pool):0,false);
+}
+$('startBtn').onclick=startFromMenu;
+function beginRun(order,practice,total,redo){
+  R={order,perm:{},pick:{},flag:{},spent:{},used:{},w:{},idx:0,total,practice,redo,started:Date.now(),endAt:practice?0:Date.now()+total*1000,done:false};
+  order.forEach(id=>R.perm[id]=shuffle([0,1,2,3]));
+  saveRun();showQuiz();
+}
+function showQuiz(){
+  RV=null;quizUI(false);
+  ['setup','result','review'].forEach(x=>$(x).classList.add('hidden'));
+  $('quiz').classList.remove('hidden');window.scrollTo(0,0);
+  if(R.idx>=R.order.length)R.idx=0;
+  renderQ();
+  clearInterval(timer);
+  if(!R.practice){timer=setInterval(tick,1000);tick();}else{$('clock').textContent='Untimed';$('clock').classList.remove('low');}
+}
+
+/* ---------- the timer ---------- */
+function banner(m){const w=$('warn');w.textContent=m;w.classList.add('show');setTimeout(()=>w.classList.remove('show'),4500);}
+let barAt=0;
+function hideBar(){const b=$('redbar');b.className='redbar';b.textContent='';document.body.classList.remove('hasbar');barAt=0;}
+/* long red bar across the top for the last 5 minutes, pulsing at first, then a slimmer bar with the countdown */
+function redBar(left){
+  if(!R||R.practice||R.done||R.total<=300||left>300||left<=0){ if($('redbar').classList.contains('show'))hideBar(); return; }
+  if(!barAt)barAt=Date.now();
+  const one=left<=60,big=Date.now()-barAt<9000;
+  const b=$('redbar');
+  b.className='redbar show'+(one?' one':'')+(big?' big':'');
+  b.textContent=(one?'🔥 1 MIN LEFT':'⏰ 5 MIN LEFT')+'  ·  '+fmt(left);
+  document.body.classList.add('hasbar');
+}
+function tick(){
+  if(!R||R.practice||R.done)return;
+  const left=Math.max(0,Math.round((R.endAt-Date.now())/1000));
+  $('clock').textContent=fmt(left);$('clock').classList.toggle('low',left<=300);
+  if(R.total>600&&left<=600&&!R.w[600]){R.w[600]=1;banner('10 minutes left');saveRun();}
+  redBar(left);
+  if(left<=0){hideBar();banner('Time is up');submit(true);}
+}
+
+/* ---------- time spent on each question (silent) ---------- */
+function enter(){curId=R.order[R.idx];curT0=Date.now();}
+function leave(){if(R&&curId){R.spent[curId]=(R.spent[curId]||0)+Math.round((Date.now()-curT0)/1000);}curId=null;}
+
+/* ---------- question screen ---------- */
+const L=['A','B','C','D'];
+function renderQ(){
+  leave();enter();
+  const id=R.order[R.idx],q=QBY[id],perm=R.perm[id],pick=R.pick[id],ans=pick!==undefined;
+  $('qpos').textContent=`Q ${R.idx+1} / ${R.order.length} · ${Object.keys(R.pick).length} answered`;
+  $('bar').style.width=(Object.keys(R.pick).length/R.order.length*100)+'%';
+  $('chtag').textContent=tagOf(q);
+  showStem(q,R.practice&&ans);
+  const lockIt=R.practice&&ans;
+  $('opts').innerHTML=perm.map((oi,pos)=>{
+    let c='opt';
+    if(lockIt){c+=' locked';if(oi===q.ans)c+=' correct';else if(oi===pick)c+=' wrong';}
+    else if(!R.practice&&pick===oi)c+=' picked';
+    return `<button class="${c}" data-oi="${oi}"><span class="l">${L[pos]}</span><span>${ft(q.opts[oi])}</span></button>`;
+  }).join('');
+  document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>choose(+b.dataset.oi));
+  $('fb').innerHTML=lockIt?`<div class="fb"><div class="v ${pick===q.ans?'ok':'no'}">${pick===q.ans?'✅ Correct!':'❌ Not quite'}</div>${detailHTML(q,perm,pick)}</div>`:'';
+  $('prev').disabled=R.idx===0;
+  $('next').textContent=R.idx===R.order.length-1?'Finish ▶':'Next ▶';
+  $('flagBtn').classList.toggle('on',!!R.flag[id]);
+  $('flagBtn').textContent=R.flag[id]?'🚩 Flagged':'🚩 Flag';
+  saveRun();
+}
+function choose(oi){
+  const id=R.order[R.idx];
+  if(R.practice&&R.pick[id]!==undefined)return;
+  const first=R.pick[id]===undefined;
+  R.pick[id]=oi;
+  if(first){try{if(lock&&typeof lock.recordCbtQuestionUsed==='function')lock.recordCbtQuestionUsed();}catch(e){}}
+  renderQ();
+}
+function go(n){if(n<0||n>=R.order.length)return;R.idx=n;renderQ();}
+$('prev').onclick=()=>RV?rvGo(RV.i-1):go(R.idx-1);
+$('next').onclick=()=>{if(RV){if(RV.i===RV.ids.length-1)exitReview();else rvGo(RV.i+1);return;}if(R.idx===R.order.length-1)finishClick();else go(R.idx+1);};
+$('flagBtn').onclick=()=>{const id=R.order[R.idx];if(R.flag[id])delete R.flag[id];else R.flag[id]=1;renderQ();};
+$('finishBtn').onclick=()=>RV?exitReview():finishClick();
+
+/* ---------- map ---------- */
+$('mapBtn').onclick=()=>{
+  if(RV){
+    $('map').innerHTML=RV.ids.map((id,i)=>{const s=rvStat(id);return `<button class="${s==='skip'?'':s}${i===RV.i?' cur':''}" data-i="${i}">${i+1}</button>`;}).join('');
+    document.querySelectorAll('#map button').forEach(b=>b.onclick=()=>{$('ov').classList.remove('show');rvGo(+b.dataset.i);});
+  }else{
+    $('map').innerHTML=R.order.map((id,i)=>{let c='';if(R.flag[id])c='flg';else if(R.pick[id]!==undefined)c='ans';if(i===R.idx)c+=' cur';return `<button class="${c}" data-i="${i}">${i+1}</button>`;}).join('');
+    document.querySelectorAll('#map button').forEach(b=>b.onclick=()=>{$('ov').classList.remove('show');go(+b.dataset.i);});
+  }
+  $('ov').classList.add('show');
+};
+$('closeMap').onclick=()=>$('ov').classList.remove('show');
+
+/* ---------- finishing ---------- */
+function finishClick(){
+  const un=R.order.length-Object.keys(R.pick).length;
+  if(un>0){$('cmsg').textContent=`You have ${un} unanswered question${un>1?'s':''}. Unanswered questions score zero.`;$('cov').classList.add('show');}
+  else submit(false);
+}
+$('cYes').onclick=()=>{$('cov').classList.remove('show');submit(false);};
+$('cNo').onclick=()=>$('cov').classList.remove('show');
+
+function compute(){
+  const per={};let ok=0,no=0,skip=0;
+  R.order.forEach(id=>{
+    const q=QBY[id],p=R.pick[id],s=per[q.sub.id]||(per[q.sub.id]={sub:q.sub,ok:0,n:0,secs:0});
+    s.n++;s.secs+=R.spent[id]||0;
+    if(p===undefined)skip++;else if(p===q.ans){ok++;s.ok++;}else no++;
+  });
+  return {per,ok,no,skip,n:R.order.length};
+}
+let LAST=null;
+function submit(auto){
+  if(!R||R.done)return;
+  leave();R.done=true;clearInterval(timer);clearRun();hideBar();
+  ['ov','cov'].forEach(x=>$(x).classList.remove('show'));
+  const c=compute(),pct=c.n?Math.round(c.ok/c.n*100):0;
+  const elapsed=Math.round((Date.now()-R.started)/1000),used=R.practice?elapsed:Math.min(R.total,elapsed);
+  let slow=null;Object.values(c.per).forEach(s=>{if(s.n&&(!slow||s.secs/s.n>slow.secs/slow.n))slow=s;});
+  LAST={c,pct,used,slow,run:R};
+  try{
+    if(!R.redo&&window.IndigeneHistory&&typeof IndigeneHistory.save==='function'){
+      const topics={};Object.values(c.per).forEach(s=>{topics['Ch '+(s.sub.ti+1)+' · '+s.sub.t]=[s.ok,s.n];});
+      IndigeneHistory.save({course:COURSE,mode:'cbt',correct:c.ok,total:c.n,secs:used,topics});
+    }
+  }catch(e){}
+  renderResult();
+}
+function renderResult(){
+  const {c,pct,used,slow,run}=LAST;
+  const n=c.n;
+  const msg=pct>=70?'Outstanding. You are ready for the exam. 🔥':pct>=50?'You passed. Keep pushing higher and clear every section.':pct>=40?'Close. Revise the failed sections and run again.':'Keep going. Read the failed sections again, then retry.';
+  const chs={},secs={};
+  run.order.forEach(id=>{
+    const q=QBY[id],good=run.pick[id]===q.ans,ti=q.sub.ti;
+    const a=chs[ti]||(chs[ti]={ok:0,n:0});a.n++;if(good)a.ok++;
+    const b=secs[q.sub.idx]||(secs[q.sub.idx]={sub:q.sub,ti,ok:0,n:0});b.n++;if(good)b.ok++;
+  });
+  const pc=x=>Math.round(x.ok/x.n*100);
+  const need=ti=>Math.max(8,Math.ceil(TOPICS[ti].n*0.4));
+  const tKeys=Object.keys(chs).map(Number).sort((x,y)=>x-y);
+  const rows=tKeys.map(ti=>{
+    const a=chs[ti],s=pc(a),full=a.n>=need(ti),ok=s>=PASS;
+    const sr=Object.values(secs).filter(x=>x.ti===ti).sort((x,y)=>x.sub.idx-y.sub.idx).map(x=>`<div class="sr"><span>${esc(x.sub.t)}</span><b class="${pc(x)>=PASS?'pass':'fail'}">${x.ok}/${x.n} · ${pc(x)}%</b></div>`).join('');
+    return `<details class="cres"${(full&&!ok)?' open':''}><summary><span>${esc(shortT(TOPICS[ti]))}</span><b class="${!full?'na':ok?'pass':'fail'}" style="white-space:nowrap">${s}/100 · ${grade(s)} · ${!full?'PRACTICE':ok?'PASS ✔':'FAIL ✖'}</b></summary>${sr}</details>`;
+  }).join('');
+  const weak=Object.values(secs).filter(x=>x.n>=2&&pc(x)<PASS).sort((x,y)=>x.sub.idx-y.sub.idx);
+  const revise=weak.length?`<div class="revise"><b>Revise these sections</b>${weak.map(x=>`<div class="sr"><span>${esc(shortT(TOPICS[x.ti]))} · ${esc(x.sub.t)}</span><b class="fail">${pc(x)}%</b></div>`).join('')}</div>`:'<p class="msg pass"><b>Every section in this run is at pass mark or above.</b></p>';
+  const fullKeys=tKeys.filter(ti=>chs[ti].n>=need(ti));
+  const passedN=fullKeys.filter(ti=>pc(chs[ti])>=PASS).length;
+  const missed=run.order.filter(id=>run.pick[id]!==QBY[id].ans);
+  $('quiz').classList.add('hidden');$('review').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo(0,0);
+  $('result').innerHTML=`
+    <h2>Result</h2>
+    <div class="big" style="font-size:2.2rem">${pct}/100 · ${grade(pct)}</div>
+    <div class="stats"><span>Correct <b>${c.ok}</b></span><span>Wrong <b>${c.no}</b></span><span>Skipped <b>${c.skip}</b></span><span>Total <b>${n}</b></span></div>
+    <div class="stats"><span>Time used <b>${fmt(used)}</b>${run.practice?'':' of <b>'+fmt(run.total)+'</b>'}</span></div>
+    <p class="msg"><b class="${pct>=PASS?'pass':'fail'}">${pct>=PASS?'PASS':'FAIL'}</b> · pass mark ${PASS}/100 · ${fullKeys.length?'chapters passed in this run '+passedN+'/'+fullKeys.length:'practice run, no chapter pass or fail'}</p>
+    <p class="msg">${msg}</p>
+    <h2 style="margin-top:16px">Score per chapter</h2>
+    ${rows}
+    <p class="msg" style="font-size:.8rem;color:var(--mute)">PRACTICE means this run had under 40% of that chapter's questions, so it shows a score but no pass or fail.</p>
+    ${revise}
+    ${weak.length?'<button class="btn" id="weakBtn">Practice these weak sections ('+weak.length+')</button>':''}
+    <button class="btn" id="reviewBtn">Review answers${c.no?' ('+c.no+' wrong)':''}</button>
+    <a class="btn ghost" style="text-align:center;text-decoration:none" href="/#history=${COURSE}">My history</a>
+    ${missed.length?`<button class="btn" id="retryWrong">Retry wrong answers (${missed.length})</button>`:''}
+    <button class="btn ghost" id="newRun">New run</button>`;
+  $('reviewBtn').onclick=startReview;
+  if($('weakBtn'))$('weakBtn').onclick=async()=>{
+    if(!(await gate()))return;
+    const ids=shuffle(weak.flatMap(x=>x.sub.qs.map(q=>q.id))),sc=ids.reduce((a,id)=>a+QBY[id].secs,0);
+    beginRun(ids,!timerOn,timerOn?Math.max(1,Math.ceil(sc/60))*60:0,false);
+  };
+  if($('retryWrong'))$('retryWrong').onclick=async()=>{
+    if(!(await gate()))return;
+    const ids=shuffle(missed.slice()),sc=ids.reduce((a,id)=>a+QBY[id].secs,0);
+    beginRun(ids,false,Math.max(1,Math.ceil(sc/60))*60,true);
+  };
+  $('newRun').onclick=toMenu;
+}
+function toMenu(){RV=null;quizUI(false);hideBar();['result','review','quiz'].forEach(x=>$(x).classList.add('hidden'));$('setup').classList.remove('hidden');renderResume();renderMenu();window.scrollTo(0,0);}
+
+/* ---------- review: the quiz screen again, one question at a time ---------- */
+let RV=null;
+function detailHTML(q,perm,pick){
+  const pos=L[perm.indexOf(q.ans)];let h='<div class="dt">';
+  h+=`<div class="h">1 · CORRECT ANSWER</div><p><b>${pos}.</b> ${ft(q.opts[q.ans])}</p>`;
+  if(q.trap)h+=`<div class="h">2 · THE TRAP AND WHY PEOPLE FALL FOR IT</div><p>${ft(q.trap)}</p>`;
+  if(q.exp)h+=`<div class="h">3 · EXPLANATION</div><p>${ft(q.exp)}</p>`;
+  const wl=perm.map((oi,i)=>({oi,i})).filter(x=>x.oi!==q.ans&&q.wrong&&q.wrong[x.oi]).map(x=>`<p><b>${L[x.i]}.</b> ${ft(q.opts[x.oi])}: ${esc(q.wrong[x.oi])}</p>`).join('');
+  if(wl)h+=`<div class="h">4 · WHY EACH WRONG OPTION IS WRONG</div>${wl}`;
+  if(q.recall&&q.recall.indexOf(' → ')<0)h+=`<div class="h">5 · RECALL LINE</div><p>${ft(q.recall)}</p>`;
+  if(q.hack)h+=`<div class="h">6 · EXAM HACK</div><p class="hk">${ft(q.hack)}</p>`;
+  if(q.clin){const k=q.clin;h+=`<div class="h">7 · CLINICAL LINK</div><div class="xc">`+(k.ex?`<em>Body example</em><p>${esc(k.ex)}</p>`:`<em>Extra clinical</em><p><b>Condition:</b> ${esc(k.cond)}</p><p><b>Cause and how it happens:</b> ${esc(k.cause)}</p><p><b>Features:</b> ${esc(k.feat)}</p><p><b>Solution:</b> ${esc(k.sol)}</p><p><b>Clinical hack:</b> ${esc(k.hack)}</p>`)+`</div>`;}
+  return h+'</div>';
+}
+function quizUI(rv){
+  $('rvf').classList.toggle('hidden',!rv);
+  document.querySelector('#quiz .tbar').classList.toggle('hidden',!!rv);
+  $('finishBtn').textContent=rv?'Back to result':'Finish & see score';
+  $('leg').innerHTML=rv?'<span>🟩 correct</span><span>🟥 wrong</span><span>⬛ skipped</span>':'<span>🟧 answered</span><span>🟥 flagged</span><span>⬛ unanswered</span>';
+  $('clock').className='clock';
+}
+function rvStat(id){const p=LAST.run.pick[id],q=QBY[id];return p===undefined?'skip':p===q.ans?'ok':'no';}
+function rvList(f){const run=LAST.run;return run.order.filter(id=>{const s=rvStat(id);return f==='wrong'?s==='no':f==='flagged'?!!run.flag[id]:f==='unanswered'?s==='skip':true;});}
+function startReview(){
+  RV={f:'all',i:0,ids:rvList('all')};
+  ['setup','result','review'].forEach(x=>$(x).classList.add('hidden'));
+  $('quiz').classList.remove('hidden');quizUI(true);renderRV();window.scrollTo(0,0);
+}
+function exitReview(){RV=null;quizUI(false);renderResult();}
+function rvGo(n){if(!RV||n<0||n>=RV.ids.length)return;RV.i=n;renderRV();window.scrollTo(0,0);}
+function renderRV(){
+  const run=LAST.run,ids=RV.ids;
+  const cnt={all:run.order.length,wrong:rvList('wrong').length,flagged:rvList('flagged').length,unanswered:rvList('unanswered').length};
+  $('rvf').innerHTML=['all','wrong','flagged','unanswered'].map(x=>`<button data-f="${x}" class="${RV.f===x?'on':''}">${x[0].toUpperCase()+x.slice(1)} (${cnt[x]})</button>`).join('');
+  document.querySelectorAll('#rvf button').forEach(b=>b.onclick=()=>{const l=rvList(b.dataset.f);if(!l.length){toast('Nothing in that filter');return;}RV.f=b.dataset.f;RV.ids=l;RV.i=0;renderRV();window.scrollTo(0,0);});
+  const id=ids[RV.i],q=QBY[id],perm=run.perm[id],p=run.pick[id],st=rvStat(id);
+  $('qpos').textContent=`Q ${RV.i+1} / ${ids.length}`;
+  $('clock').textContent=st==='ok'?'✔ Correct':st==='no'?'✖ Wrong':'⏭ Skipped';
+  $('clock').className='clock '+(st==='ok'?'pass':st==='no'?'fail':'na');
+  $('bar').style.width=((RV.i+1)/ids.length*100)+'%';
+  $('chtag').textContent=tagOf(q)+(run.flag[id]?' · 🚩':'');
+  showStem(q,true);
+  $('opts').innerHTML=perm.map((oi,pos)=>{let c='opt locked';if(oi===q.ans)c+=' correct';else if(oi===p)c+=' wrong';
+    return `<button class="${c}"><span class="l">${L[pos]}</span><span>${ft(q.opts[oi])}</span>${oi===p?'<em class="you">your answer</em>':''}</button>`;}).join('');
+  $('fb').innerHTML=`<div class="fb"><div class="v ${st==='ok'?'ok':'no'}">${st==='ok'?'✅ Correct!':st==='skip'?'⏭ Skipped':'❌ Not quite'}</div>${detailHTML(q,perm,p)}</div>`;
+  $('prev').disabled=RV.i===0;
+  $('next').textContent=RV.i===ids.length-1?'Done ▶':'Next ▶';
+}
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hidden')||$('ov').classList.contains('show')||$('cov').classList.contains('show'))return;
+  const k=e.key.toLowerCase();
+  if(e.key==='ArrowRight')$('next').click();
+  else if(e.key==='ArrowLeft')$('prev').click();
+  else if(!RV&&R&&!R.done&&k.length===1&&'abcd'.includes(k)){const id=R.order[R.idx];if(!(R.practice&&R.pick[id]!==undefined))choose(R.perm[id]['abcd'.indexOf(k)]);}
+});
+
+/* ---------- boot ---------- */
+renderMenu();renderResume();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R&&!R.done&&!R.practice)tick();});
+
+</script>
+</body>
+</html>
