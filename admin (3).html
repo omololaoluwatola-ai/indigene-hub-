@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · INDIGENE</title>
+<link rel="modulepreload" href="./supabase-js.mjs">
+<link rel="modulepreload" href="./auth.js">
+<style>
+  @font-face{font-family:'Big Shoulders Display'; font-weight:700; font-display:swap; src:url(./bigshoulders-700.woff2) format('woff2');}
+  @font-face{font-family:'Big Shoulders Display'; font-weight:900; font-display:swap; src:url(./bigshoulders-900.woff2) format('woff2');}
+  @font-face{font-family:'Schibsted Grotesk'; font-weight:500; font-display:swap; src:url(./schibsted-500.woff2) format('woff2');}
+  @font-face{font-family:'Schibsted Grotesk'; font-weight:600; font-display:swap; src:url(./schibsted-600.woff2) format('woff2');}
+  :root{--bg:#0b0706; --char:#120b09; --line:rgba(255,122,26,0.18); --ember:#ff7a1a; --hot:#ffb066; --deep:#d9480f; --text:#f6e9db; --dim:#a89888; --ok:#7ddc8a; --bad:#ff7a6a;}
+  *{box-sizing:border-box; margin:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-weight:500; font-size:16px; line-height:1.45; padding:16px; max-width:640px; margin:0 auto; padding-bottom:60px;}
+  h1{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-size:2.3rem; line-height:1; font-weight:900; letter-spacing:.01em; text-transform:uppercase; margin:6px 0 2px;}
+  h1 b{color:var(--ember);}
+  h2{font-size:.95rem; letter-spacing:0; text-transform:none; color:var(--hot); margin:24px 0 8px; font-weight:600;}
+  .top{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .sub{color:var(--dim); font-size:.9rem;}
+  .card{border:1px solid var(--line); background:var(--char); border-radius:8px; padding:14px;}
+  input[type=email],input[type=search]{width:100%; min-height:46px; padding:0 14px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:1rem;}
+  input:focus{outline:none; border-color:rgba(255,122,26,.6);}
+  select{min-height:46px; padding:0 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:1rem; width:100%;}
+  .tabs{position:sticky; top:0; z-index:20; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:8px 0; margin:8px 0 0; background:var(--bg);}
+  .tabs button{min-height:44px; border:1px solid var(--line); background:var(--char); color:var(--dim); border-radius:999px; font-weight:600; font-size:.84rem; cursor:pointer;}
+  .tabs button[aria-selected=true]{color:#fff; border-color:transparent; background:linear-gradient(135deg,var(--ember),var(--deep));}
+  .pane[hidden]{display:none;}
+  details.fold{margin-top:14px;}
+  details.fold>summary{cursor:pointer; list-style:none; min-height:48px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; border:1px solid var(--line); background:var(--char); border-radius:8px; font-weight:700; color:var(--hot);}
+  details.fold>summary::-webkit-details-marker{display:none;}
+  details.fold>summary::after{content:"+"; color:var(--dim); font-size:1.3rem;} details.fold[open]>summary::after{content:"\2212";}
+  details.fold[open]>summary{border-bottom-left-radius:0; border-bottom-right-radius:0;}
+  details.fold>.card{border-top:none; border-top-left-radius:0; border-top-right-radius:0;}
+  .rs{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.72); display:flex; align-items:flex-end; justify-content:center;}
+  .rs[hidden]{display:none;}
+  .rs-card{width:100%; max-width:640px; max-height:80vh; overflow:auto; background:var(--char); border:1px solid var(--line); border-radius:14px 14px 0 0; padding:16px;}
+  .rs-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:6px;}
+  .rs-t{font-weight:800; font-size:1.1rem; word-break:break-word;}
+  .rs-row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-top:1px solid var(--line);}
+  .rs-row b{font-size:1.05rem;} .rs-row .sub{font-size:.8rem;}
+  .btn.warn{background:linear-gradient(135deg,#ff7a6a,#b3261e);}
+  .btn[disabled]{opacity:.45; cursor:default;}
+  .pair{display:grid; grid-template-columns:3fr 2fr; gap:8px;} .pair select{font-size:.9rem; padding:0 8px;}
+  .res-sc{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .res-sc span{font-size:.78rem; padding:3px 9px; border-radius:999px; background:rgba(255,122,26,.08); color:var(--text);}
+  .res-avg{font-weight:800; color:var(--hot);}
+  .qrow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid var(--line);}
+  .qrow b{font-size:1.05rem;}
+  .errs{margin:10px 0 0; padding:10px 12px 10px 28px; border:1px solid var(--bad); border-radius:8px; color:var(--bad); font-size:.85rem;}
+  input[type=text]{width:100%; min-height:46px; padding:0 14px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:1rem; text-transform:uppercase;}
+  input[type=text]:focus,select:focus{outline:none; border-color:rgba(255,122,26,.6);}
+  details.how{margin-top:12px; font-size:.85rem; color:var(--dim);}
+  details.how summary{cursor:pointer; min-height:36px; display:flex; align-items:center; color:var(--hot);}
+  details.how pre{white-space:pre-wrap; word-break:break-word; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:6px; color:var(--text); font-size:.78rem;}
+  #q-frame{width:100%; height:68vh; border:1px solid var(--line); border-radius:8px; background:#fff; margin-top:12px;}
+  .grpbox{border:1px solid var(--line); background:var(--char); border-radius:8px; margin-top:10px;}
+  .grpbox>summary{cursor:pointer; list-style:none; padding:14px; min-height:52px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:800; font-size:1.05rem;}
+  .grpbox>summary::-webkit-details-marker{display:none;}
+  .grpbox>summary .badge{font-size:.75rem; font-weight:600; color:var(--dim);}
+  .grpbody{padding:0 12px 12px;}
+  .mockblk{border-top:1px solid var(--line); padding:12px 0 4px;}
+  .mockhead{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+  .mockhead b{font-size:1.2rem; color:var(--hot);}
+  .mockhead span{font-size:.78rem; color:var(--dim);}
+  .urow{border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:10px; margin-bottom:10px;}
+  .utop{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;}
+  .utop b{font-size:1.15rem; letter-spacing:.03em;}
+  .ucols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;} textarea{min-width:0;}
+  .ucol{min-width:0;}
+  .ulab{font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin-bottom:6px;}
+  .qa{display:grid; gap:10px;}
+  .qa .two{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .qa textarea{display:block; width:100%; max-width:100%; box-sizing:border-box; min-height:84px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:.9rem; font-family:inherit;}
+  .qa .lab{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-bottom:4px;}
+  .qa .filebtn{display:inline-flex; align-items:center; cursor:pointer;}
+  .ucol textarea{display:block; width:100%; max-width:100%; min-width:0; box-sizing:border-box; min-height:84px; font-size:.85rem; padding:8px 10px;}
+  .ust{font-size:.78rem; margin-top:6px; word-break:break-word;}
+  .ust.okk{color:var(--ok);} .ust.no{color:var(--bad);} .ust.dimm{color:var(--dim);}
+  .fname{display:block; font-size:.75rem; color:var(--dim); margin-top:6px; word-break:break-all;}
+  .uact{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .umsg{font-size:.82rem; margin-top:8px; min-height:0;}
+  .umsg:empty{display:none;}
+  .umsg.ok{color:var(--ok);} .umsg.bad{color:var(--bad);}
+  .addrow{display:flex; gap:8px; margin:6px 0 10px;}
+  .addrow input{flex:1;}
+  #pv{position:fixed; inset:0; z-index:200; background:var(--bg); display:flex; flex-direction:column;}
+  #pv[hidden]{display:none;}
+  #pv .pvbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line);}
+  #pv .pvmsg{font-size:.85rem; flex:1;}
+  #pv iframe{flex:1; width:100%; border:0; background:#fff;}
+  .btn{min-height:44px; padding:0 18px; border-radius:999px; border:none; cursor:pointer; font-weight:600; font-size:.95rem; color:#fff; background:linear-gradient(135deg,var(--ember),var(--deep));}
+  .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--text);}
+  .btn.small{min-height:38px; padding:0 14px; font-size:.85rem;}
+  .btn[disabled]{opacity:.5; cursor:default;}
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0;}
+  .chk{display:flex; align-items:center; gap:10px; min-height:46px; padding:0 12px; border:1px solid var(--line); border-radius:8px; cursor:pointer; font-size:.92rem;}
+  .chk input{width:20px; height:20px; accent-color:var(--ember); flex:none;}
+  .chk:has(input:checked){border-color:var(--ember); background:rgba(255,122,26,.08);}
+  .msg{min-height:1.3em; margin-top:10px; font-size:.9rem;}
+  .msg.ok{color:var(--ok);} .msg.bad{color:var(--bad);}
+  .grp{margin-bottom:14px;}
+  .grp-name{font-weight:700; margin-bottom:6px;}
+  .sw{display:flex; gap:8px;}
+  .swb{flex:1; min-height:46px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--dim); font-weight:700; cursor:pointer;}
+  .swb.on{background:rgba(125,220,138,.12); border-color:var(--ok); color:var(--ok);}
+  .swb small{display:block; font-weight:500; font-size:.7rem; letter-spacing:.06em;}
+  .who{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px 0; border-top:1px solid var(--line);}
+  .who:first-child{border-top:none;}
+  .who-email{word-break:break-all; font-weight:600;}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .tag{font-size:.72rem; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--hot);}
+  .acts{display:flex; gap:6px; flex:none;}
+  .center{text-align:center; padding:40px 10px;}
+  .center .btn{margin-top:16px;}
+
+  /* ===== Tutorials tab ===== */
+  .lv{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .lvc{border:1px solid var(--line); border-radius:8px; background:var(--char); padding:14px; display:flex; flex-direction:column; gap:10px; transition:background .25s,border-color .25s;}
+  .lvc .n{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:2.4rem; line-height:.95;}
+  .lvc .n small{display:block; font-family:'Schibsted Grotesk',system-ui,sans-serif; font-weight:500; font-size:.8rem; color:var(--dim);}
+  .lvc .st{font-size:.84rem; color:var(--dim); min-height:3.7em;}
+  .lvc .btn{padding:0 8px; font-size:.88rem; white-space:nowrap; width:100%;}
+  .lvc.locked{border-color:rgba(255,122,26,.6); background:linear-gradient(160deg,rgba(255,122,26,.18),rgba(217,72,15,.06) 60%),var(--char);}
+  .tag.ok{color:var(--ok); border-color:rgba(125,220,138,.4);} .tag.bad{color:var(--bad); border-color:rgba(255,122,106,.4);} .tag.dim{color:var(--dim); border-color:rgba(246,233,219,.14);}
+  :is(#t-root,#t-sheet) .lab{font-size:.8rem; color:var(--dim); margin-bottom:4px;}
+  :is(#t-root,#t-sheet) textarea{width:100%; min-height:90px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-family:inherit; font-size:.9rem; resize:vertical;}
+  :is(#t-root,#t-sheet) textarea:focus,:is(#t-root,#t-sheet) input:focus{outline:none; border-color:rgba(255,122,26,.6);}
+  :is(#t-root,#t-sheet) input[type=number]{width:100%; min-height:46px; padding:0 14px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:1rem;}
+  #t-root .t-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin:4px 0 12px;}
+  #t-root .t-top .btn{white-space:nowrap; flex:none;}
+  #t-root .t-tl{display:grid; gap:10px;}
+  #t-root .t-tut{position:relative; display:block; width:100%; text-align:left; color:inherit; font-family:inherit; cursor:pointer; padding:14px 14px 14px 18px; border:1px solid var(--line); background:var(--char); border-radius:8px; overflow:hidden;}
+  #t-root .t-tut::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--dim);}
+  #t-root .t-tut.live::before{background:var(--ok);} #t-root .t-tut.wait::before{background:var(--ember);}
+  #t-root .t-tut .n{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:1.55rem; line-height:1.05; text-transform:uppercase; word-break:break-word;}
+  #t-root .t-tut .meta{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px;}
+  #t-root .t-nums{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;}
+  #t-root .t-nums div{border-top:1px solid rgba(246,233,219,.10); padding-top:8px;}
+  #t-root .t-nums b{display:block; font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:700; font-size:1.7rem; line-height:1;}
+  #t-root .t-nums span{font-size:.78rem; color:var(--dim);}
+  #t-root .t-back{background:none; border:none; color:var(--dim); font-family:inherit; font-weight:600; font-size:.9rem; padding:8px 0; cursor:pointer;}
+  #t-root .t-name{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:2.1rem; line-height:1; text-transform:uppercase; word-break:break-word;}
+  #t-root .t-link{display:flex; gap:8px; align-items:center; margin-top:12px; padding:6px 6px 6px 12px; border:1px dashed rgba(255,122,26,.4); border-radius:8px; background:var(--bg);}
+  #t-root .t-link code{flex:1; min-width:0; font-family:inherit; font-size:.86rem; color:var(--hot); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  #t-root .t-start{margin-top:12px; border:1px solid var(--line); border-radius:8px; background:var(--char); padding:16px; transition:background .25s,border-color .25s;}
+  #t-root .t-start .st{display:flex; align-items:flex-start; gap:8px; font-weight:600;}
+  #t-root .t-start .dot{flex:none; width:10px; height:10px; margin-top:7px; border-radius:50%; background:var(--dim);}
+  #t-root .t-start .big{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:3.4rem; line-height:1; margin:10px 0 2px;}
+  #t-root .t-start .hint{color:var(--dim); font-size:.88rem; margin-bottom:14px;}
+  #t-root .t-start.live{background:linear-gradient(160deg,rgba(255,122,26,.20),rgba(217,72,15,.08) 60%),var(--char); border-color:rgba(255,122,26,.6);}
+  #t-root .t-start.live .dot{background:var(--ok); animation:tpulse 1.8s infinite;}
+  @keyframes tpulse{0%{box-shadow:0 0 0 0 rgba(125,220,138,.6);} 70%,100%{box-shadow:0 0 0 9px rgba(125,220,138,0);}}
+  @media (prefers-reduced-motion:reduce){#t-root .t-start.live .dot{animation:none;}}
+  #t-root .t-tabs{position:sticky; top:62px; z-index:15; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:10px 0; margin-top:6px; background:var(--bg);}
+  #t-root .t-tabs button{min-height:42px; border:1px solid var(--line); background:var(--char); color:var(--dim); border-radius:999px; font-family:inherit; font-weight:600; font-size:.8rem; cursor:pointer; padding:0 4px;}
+  #t-root .t-tabs button[aria-selected=true]{color:#fff; border-color:transparent; background:linear-gradient(135deg,var(--ember),var(--deep));}
+  #t-root .t-counts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;}
+  #t-root .t-counts div{border:1px solid var(--line); background:var(--char); border-radius:8px; padding:10px;}
+  #t-root .t-counts b{display:block; font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:2rem; line-height:1;}
+  #t-root .t-counts span{font-size:.78rem; color:var(--dim);} #t-root .t-counts .ok b{color:var(--ok);} #t-root .t-counts .wt b{color:var(--hot);}
+  #t-root .t-who{padding:12px 0; border-top:1px solid rgba(246,233,219,.10);} #t-root .t-who:first-child{border-top:none;}
+  #t-root .t-who .tw1{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  #t-root .t-who .nm{font-weight:600; word-break:break-all;} #t-root .t-who .em{font-size:.84rem; color:var(--dim); word-break:break-all;}
+  #t-root .t-who .tw2{display:flex; gap:6px; margin-top:8px;}
+  #t-root .t-rk{border-top:1px solid rgba(246,233,219,.10);} #t-root .t-rk:first-child{border-top:none;}
+  #t-root .t-rk>summary{list-style:none; cursor:pointer; min-height:50px; display:flex; align-items:center; gap:12px;} #t-root .t-rk>summary::-webkit-details-marker{display:none;}
+  #t-root .t-rk .rk{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:1.5rem; width:34px; color:var(--hot);}
+  #t-root .t-rk .nm{flex:1; min-width:0; font-weight:600; overflow-wrap:anywhere;} #t-root .t-rk .cg{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:1.5rem; color:var(--ok);}
+  #t-root .t-rk .rb{padding:0 0 12px 46px;} #t-root .t-rk .rl{display:flex; gap:10px; padding:4px 0; font-size:.88rem;} #t-root .t-rk .rl span:first-child{width:70px; font-weight:600;} #t-root .t-rk .rl span:nth-child(2){flex:1; color:var(--dim);} #t-root .t-rk .rl b{color:var(--hot);}
+  #t-root .t-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  #t-root .t-chips span{font-size:.76rem; padding:3px 9px; border-radius:999px; background:rgba(255,122,26,.08);}
+  #t-root .t-chips .good{background:rgba(125,220,138,.12); color:var(--ok);} #t-root .t-chips .mid{color:var(--hot);} #t-root .t-chips .todo{color:var(--dim);}
+  #t-root .t-sub{border:1px solid var(--line); background:var(--char); border-radius:8px; margin-top:10px;}
+  #t-root .t-sub>summary{cursor:pointer; list-style:none; min-height:54px; padding:0 14px; display:flex; align-items:center; gap:10px; font-weight:600;}
+  #t-root .t-sub>summary::-webkit-details-marker{display:none;}
+  #t-root .t-sub>summary::after{content:"+"; color:var(--dim); font-size:1.3rem; margin-left:auto;} #t-root .t-sub[open]>summary::after{content:"\2212";}
+  #t-root .t-sub .code{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif; font-weight:900; font-size:1.5rem; letter-spacing:.02em;}
+  #t-root .t-sub .sb{padding:0 12px 12px;}
+  #t-root .two{display:grid; grid-template-columns:2fr 1fr; gap:8px;}
+  #t-root .filebtn{display:inline-flex; align-items:center; cursor:pointer;}
+  #t-root .t-btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  #t-root .addrow{display:flex; gap:8px; margin:12px 0 6px;} #t-root .addrow input{flex:1;}
+  #t-root .t-sw{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid rgba(246,233,219,.10); margin-top:12px;}
+  #t-root .t-sw .tx b{display:block; font-weight:600;} #t-root .t-sw .tx span{font-size:.84rem; color:var(--dim);}
+  #t-root .tg{flex:none; width:52px; height:30px; border-radius:999px; border:1px solid var(--line); background:var(--bg); position:relative; cursor:pointer;}
+  #t-root .tg::after{content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:var(--dim); transition:transform .2s,background .2s;}
+  #t-root .tg[aria-pressed=true]{border-color:var(--ok); background:rgba(125,220,138,.14);} #t-root .tg[aria-pressed=true]::after{transform:translateX(22px); background:var(--ok);}
+  #t-root .t-opt{border:1px solid var(--line); border-radius:8px; background:var(--char); padding:14px; margin-bottom:10px;}
+  #t-root .t-opt h3{font-size:1.05rem; font-weight:600; margin-bottom:4px;} #t-root .t-opt p{font-size:.88rem; color:var(--dim); margin-bottom:12px;}
+  #t-root .t-opt.danger{border-color:rgba(255,122,106,.45);}
+  #t-root .t-gone{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  #t-root .t-gone ul{list-style:none; padding:0; font-size:.86rem;} #t-root .t-gone li{padding:3px 0 3px 18px; position:relative;}
+  #t-root .t-gone li::before{position:absolute; left:0;} #t-root .t-gone .del li::before{content:"\2212"; color:var(--bad);} #t-root .t-gone .keep li::before{content:"+"; color:var(--ok);}
+  #t-root .t-gone .lab{font-weight:600; color:var(--text);}
+  #t-sheet iframe{width:100%; height:60vh; border:1px solid var(--line); border-radius:8px; background:#fff;}
+</style>
+</head>
+<body>
+
+<div id="gate" class="center"><div class="sub">Checking sign-in...</div></div>
+
+<div id="panel" hidden>
+  <div class="top">
+    <div><h1>Indigene <b>Admin</b></h1><div class="sub" id="who-am-i"></div></div>
+    <button class="btn ghost small" id="out" type="button">Log out</button>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Admin sections">
+    <button type="button" role="tab" data-tab="students" aria-selected="true">Students</button>
+    <button type="button" role="tab" data-tab="mocks" aria-selected="false">Mocks</button>
+    <button type="button" role="tab" data-tab="results" aria-selected="false">Results</button>
+    <button type="button" role="tab" data-tab="tutorials" aria-selected="false">Tutorials</button>
+  </nav>
+
+  <section class="pane" data-pane="students">
+  <h2>Monetization</h2>
+  <div class="lv" id="lv">
+    <div class="lvc" id="mon-card-100">
+      <div class="n">100<small>level</small></div>
+      <div><span class="tag" id="mon-tag-100">...</span></div>
+      <div class="st" id="mon-state-100">Loading...</div>
+      <button class="btn" id="mon-btn-100" type="button" disabled>...</button>
+    </div>
+    <div class="lvc" id="mon-card-200">
+      <div class="n">200<small>level</small></div>
+      <div><span class="tag" id="mon-tag-200">...</span></div>
+      <div class="st" id="mon-state-200">Loading...</div>
+      <button class="btn" id="mon-btn-200" type="button" disabled>...</button>
+    </div>
+  </div>
+  <div class="sub" style="margin-top:8px;">Each level locks on its own. A locked level gives free students only the free 10 questions. Premium students stay open.</div>
+
+  <h2>Unlock a student</h2>
+  <div class="card">
+    <input type="email" id="em" placeholder="Student email" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="checks" id="checks"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="save" type="button">Save unlock</button>
+      <button class="btn ghost" id="clear" type="button">Clear</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <details class="fold" id="bulk-fold" style="margin-top:12px;">
+      <summary>Unlock many emails at once</summary>
+      <div class="sub" style="margin:8px 0;">Paste the emails, one per line or separated by commas or spaces. They get the levels and semesters ticked above, added on top of anything they already have.</div>
+      <textarea id="bulk" rows="6" placeholder="ada@gmail.com&#10;tunde@gmail.com" autocapitalize="off" spellcheck="false" style="width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:1rem;"></textarea>
+      <button class="btn" id="bulk-go" type="button" style="margin-top:10px;">Unlock all pasted emails</button>
+      <div class="msg" id="bulk-msg" role="status"></div>
+    </details>
+  </div>
+
+  <details class="fold">
+  <summary>Premium (CBT + past questions)</summary>
+  <div class="card">
+    <input type="email" id="pem" placeholder="Student email" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="pair" style="margin-top:10px;">
+      <select id="pdays" aria-label="How long">
+        <option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option>
+        <option value="180">180 days</option><option value="365">1 year</option><option value="custom">Custom days</option>
+      </select>
+      <input type="number" id="pcustom" min="1" max="3650" inputmode="numeric" placeholder="Days" hidden>
+    </div>
+    <div class="sub" style="margin-top:6px;">Giving premium to someone who already has it adds the days on top of what is left.</div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn" id="psave" type="button">Give premium</button>
+    </div>
+    <div class="msg" id="pmsg" role="status"></div>
+    <input type="search" id="pfind" placeholder="Search premium students" style="margin:6px 0 6px;">
+    <div id="plist"><div class="sub">Loading...</div></div>
+  </div>
+  </details>
+
+  <h2>Unlocked students <span id="count"></span></h2>
+  <input type="search" id="find" placeholder="Search email" style="margin-bottom:10px;">
+  <div class="card" id="list"><div class="sub">Loading...</div></div>
+  <h2>Totals</h2>
+  <div class="lv" id="totals">
+    <div class="lvc"><div class="n" id="tot-users">-</div><div class="st">Users registered</div></div>
+    <div class="lvc"><div class="n" id="tot-prem">-</div><div class="st" id="tot-prem-sub">Premium</div></div>
+  </div>
+  <button class="btn ghost small" id="tot-refresh" type="button" style="margin-top:10px;">Refresh totals</button>
+  <h2>Start a new group</h2>
+  <div class="card" id="cl">
+    <div class="sub">Clear the old group so new students can join. Pick who and what, tap Count, then delete. A backup file downloads first.</div>
+    <div class="lab" style="margin-top:12px;">Whose</div>
+    <select id="cl-lv" aria-label="Which level">
+      <option value="200">200 level</option><option value="100">100 level</option><option value="all">All levels</option>
+    </select>
+    <div class="lab" style="margin-top:12px;">What to delete</div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="cl-prem"> Premium</label>
+      <label class="chk"><input type="checkbox" id="cl-unl"> Mock unlocks</label>
+      <label class="chk"><input type="checkbox" id="cl-att"> Mock attempts</label>
+      <label class="chk"><input type="checkbox" id="cl-res"> Mock results</label>
+    </div>
+    <button class="btn ghost" id="cl-count" type="button" style="margin-top:12px;">Count what will be deleted</button>
+    <div class="msg" id="cl-msg" role="status"></div>
+    <div id="cl-confirm" hidden>
+      <div class="lab" id="cl-word-lab"></div>
+      <input type="text" id="cl-word" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn warn" id="cl-go" type="button" style="margin-top:12px;" disabled>Download backup and delete</button>
+    </div>
+  </div>
+
+  </section>
+
+  <section class="pane" data-pane="mocks" hidden>
+  <h2>Mock switches <span class="sub" style="text-transform:none; letter-spacing:0;">a subject also needs its own ON switch below, and gets 3 hours from its own ON</span></h2>
+  <div class="card" id="switches"></div>
+
+  <h2>Add a subject</h2>
+  <div class="card qa" id="qa">
+    <div><div class="lab">Level and semester</div><select id="qa-group" aria-label="Level and semester"></select></div>
+    <div class="two">
+      <div><div class="lab">Mock</div><select id="qa-mock" aria-label="Mock"><option value="1">Mock 1</option><option value="2">Mock 2</option><option value="3">Mock 3</option></select></div>
+      <div><div class="lab">Subject</div><input type="text" id="qa-code" maxlength="8" placeholder="PHY101" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div><div class="lab">Questions (HTML)</div><label class="btn ghost small filebtn">Choose HTML<input type="file" id="qa-file" accept=".html,.htm,text/html" hidden></label> <span class="sub" id="qa-fname"></span></div>
+    <div><div class="lab">Answers</div><textarea id="qa-ta" placeholder="C,A,B,D,..." spellcheck="false"></textarea>
+      <label class="btn ghost small filebtn" style="margin-top:6px;">or choose .txt<input type="file" id="qa-txt" accept=".txt,text/plain" hidden></label></div>
+    <div class="uact" style="margin-top:0;"><button class="btn" id="qa-save" type="button">Save subject</button></div>
+    <div class="msg" id="qa-msg" role="status"></div>
+  </div>
+
+  <h2>Everything uploaded</h2>
+  <div class="sub" style="margin-bottom:6px;">Open a level and semester to see its mocks. Each subject has Delete questions (keeps the answers) and Delete subject (removes both). Tap a delete button twice to confirm.</div>
+  <div id="up-root"></div>
+  <details class="how" style="margin-top:12px;"><summary>How shuffling and the answers work</summary>
+<pre>The shuffling is only what the student SEES. Inside the HTML each question keeps its original number and each option keeps its original letter, whatever order it is shown in. When the student finishes, the page sends back the ORIGINAL letter they picked for each ORIGINAL question number, with "-" for a question they skipped.
+
+So your answer key is always written in the original order, A to D as you wrote the questions, no matter how each student's paper was shuffled. Admin matches question 1 to the first letter in your key, question 2 to the second, and so on.
+
+The page must send:
+window.parent.postMessage({
+  type: "indigene-mock-done",
+  answers: ["B","A","-","D"]
+}, "*");
+
+Answers box: type the letters like C,A,B,D (or CABD). No correct answers go inside the HTML.
+Keep each HTML file under 900 KB. Do not use localStorage or Firebase inside it.</pre></details>
+  <div id="pv" hidden>
+    <div class="pvbar"><div class="pvmsg" id="pv-msg"></div><button class="btn ghost small" id="pv-x" type="button">Close</button></div>
+    <iframe id="pv-frame" title="Preview" sandbox="allow-scripts"></iframe>
+  </div>
+
+  </section>
+
+  <section class="pane" data-pane="results" hidden>
+  <h2>Mock results</h2>
+  <div class="card">
+    <div class="pair">
+      <select id="r-group" aria-label="Level and semester"></select>
+      <select id="r-mock" aria-label="Mock"><option value="1">Mock 1</option><option value="2">Mock 2</option><option value="3">Mock 3</option></select>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+      <button class="btn small" id="r-all" type="button">Download all (PDF)</button>
+      <button class="btn ghost small" id="r-csv" type="button">Download sheet (CSV)</button>
+      <button class="btn ghost small" id="r-refresh" type="button">Refresh</button>
+    </div>
+    <div class="msg" id="rmsg" role="status"></div>
+    <div id="rlist"><div class="sub">Loading...</div></div>
+  </div>
+  </section>
+
+  <section class="pane" data-pane="tutorials" hidden>
+  <div id="t-root"></div>
+  <div class="msg" id="t-msg" role="status"></div>
+  </section>
+  <div id="t-sheet" class="rs" hidden><div class="rs-card" id="t-sheet-card" role="dialog" aria-modal="true"></div></div>
+
+  <div id="rs" class="rs" hidden>
+    <div class="rs-card" role="dialog" aria-modal="true" aria-labelledby="rs-t">
+      <div class="rs-head"><div><div id="rs-t" class="rs-t"></div><div id="rs-s" class="sub"></div></div><button class="btn ghost small" id="rs-x" type="button">Close</button></div>
+      <div id="rs-list"></div>
+      <div class="msg" id="rs-msg" role="status"></div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+  import { supabase } from "./supa.js";
+  import { auth, db, watchAuthState, loginWithGoogle, logout, doc, getDoc, setDoc, deleteDoc, getDocs, collection, serverTimestamp } from "./auth.js";
+
+  // Must match the admin account (the database decides who is really admin)
+  const ADMIN_EMAIL = "omololaoluwatola@gmail.com";
+  const GROUPS = [
+    { key: "100-1", label: "100 level · 1st semester" },
+    { key: "100-2", label: "100 level · 2nd semester" },
+    { key: "200-1", label: "200 level · 1st semester" },
+    { key: "200-2", label: "200 level · 2nd semester" }
+  ];
+  const $ = id => document.getElementById(id);
+  let switches = {};
+  let rows = [];
+  let prem = [];
+  let premData = {};   // email -> the premium record (untilMs, days)
+  let results = [];
+  let idx = {};
+  let keys = {};
+  let attempts = [];
+
+  function gate(html, btnText, btnFn) {
+    $("panel").hidden = true;
+    const g = $("gate"); g.hidden = false; g.textContent = "";
+    const p = document.createElement("div"); p.textContent = html; g.appendChild(p);
+    if (btnText) { const b = document.createElement("button"); b.className = "btn"; b.textContent = btnText; b.onclick = btnFn; g.appendChild(b); }
+  }
+
+  function say(text, ok) { const m = $("msg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "bad"); }
+  function cleanEmail(v) { return String(v || "").trim().toLowerCase(); }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  function buildChecks() {
+    $("checks").innerHTML = "";
+    GROUPS.forEach(g => {
+      const l = document.createElement("label"); l.className = "chk";
+      const i = document.createElement("input"); i.type = "checkbox"; i.value = g.key;
+      const t = document.createElement("span"); t.textContent = g.label;
+      l.append(i, t); $("checks").appendChild(l);
+    });
+  }
+  const ticked = () => [...$("checks").querySelectorAll("input:checked")].map(i => i.value);
+  function setTicks(keys) { $("checks").querySelectorAll("input").forEach(i => { i.checked = keys.includes(i.value); }); }
+
+  function drawSwitches() {
+    const box = $("switches"); box.innerHTML = "";
+    GROUPS.forEach(g => {
+      const w = document.createElement("div"); w.className = "grp";
+      const n = document.createElement("div"); n.className = "grp-name"; n.textContent = g.label; w.appendChild(n);
+      const r = document.createElement("div"); r.className = "sw";
+      [1, 2, 3].forEach(m => {
+        const k = g.key + "-" + m, on = switches[k] === true;
+        const b = document.createElement("button"); b.type = "button"; b.className = "swb" + (on ? " on" : "");
+        b.innerHTML = "Mock " + m + "<small>" + (on ? "ON" : "OFF") + "</small>";
+        b.onclick = () => flip(k, b);
+        r.appendChild(b);
+      });
+      w.appendChild(r); box.appendChild(w);
+    });
+  }
+
+  async function flip(k, btn) {
+    btn.disabled = true;
+    const next = !(switches[k] === true);
+    try {
+      // Turning a mock ON stamps the time. Students can enter for 5 hours after that.
+      await setDoc(doc(db, "mockSwitches", "main"), next ? { [k]: true, [k + "_at"]: serverTimestamp() } : { [k]: false }, { merge: true });
+      switches[k] = next;
+    } catch (e) { say("Could not change the switch. " + (e.code || ""), false); }
+    drawSwitches();
+  }
+
+  function drawList() {
+    const q = cleanEmail($("find").value);
+    const shown = rows.filter(r => !q || r.email.includes(q));
+    $("count").textContent = rows.length ? "(" + rows.length + ")" : "";
+    const box = $("list"); box.innerHTML = "";
+    if (!shown.length) { const d = document.createElement("div"); d.className = "sub"; d.textContent = rows.length ? "No match." : "Nobody unlocked yet."; box.appendChild(d); return; }
+    shown.forEach(r => {
+      const w = document.createElement("div"); w.className = "who";
+      const left = document.createElement("div");
+      const e = document.createElement("div"); e.className = "who-email"; e.textContent = r.email; left.appendChild(e);
+      const tg = document.createElement("div"); tg.className = "tags";
+      GROUPS.filter(g => r.groups[g.key] === true).forEach(g => { const s = document.createElement("span"); s.className = "tag"; s.textContent = g.label; tg.appendChild(s); });
+      left.appendChild(tg);
+      const a = document.createElement("div"); a.className = "acts";
+      const ed = document.createElement("button"); ed.className = "btn ghost small"; ed.textContent = "Edit";
+      ed.onclick = () => { $("em").value = r.email; setTicks(GROUPS.filter(g => r.groups[g.key] === true).map(g => g.key)); window.scrollTo({ top: 0, behavior: "smooth" }); say("Editing " + r.email, true); };
+      const rm = document.createElement("button"); rm.className = "btn ghost small"; rm.textContent = "Remove";
+      rm.onclick = async () => {
+        if (!confirm("Remove " + r.email + "?")) return;
+        try { await deleteDoc(doc(db, "mockUnlocks", r.email)); rows = rows.filter(x => x.email !== r.email); drawList(); say("Removed " + r.email, true); }
+        catch (err) { say("Could not remove. " + (err.code || ""), false); }
+      };
+      a.append(ed, rm); w.append(left, a); box.appendChild(w);
+    });
+  }
+
+  async function loadAll() {
+    // everything at once instead of one after another
+    const grab = (name, fallback) => getDocs(collection(db, name)).catch(() => fallback);
+    const [sw, ps, ks, ix, rs, qs, at] = await Promise.all([
+      getDoc(doc(db, "mockSwitches", "main")).catch(() => null),
+      grab("premiumUnlocks", null), grab("mockAnswers", null), grab("mockIndex", null), grab("mockResults", null), grab("mockUnlocks", null), grab("mockAttempts", null)
+    ]);
+    attempts = at ? at.docs.map(d => Object.assign({ id: d.id }, d.data())) : [];
+    if (!qs) say("Could not load data. Check your internet and refresh.", false);
+    switches = sw && sw.exists() ? sw.data() : {};
+    prem = ps ? ps.docs.map(d => d.id).sort() : [];
+    premData = {}; if (ps) ps.docs.forEach(d => { premData[d.id] = d.data() || {}; });
+    keys = {}; if (ks) ks.docs.forEach(d => { keys[d.id] = (d.data().key || []); });
+    idx = {}; if (ix) ix.docs.forEach(d => { idx[d.id] = d.data(); });
+    results = rs ? rs.docs.map(d => Object.assign({ id: d.id }, d.data())) : [];
+    rows = qs ? qs.docs.map(d => ({ email: d.id, groups: (d.data().groups || {}) })).sort((x, y) => x.email.localeCompare(y.email)) : [];
+    drawSwitches(); drawList(); drawPrem(); drawResults(); drawQHave(); drawTotals(true);
+  }
+
+  // Totals: every Hub user, and premium students whose premium is still running
+  async function drawTotals(withUsers) {
+    const act = prem.filter(e => !premStatus(premData[e]).expired).length, exp = prem.length - act;
+    $("tot-prem").textContent = String(act);
+    $("tot-prem-sub").textContent = "Premium" + (exp ? " (" + exp + " expired)" : "");
+    if (!withUsers) return;
+    try {
+      const r = await supabase.from("docs").select("id", { count: "exact", head: true }).eq("collection", "users");
+      $("tot-users").textContent = r.error || r.count == null ? "-" : String(r.count);
+    } catch (e) { $("tot-users").textContent = "-"; }
+  }
+
+  // ---------- Start a new group: clear premium / mock unlocks / attempts / results for a level ----------
+  const CL = { plan: null, busy: false };
+  const clWord = () => "DELETE " + ($("cl-lv").value === "all" ? "ALL" : $("cl-lv").value);
+  async function clUsers() {
+    const m = {}; let from = 0;
+    for (;;) {
+      const { data, error } = await supabase.from("docs").select("email:data->>email,level:data->>level").eq("collection", "users").range(from, from + 999);
+      if (error) throw error;
+      (data || []).forEach(u => { if (u.email) m[String(u.email).toLowerCase()] = String(u.level || ""); });
+      if (!data || data.length < 1000) break; from += 1000;
+    }
+    return m;
+  }
+  async function clScan() {
+    const lv = $("cl-lv").value, all = lv === "all", want = { prem: $("cl-prem").checked, unl: $("cl-unl").checked, att: $("cl-att").checked, res: $("cl-res").checked };
+    if (!want.prem && !want.unl && !want.att && !want.res) throw new Error("Tick at least one thing to delete.");
+    const get = async n => (await getDocs(collection(db, n))).docs.map(d => ({ id: d.id, data: d.data() || {} }));
+    const users = want.prem ? await clUsers() : {};
+    const plan = { lv, all, prem: [], unlDel: [], unlCut: [], att: [], res: [] };
+    if (want.prem) { const p = await get("premiumUnlocks"); plan.prem = p.filter(x => all || users[String(x.id).toLowerCase()] === lv); plan.premUnknown = all ? 0 : p.filter(x => !users[String(x.id).toLowerCase()]).length; }
+    if (want.unl) {
+      (await get("mockUnlocks")).forEach(x => {
+        const g = Object.keys(x.data.groups || {});
+        if (all) { plan.unlDel.push(x); return; }
+        const keep = g.filter(k => k.indexOf(lv + "-") !== 0);
+        if (keep.length === g.length) return;
+        if (!keep.length) plan.unlDel.push(x); else { const ng = {}; keep.forEach(k => { ng[k] = x.data.groups[k]; }); plan.unlCut.push({ id: x.id, data: x.data, groups: ng }); }
+      });
+    }
+    if (want.att) plan.att = (await get("mockAttempts")).filter(x => all || x.id.indexOf(lv + "-") === 0);
+    if (want.res) plan.res = (await get("mockResults")).filter(x => all || x.id.indexOf(lv + "-") === 0);
+    return plan;
+  }
+  function clSay(t, ok) { $("cl-msg").textContent = t; $("cl-msg").className = "msg" + (ok === true ? " ok" : ok === false ? " bad" : ""); }
+  $("cl-count").onclick = async () => {
+    $("cl-confirm").hidden = true; CL.plan = null; clSay("Counting...", null); $("cl-count").disabled = true;
+    try {
+      const p = await clScan(); CL.plan = p;
+      const parts = [];
+      if ($("cl-prem").checked) parts.push(p.prem.length + " premium");
+      if ($("cl-unl").checked) parts.push((p.unlDel.length + p.unlCut.length) + " mock unlocks");
+      if ($("cl-att").checked) parts.push(p.att.length + " attempts");
+      if ($("cl-res").checked) parts.push(p.res.length + " results");
+      const none = !(p.prem.length + p.unlDel.length + p.unlCut.length + p.att.length + p.res.length);
+      clSay(none ? "Nothing to delete for this choice." : "Will delete: " + parts.join(", ") + (p.all ? " (all levels)." : " (" + p.lv + " level).") + (p.premUnknown ? " " + p.premUnknown + " premium students have no level saved, so they are not touched. Use All levels for them." : ""), none ? null : true);
+      if (!none) { $("cl-word-lab").textContent = "Type " + clWord() + " to confirm"; $("cl-word").value = ""; $("cl-go").disabled = true; $("cl-confirm").hidden = false; }
+    } catch (e) { clSay(e && e.message && !e.code ? e.message : "Could not count. Check your internet and try again.", false); }
+    $("cl-count").disabled = false;
+  };
+  $("cl-word").oninput = () => { $("cl-go").disabled = CL.busy || !CL.plan || $("cl-word").value.trim().toUpperCase() !== clWord(); };
+  ["cl-lv", "cl-prem", "cl-unl", "cl-att", "cl-res"].forEach(i => $(i).addEventListener("change", () => { CL.plan = null; $("cl-confirm").hidden = true; clSay("", null); }));
+  async function clDeleteIds(coll, ids, label) {
+    for (let i = 0; i < ids.length; i += 80) {
+      clSay("Deleting " + label + " " + Math.min(i + 80, ids.length) + " of " + ids.length + "...", null);
+      const { error } = await supabase.from("docs").delete().eq("collection", coll).in("id", ids.slice(i, i + 80));
+      if (error) throw error;
+    }
+  }
+  $("cl-go").onclick = async () => {
+    const p = CL.plan; if (!p || CL.busy || $("cl-word").value.trim().toUpperCase() !== clWord()) return;
+    CL.busy = true; $("cl-go").disabled = true; $("cl-count").disabled = true;
+    try {
+      const back = { savedAt: new Date().toISOString(), level: p.lv, premiumUnlocks: p.prem, mockUnlocks: p.unlDel.concat(p.unlCut.map(x => ({ id: x.id, data: x.data }))), mockAttempts: p.att, mockResults: p.res };
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(back)], { type: "application/json" }));
+      a.download = "indigene-backup-" + p.lv + "-level-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      await new Promise(r => setTimeout(r, 900));
+      if (p.res.length) await clDeleteIds("mockResults", p.res.map(x => x.id), "results");
+      if (p.att.length) await clDeleteIds("mockAttempts", p.att.map(x => x.id), "attempts");
+      // tell the students' phones to forget the old Done marks, same as the single Reset does
+      const marks = []; const seen = {};
+      p.res.concat(p.att).forEach(x => { const q = x.id.split("_"); if (q.length >= 4) { const em = q.slice(3).join("_"), mid = q[0] + "_" + q[1] + "_" + q[2], k = em + "|" + mid; if (!seen[k]) { seen[k] = 1; marks.push({ collection: "mockResets/" + em + "/items", id: mid, data: { at: Date.now() } }); } } });
+      for (let i = 0; i < marks.length; i += 200) { clSay("Clearing old Done marks " + Math.min(i + 200, marks.length) + " of " + marks.length + "...", null); const { error } = await supabase.from("docs").upsert(marks.slice(i, i + 200), { onConflict: "collection,id" }); if (error) throw error; }
+      if (p.unlDel.length) await clDeleteIds("mockUnlocks", p.unlDel.map(x => x.id), "mock unlocks");
+      for (const x of p.unlCut) await setDoc(doc(db, "mockUnlocks", x.id), Object.assign({}, x.data, { groups: x.groups, updatedAt: serverTimestamp() }));
+      if (p.prem.length) await clDeleteIds("premiumUnlocks", p.prem.map(x => x.id), "premium");
+      clSay("Done. A backup file was saved to your phone.", true); CL.plan = null; $("cl-confirm").hidden = true;
+      try { await loadAll(); } catch (e) {}
+    } catch (e) { clSay("Stopped part way: " + (e && e.message ? e.message : "network problem") + ". Tap Count and run it again. It continues where it stopped.", false); }
+    CL.busy = false; $("cl-count").disabled = false;
+  };
+  $("tot-refresh").onclick = async () => { $("tot-refresh").disabled = true; try { await loadAll(); } catch (e) {} $("tot-refresh").disabled = false; };
+
+  function pSay(text, ok) { const m = $("pmsg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "bad"); }
+
+  const DAY = 24 * 3600 * 1000;
+  const dateText = ms => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  function premStatus(r) {
+    const u = r ? Number(r.untilMs) || 0 : 0;
+    if (!u) return { text: "No end date", expired: false };
+    if (u <= Date.now()) return { text: "Expired " + dateText(u), expired: true };
+    const left = Math.ceil((u - Date.now()) / DAY);
+    return { text: "Until " + dateText(u) + " (" + left + (left === 1 ? " day" : " days") + " left)", expired: false };
+  }
+  function drawPrem() {
+    const q = cleanEmail($("pfind").value);
+    const shown = prem.filter(e => !q || e.includes(q));
+    const box = $("plist"); box.innerHTML = "";
+    if (!shown.length) { const d = document.createElement("div"); d.className = "sub"; d.textContent = prem.length ? "No match." : "No premium students yet."; box.appendChild(d); return; }
+    shown.forEach(email => {
+      const w = document.createElement("div"); w.className = "who";
+      const left = document.createElement("div");
+      const e = document.createElement("div"); e.className = "who-email"; e.textContent = email; left.appendChild(e);
+      const st = premStatus(premData[email]);
+      const s2 = document.createElement("div"); s2.className = "sub"; s2.textContent = st.text; s2.style.color = st.expired ? "var(--bad)" : ""; left.appendChild(s2);
+      const btns = document.createElement("div"); btns.style.cssText = "display:flex; gap:6px; flex-shrink:0;";
+      const ex = document.createElement("button"); ex.className = "btn ghost small"; ex.textContent = "Add days";
+      ex.onclick = () => { $("pem").value = email; $("pem").scrollIntoView({ block: "center" }); $("pdays").focus(); };
+      const rm = document.createElement("button"); rm.className = "btn ghost small"; rm.textContent = "Remove";
+      rm.onclick = async () => {
+        if (!tapTwice(rm, "Tap again")) return;
+        try { await deleteDoc(doc(db, "premiumUnlocks", email)); prem = prem.filter(x => x !== email); delete premData[email]; drawPrem(); pSay("Premium removed from " + email, true); }
+        catch (err) { pSay("Could not remove. " + (err.code || ""), false); }
+      };
+      btns.append(ex, rm);
+      w.append(left, btns); box.appendChild(w);
+    });
+  }
+
+  $("pdays").onchange = () => { $("pcustom").hidden = $("pdays").value !== "custom"; };
+  $("psave").onclick = async () => {
+    const email = cleanEmail($("pem").value);
+    if (!validEmail(email)) return pSay("That email does not look right.", false);
+    const pick = $("pdays").value;
+    const days = Math.floor(Number(pick === "custom" ? $("pcustom").value : pick));
+    if (!(days >= 1 && days <= 3650)) return pSay("Type how many days, from 1 to 3650.", false);
+    $("psave").disabled = true;
+    try {
+      // Adds on top of any time that is still left
+      const old = premData[email], oldUntil = old ? Number(old.untilMs) || 0 : 0;
+      const base = oldUntil > Date.now() ? oldUntil : Date.now();
+      const untilMs = base + days * DAY;
+      const rec = { email, premium: true, days, untilMs, updatedAt: serverTimestamp() };
+      await setDoc(doc(db, "premiumUnlocks", email), rec);
+      premData[email] = rec;
+      if (!prem.includes(email)) { prem.push(email); prem.sort(); }
+      drawPrem(); pSay("Premium given to " + email + " for " + days + (days === 1 ? " day" : " days") + ", until " + dateText(untilMs) + ".", true); $("pem").value = "";
+    } catch (e) { pSay("Could not save. " + (e.code || ""), false); }
+    $("psave").disabled = false;
+  };
+  $("pfind").addEventListener("input", drawPrem);
+
+  // ---------- Upload mock CBT (HTML) ----------
+  const MAX_HTML = 900000;
+  const idxId = (g, n) => g + "_" + n;
+  const pageId = (g, n, code) => g + "_" + n + "_" + code;
+  const byteLen = t => new TextEncoder().encode(t).length;
+
+  // Turns "C,A,B,D" or "CABD" or "1.C 2.A" into ["C","A","B","D"]
+  function parseKey(raw) {
+    const t = String(raw || "").trim().toUpperCase();
+    if (!t) return { key: [], err: "Paste the answer key (like C,A,B,D)." };
+    let parts = t.split(/[\s,;]+/).filter(Boolean);
+    if (parts.length === 1 && /^[A-F]{2,}$/.test(parts[0])) parts = parts[0].split("");
+    const key = [];
+    for (const p0 of parts) {
+      const x = p0.replace(/^\d+\s*[.):\-]?/, "");
+      if (!/^[A-F]$/.test(x)) return { key: [], err: "Could not read \"" + p0.slice(0, 12) + "\" in the key. Use only the letters A to F." };
+      key.push(x);
+    }
+    if (key.length > 300) return { key: [], err: "The key is too long (limit 300)." };
+    return { key, err: "" };
+  }
+  // 200 level mocks use negative marking: half a mark off for every wrong answer picked.
+  // A skipped or timed-out question (-) scores 0. A subject score never goes below 0.
+  const NEG_PER_WRONG = 0.5;
+  const isNeg = g => String(g || "").indexOf("200-") === 0;
+  const subKey = (g, n, code) => g + "-" + n + "-" + code;   // per-subject switch key inside mockSwitches/main
+  function tally(answers, key) {
+    let c = 0, w = 0;
+    key.forEach((k, i) => {
+      const a = String((answers || [])[i] || "").toUpperCase();
+      if (a === k) c++; else if (/^[A-F]$/.test(a)) w++;
+    });
+    return { c, w };
+  }
+  function markWith(answers, key, g) {
+    const t = tally(answers, key);
+    return isNeg(g) ? Math.max(0, t.c - NEG_PER_WRONG * t.w) : t.c;
+  }
+
+  function checkHtml(html) {
+    const errs = [];
+    if (!html.trim()) errs.push("Choose an HTML file first.");
+    else {
+      if (byteLen(html) > MAX_HTML) errs.push("The file is too big (" + Math.round(byteLen(html) / 1000) + " KB). The limit is 900 KB.");
+      if (!/<html[\s>]/i.test(html) || !/<\/html>/i.test(html)) errs.push("This does not look like a full HTML page.");
+      if (!/indigene-mock-done/.test(html)) errs.push("This file never sends the answers back. Add the indigene-mock-done line (see 'What the HTML file must do').");
+    }
+    return errs;
+  }
+  // ---------- Upload spaces ----------
+  const PRESET = {
+    "100-1": [], "100-2": [], "200-1": [], "200-2": []   // no fixed subjects: you type each subject yourself
+  };
+  const pend = {};      // pageId -> HTML chosen but not saved yet
+  const rowsDom = {};   // pageId -> the pieces of that row
+  const blocks = {};    // "g_n" -> the element holding that mock's rows
+  const heads = {};     // "g_n" -> the small "2 of 4 ready" text
+  const grpBadge = {};  // g -> badge element
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const readText = (file, cb, bad) => { const rd = new FileReader(); rd.onload = () => cb(String(rd.result || "")); rd.onerror = bad; rd.readAsText(file); };
+
+  function uMsg(d, text, ok) { d.msg.textContent = text; d.msg.className = "umsg u-msg " + (ok ? "ok" : "bad"); }
+
+  function codesFor(g, n) {
+    const out = PRESET[g].slice();
+    const add = c => { if (c && !out.includes(c)) out.push(c); };
+    ((idx[idxId(g, n)] || {}).subjects || []).forEach(x => add(x.code));
+    Object.keys(keys).forEach(k => { const m = k.split("_"); if (m[0] === g && m[1] === String(n)) add(m[2]); });
+    return out;
+  }
+
+  function ensureRow(g, n, code) {
+    const id = pageId(g, n, code);
+    if (rowsDom[id]) return rowsDom[id];
+    const d = { id, g, n, code, touched: false };
+    const row = mk("div", "urow"); row.dataset.id = id;
+    const top = mk("div", "utop"); top.appendChild(mk("b", "", code));
+    const tr = mk("div"); tr.style.cssText = "display:flex; gap:6px; align-items:center;";
+    d.on = mk("button", "swb subsw", "OFF"); d.on.type = "button"; d.on.style.cssText = "flex:none; min-height:38px; padding:0 14px;";
+    d.del = mk("button", "btn ghost small u-del", "Delete subject"); d.del.type = "button";
+    tr.append(d.on, d.del); top.appendChild(tr);
+    row.appendChild(top);
+    const cols = mk("div", "ucols");
+    // left space: questions HTML
+    const c1 = mk("div", "ucol"); c1.appendChild(mk("div", "ulab", "Questions (HTML)"));
+    const lab1 = mk("label", "btn ghost small", "Choose HTML"); lab1.style.cursor = "pointer"; lab1.style.display = "inline-flex"; lab1.style.alignItems = "center";
+    d.file = mk("input", "u-html"); d.file.type = "file"; d.file.accept = ".html,.htm,text/html"; d.file.hidden = true; lab1.appendChild(d.file); c1.appendChild(lab1);
+    d.fname = mk("span", "fname", ""); c1.appendChild(d.fname);
+    d.qs = mk("div", "ust u-st-q"); c1.appendChild(d.qs);
+    // right space: answers
+    const c2 = mk("div", "ucol"); c2.appendChild(mk("div", "ulab", "Answers"));
+    d.ta = mk("textarea", "u-ta"); d.ta.placeholder = "C,A,B,D,..."; d.ta.spellcheck = false; c2.appendChild(d.ta);
+    const lab2 = mk("label", "btn ghost small", "or choose .txt"); lab2.style.cursor = "pointer"; lab2.style.display = "inline-flex"; lab2.style.alignItems = "center"; lab2.style.marginTop = "6px";
+    d.tfile = mk("input", "u-txt"); d.tfile.type = "file"; d.tfile.accept = ".txt,text/plain"; d.tfile.hidden = true; lab2.appendChild(d.tfile); c2.appendChild(lab2);
+    d.ks = mk("div", "ust u-st-k"); c2.appendChild(d.ks);
+    cols.append(c1, c2); row.appendChild(cols);
+    const act = mk("div", "uact");
+    d.prev = mk("button", "btn ghost small u-prev", "Preview"); d.prev.type = "button";
+    d.save = mk("button", "btn small u-save", "Save"); d.save.type = "button";
+    d.delq = mk("button", "btn ghost small u-delq", "Delete questions"); d.delq.type = "button";
+    act.append(d.prev, d.save, d.delq); row.appendChild(act);
+    d.msg = mk("div", "umsg u-msg"); d.msg.setAttribute("role", "status"); row.appendChild(d.msg);
+
+    d.file.addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      if (f.size > 1500000) { uMsg(d, "That file is too big.", false); return; }
+      readText(f, t => { pend[id] = t; d.fname.textContent = f.name + " (not saved yet)"; uMsg(d, "", true); refreshRow(d); }, () => uMsg(d, "Could not read that file.", false));
+      e.target.value = "";
+    });
+    d.tfile.addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      readText(f, t => { d.ta.value = t.trim(); d.touched = true; refreshRow(d); }, () => uMsg(d, "Could not read that file.", false));
+      e.target.value = "";
+    });
+    d.ta.addEventListener("input", () => { d.touched = true; refreshRow(d); });
+    d.save.onclick = () => saveRow(d);
+    d.prev.onclick = () => previewRow(d);
+    d.del.onclick = () => deleteRow(d);
+    d.delq.onclick = () => deleteQuestions(d);
+    d.on.onclick = () => flipSubject(d);
+    (blocks[idxId(g, n)]).insertBefore(row, blocks[idxId(g, n)].querySelector(".addrow"));
+    d.row = row; rowsDom[id] = d; return d;
+  }
+
+  function refreshRow(d) {
+    const { g, n, code, id } = d;
+    const have = ((idx[idxId(g, n)] || {}).subjects || []).find(x => x.code === code);
+    const k = keys[id] || [];
+    const sOn = switches[subKey(g, n, code)] === true;
+    d.on.className = "swb subsw" + (sOn ? " on" : ""); d.on.textContent = sOn ? "ON" : "OFF";
+    if (pend[id]) { d.qs.textContent = "Chosen, tap Save"; d.qs.className = "ust u-st-q dimm"; }
+    else if (have) { d.qs.textContent = "Uploaded (" + Math.round((have.size || 0) / 1000) + " KB)"; d.qs.className = "ust u-st-q okk"; d.fname.textContent = ""; }
+    else { d.qs.textContent = "Not uploaded"; d.qs.className = "ust u-st-q no"; }
+    if (!d.touched && k.length && !d.ta.value) d.ta.value = k.join(",");
+    const typed = d.ta.value.trim();
+    if (typed) {
+      const pk = parseKey(typed);
+      if (pk.err) { d.ks.textContent = pk.err; d.ks.className = "ust u-st-k no"; }
+      else if (k.length && pk.key.join("") === k.join("")) { d.ks.textContent = "Saved: " + k.length + " answers"; d.ks.className = "ust u-st-k okk"; }
+      else { d.ks.textContent = pk.key.length + " answers read, tap Save"; d.ks.className = "ust u-st-k dimm"; }
+    } else { d.ks.textContent = "Not uploaded"; d.ks.className = "ust u-st-k no"; }
+  }
+
+  function refreshUploads() {
+    GROUPS.forEach(gr => {
+      let ready = 0, total = 0;
+      [1, 2, 3].forEach(n => {
+        codesFor(gr.key, n).forEach(c => ensureRow(gr.key, n, c));
+        let r = 0, t = 0;
+        Object.values(rowsDom).filter(d => d.g === gr.key && d.n === n).forEach(d => {
+          refreshRow(d); t++;
+          const has = ((idx[idxId(d.g, d.n)] || {}).subjects || []).some(x => x.code === d.code) && (keys[d.id] || []).length;
+          if (has) r++;
+        });
+        heads[idxId(gr.key, n)].textContent = t ? r + " of " + t + " ready" : "add a subject";
+        ready += r; total += t;
+      });
+      grpBadge[gr.key].textContent = total ? ready + " of " + total + " ready" : "";
+    });
+  }
+
+  function buildUploads() {
+    const root = $("up-root"); root.innerHTML = "";
+    GROUPS.forEach((gr, gi) => {
+      const det = mk("details", "grpbox"); det.dataset.grp = gr.key; if (gi === 0) det.open = true;
+      const sum = mk("summary"); sum.appendChild(mk("span", "", gr.label)); grpBadge[gr.key] = mk("span", "badge", ""); sum.appendChild(grpBadge[gr.key]);
+      det.appendChild(sum);
+      const body = mk("div", "grpbody");
+      [1, 2, 3].forEach(n => {
+        const blk = mk("div", "mockblk"); blk.dataset.blk = idxId(gr.key, n);
+        const hd = mk("div", "mockhead"); hd.appendChild(mk("b", "", "Mock " + n)); heads[idxId(gr.key, n)] = mk("span", "", ""); hd.appendChild(heads[idxId(gr.key, n)]);
+        blk.appendChild(hd);
+        const add = mk("div", "addrow"); const inp = mk("input"); inp.type = "text"; inp.maxLength = 8; inp.placeholder = "Add subject, like PHY101"; inp.autocapitalize = "characters"; inp.autocomplete = "off"; inp.spellcheck = false;
+        const btn = mk("button", "btn ghost small u-add", "Add"); btn.type = "button";
+        btn.onclick = () => { const c = inp.value.trim().toUpperCase(); if (!/^[A-Z]{2,5}[0-9]{3}$/.test(c)) { inp.value = ""; inp.placeholder = "Type it like PHY101"; return; } ensureRow(gr.key, n, c); inp.value = ""; refreshUploads(); };
+        add.append(inp, btn); blk.appendChild(add);
+        blocks[idxId(gr.key, n)] = blk; body.appendChild(blk);
+      });
+      det.appendChild(body); root.appendChild(det);
+    });
+  }
+
+  let upBuilt = false;
+  function drawQHave() { if (!upBuilt) { buildUploads(); upBuilt = true; } refreshUploads(); }
+
+  // Each subject has its own ON/OFF. It opens for students only when the mock switch is ON too,
+  // and its own 3 hour entry window starts the moment you turn the subject ON.
+  async function flipSubject(d) {
+    const { g, n, code, id } = d, k = subKey(g, n, code);
+    const next = !(switches[k] === true);
+    if (next) {
+      const ready = ((idx[idxId(g, n)] || {}).subjects || []).some(x => x.code === code) && (keys[id] || []).length;
+      if (!ready) return uMsg(d, "Upload the questions and the answers first, then switch it ON.", false);
+    }
+    d.on.disabled = true;
+    try {
+      await setDoc(doc(db, "mockSwitches", "main"), next ? { [k]: true, [k + "_at"]: serverTimestamp() } : { [k]: false }, { merge: true });
+      switches[k] = next;
+      if (next) switches[k + "_at"] = { toMillis: () => Date.now() };
+      uMsg(d, next ? code + " is ON. Students can enter for 3 hours." + (switches[g + "-" + n] === true ? "" : " Mock " + n + " is still OFF in Mock switches, so turn the mock ON too.") : code + " is OFF.", true);
+    } catch (e) { uMsg(d, "Could not change it. " + (e.code || ""), false); }
+    d.on.disabled = false; refreshRow(d);
+  }
+
+  async function saveRow(d) {
+    const { g, n, code, id } = d;
+    const errs = [];
+    const typed = d.ta.value.trim();
+    let pk = null; if (typed) { pk = parseKey(typed); if (pk.err) errs.push(pk.err); }
+    const html = pend[id]; if (html) errs.push(...checkHtml(html));
+    if (!html && !typed) errs.push("Choose a questions HTML file or type the answers first.");
+    if (errs.length) return uMsg(d, errs.join(" "), false);
+    const hadKey = (keys[id] || []).length > 0;
+    const changing = pk && hadKey && (keys[id] || []).join("") !== pk.key.join("");
+    const have = results.filter(x => x.group === g && Number(x.mock) === Number(n) && x.subject === code).length;
+    if (changing && have && !tapTwice(d.save, "Tap again: re-mark " + have + (have === 1 ? " student" : " students"))) {
+      uMsg(d, have + (have === 1 ? " student has" : " students have") + " already written this. A different answer key changes their scores. Tap Save again to go ahead.", false); return;
+    }
+    d.save.disabled = true;
+    try {
+      // Answers first, then the page, so a page can never be live without its key
+      const sameKey = pk && (keys[id] || []).join("") === pk.key.join("");
+      if (pk && !sameKey) { await setDoc(doc(db, "mockAnswers", id), { group: g, mock: String(n), subject: code, key: pk.key, count: pk.key.length, updatedAt: serverTimestamp() }); keys[id] = pk.key; }
+      if (html) {
+        const size = byteLen(html);
+        await setDoc(doc(db, "mockPages", id), { group: g, mock: String(n), subject: code, html, size, updatedAt: serverTimestamp() });
+        const subs = ((idx[idxId(g, n)] || {}).subjects || []).filter(y => y.code !== code).concat([{ code, size }]);
+        await setDoc(doc(db, "mockIndex", idxId(g, n)), { group: g, mock: String(n), subjects: subs, updatedAt: serverTimestamp() });
+        idx[idxId(g, n)] = { group: g, mock: String(n), subjects: subs };
+        delete pend[id]; d.fname.textContent = "";
+      }
+      d.touched = false; refreshUploads(); drawResults();
+      const needs = [];
+      if (!((idx[idxId(g, n)] || {}).subjects || []).some(x => x.code === code)) needs.push("the questions HTML");
+      if (!(keys[id] || []).length) needs.push("the answers");
+      uMsg(d, "Saved." + (needs.length ? " Still missing: " + needs.join(" and ") + "." : " This subject is ready."), true);
+    } catch (e) { uMsg(d, "Could not save. " + (e.code || ""), false); }
+    d.save.disabled = false;
+  }
+
+  // Confirm inside the page (phones can block the pop-up box): first tap arms the button, second tap confirms
+  function tapTwice(btn, label) {
+    if (btn.dataset.arm === "1") { btn.dataset.arm = ""; clearTimeout(btn._t); btn.textContent = btn.dataset.txt; return true; }
+    btn.dataset.arm = "1"; btn.dataset.txt = btn.textContent; btn.textContent = label;
+    btn._t = setTimeout(() => { btn.dataset.arm = ""; btn.textContent = btn.dataset.txt; }, 4000);
+    return false;
+  }
+
+  // Before the answers are deleted, store each student's score on their result so it is never lost
+  async function lockScores(g, n, code) {
+    const key = keys[pageId(g, n, code)];
+    if (!key || !key.length) return 0;
+    let done = 0;
+    for (const r of results.filter(x => x.group === g && Number(x.mock) === Number(n) && x.subject === code && Array.isArray(x.answers) && !x.frozen)) {
+      const t = tally(r.answers, key);
+      await setDoc(doc(db, "mockResults", r.id), { correct: t.c, wrong: t.w, total: key.length, frozen: true }, { merge: true });
+      r.correct = t.c; r.wrong = t.w; r.total = key.length; r.frozen = true; done++;
+    }
+    return done;
+  }
+
+  async function deleteRow(d) {
+    const { g, n, code, id } = d;
+    if (!tapTwice(d.del, "Tap again to delete")) return;
+    try {
+      await lockScores(g, n, code);   // students keep their scores even though the answers go
+      await deleteDoc(doc(db, "mockPages", id)); await deleteDoc(doc(db, "mockAnswers", id));
+      await setDoc(doc(db, "mockSwitches", "main"), { [subKey(g, n, code)]: false }, { merge: true }); switches[subKey(g, n, code)] = false;
+      const left = ((idx[idxId(g, n)] || {}).subjects || []).filter(y => y.code !== code);
+      await setDoc(doc(db, "mockIndex", idxId(g, n)), { group: g, mock: String(n), subjects: left, updatedAt: serverTimestamp() });
+      idx[idxId(g, n)] = { group: g, mock: String(n), subjects: left }; delete keys[id]; delete pend[id];
+      d.ta.value = ""; d.touched = false; d.fname.textContent = "";
+      if (!PRESET[g].includes(code)) { d.row.remove(); delete rowsDom[id]; }
+      refreshUploads(); drawResults();
+    } catch (e) { uMsg(d, "Could not delete. " + (e.code || ""), false); }
+  }
+
+  async function deleteQuestions(d) {
+    const { g, n, code, id } = d;
+    const has = ((idx[idxId(g, n)] || {}).subjects || []).some(y => y.code === code);
+    if (!has && !pend[id]) { uMsg(d, "There are no questions uploaded here.", false); return; }
+    if (!tapTwice(d.delq, "Tap again to delete")) return;
+    try {
+      if (has) {
+        await deleteDoc(doc(db, "mockPages", id));
+        await setDoc(doc(db, "mockSwitches", "main"), { [subKey(g, n, code)]: false }, { merge: true }); switches[subKey(g, n, code)] = false;
+        const left = ((idx[idxId(g, n)] || {}).subjects || []).filter(y => y.code !== code);
+        await setDoc(doc(db, "mockIndex", idxId(g, n)), { group: g, mock: String(n), subjects: left, updatedAt: serverTimestamp() });
+        idx[idxId(g, n)] = { group: g, mock: String(n), subjects: left };
+      }
+      delete pend[id]; d.fname.textContent = "";
+      if (!PRESET[g].includes(code) && !(keys[id] || []).length) { d.row.remove(); delete rowsDom[id]; }
+      refreshUploads(); drawResults();
+      if (rowsDom[id]) uMsg(d, "Questions deleted. The answers are still saved.", true);
+    } catch (e) { uMsg(d, "Could not delete. " + (e.code || ""), false); }
+  }
+
+  // ---------- Add a subject (type it, pick level and mock) ----------
+  const qa = { html: null };
+  function qaSay(text, ok) { const m = $("qa-msg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "bad"); }
+  GROUPS.forEach(gr => { const o = document.createElement("option"); o.value = gr.key; o.textContent = gr.label; $("qa-group").appendChild(o); });
+  $("qa-file").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > 1500000) { qaSay("That file is too big.", false); return; }
+    readText(f, t => { qa.html = t; $("qa-fname").textContent = f.name; qaSay("", true); }, () => qaSay("Could not read that file.", false));
+    e.target.value = "";
+  });
+  $("qa-txt").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    readText(f, t => { $("qa-ta").value = t.trim(); }, () => qaSay("Could not read that file.", false));
+    e.target.value = "";
+  });
+  $("qa-save").onclick = async () => {
+    const g = $("qa-group").value, n = Number($("qa-mock").value), code = $("qa-code").value.trim().toUpperCase();
+    if (!/^[A-Z]{2,5}[0-9]{3}$/.test(code)) return qaSay("Type the subject like PHY101.", false);
+    const typed = $("qa-ta").value.trim();
+    if (!qa.html && !typed) return qaSay("Choose the questions HTML or type the answers first.", false);
+    $("qa-save").disabled = true;
+    drawQHave();
+    const d = ensureRow(g, n, code);
+    if (qa.html) pend[d.id] = qa.html;
+    if (typed) { d.ta.value = typed; d.touched = true; }
+    await saveRow(d);
+    const okk = d.msg.classList.contains("ok");
+    qaSay(okk ? code + ", " + groupLabel(g) + ", Mock " + n + ". " + d.msg.textContent : d.msg.textContent, okk);
+    const dt = document.querySelector('details[data-grp="' + g + '"]'); if (dt) dt.open = true;
+    if (okk) { qa.html = null; $("qa-fname").textContent = ""; $("qa-code").value = ""; $("qa-ta").value = ""; }
+    $("qa-save").disabled = false;
+  };
+
+  // ---------- Preview ----------
+  let pvRow = null;
+  function closePreview() { $("pv").hidden = true; $("pv-frame").removeAttribute("srcdoc"); pvRow = null; }
+  async function previewRow(d) {
+    let html = pend[d.id] || "";
+    if (!html) {
+      try { const pg = await getDoc(doc(db, "mockPages", d.id)); html = pg.exists() ? String(pg.data().html || "") : ""; }
+      catch (e) { return uMsg(d, "Could not load the saved page.", false); }
+    }
+    const errs = checkHtml(html);
+    if (errs.length) return uMsg(d, errs.join(" "), false);
+    uMsg(d, "", true); pvRow = d;
+    $("pv-msg").textContent = "Preview of " + d.code + ". Nothing is saved from here.";
+    $("pv-frame").srcdoc = html; $("pv").hidden = false;
+  }
+  $("pv-x").onclick = closePreview;
+  window.addEventListener("message", e => {
+    const f = $("pv-frame");
+    if (!pvRow || !f.contentWindow || e.source !== f.contentWindow) return;
+    const dd = e.data;
+    if (!dd || dd.type !== "indigene-mock-done") return;
+    const ans = Array.isArray(dd.answers) ? dd.answers : [];
+    const m = $("pv-msg");
+    if (!ans.length) { m.textContent = "The page finished but sent no answers. It must send the answers list."; return; }
+    const typed = pvRow.ta.value.trim(); const pk = typed ? parseKey(typed) : { key: keys[pvRow.id] || [], err: "" };
+    if (pk.err || !pk.key.length) { m.textContent = "The page sent " + ans.length + " answers. Add the answers to see the score."; return; }
+    const c = markWith(ans, pk.key, pvRow.g);
+    m.textContent = "The page sent " + ans.length + " answers. With these answers that scores " + c + " / " + pk.key.length + "." + (isNeg(pvRow.g) ? " (200 level: half a mark off for each wrong answer.)" : "") + (ans.length !== pk.key.length ? " Warning: the page has " + ans.length + " questions but the key has " + pk.key.length + "." : "");
+  });
+
+  // ---------- Mock results ----------
+  function gradeOf(p) { return p >= 70 ? "A" : p >= 60 ? "B" : p >= 50 ? "C" : p >= 45 ? "D" : p >= 40 ? "E" : "F"; }
+  function rSay(text, ok) { const m = $("rmsg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "bad"); }
+  function groupLabel(k) { const g = GROUPS.find(x => x.key === k); return g ? g.label : k; }
+
+  // One row per student, with each subject as a percentage, the average and the grade
+  function shape(r) {
+    const subs = Object.keys(r.subjects || {}).sort().map(code => {
+      const v = r.subjects[code] || {};
+      const total = Number(v.total) || 0, right = Math.max(0, Number(v.correct) || 0);
+      const pct = total > 0 ? Math.min(100, Math.round(right / total * 100)) : 0;
+      return { code, pct, grade: gradeOf(pct) };
+    });
+    const avg = subs.length ? Math.round(subs.reduce((a, x) => a + x.pct, 0) / subs.length) : 0;
+    return { started: r.started || [], name: r.name || r.email || "Student", email: r.email || "", dept: r.department || "", level: r.level || "", subs, avg, grade: gradeOf(avg), missing: r.missing || [] };
+  }
+  function currentRows() {
+    const g = $("r-group").value, m = Number($("r-mock").value);
+    const by = {};
+    results.filter(r => r.group === g && Number(r.mock) === m).forEach(r => {
+      const e = by[r.email] || (by[r.email] = { name: r.name, email: r.email, department: r.department, level: r.level, subjects: {}, missing: [] });
+      if (r.name) e.name = r.name;
+      const key = keys[pageId(g, String(m), r.subject)];
+      if (key && key.length && Array.isArray(r.answers)) e.subjects[r.subject] = { correct: markWith(r.answers, key, g), total: key.length };
+      else if (r.total && r.correct != null) e.subjects[r.subject] = { correct: isNeg(g) ? Math.max(0, r.correct - NEG_PER_WRONG * (Number(r.wrong) || 0)) : r.correct, total: r.total };
+      else e.missing.push(r.subject);
+    });
+    attempts.filter(a => a.group === g && Number(a.mock) === m).forEach(a => {
+      const e = by[a.email] || (by[a.email] = { name: a.email, email: a.email, department: "", level: "", subjects: {}, missing: [] });
+      (e.started = e.started || []).push(a.subject);
+    });
+    return Object.values(by).map(shape).sort((a, b) => a.name.localeCompare(b.name));
+  }
+  function fileBit(t) { return String(t).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "student"; }
+  function tag() { return "Mock" + $("r-mock").value + "-" + $("r-group").value.replace("-", "L-") + "sem"; }
+
+  function drawResults() {
+    const rowsNow = currentRows();
+    const markable = rowsNow.filter(r => r.subs.length);
+    $("r-all").disabled = $("r-csv").disabled = !markable.length;
+    const box = $("rlist"); box.innerHTML = "";
+    if (!rowsNow.length) { const d = document.createElement("div"); d.className = "sub"; d.textContent = "No results for this mock yet."; box.appendChild(d); return; }
+    rowsNow.forEach(r => {
+      const w = document.createElement("div"); w.className = "who";
+      const left = document.createElement("div");
+      const n = document.createElement("div"); n.className = "who-email"; n.textContent = r.name; left.appendChild(n);
+      const sc = document.createElement("div"); sc.className = "res-sc";
+      r.subs.forEach(x => { const s2 = document.createElement("span"); s2.textContent = x.code + " " + x.pct + " " + x.grade; sc.appendChild(s2); });
+      if (r.subs.length) { const av = document.createElement("span"); av.className = "res-avg"; av.textContent = "Avg " + r.avg + " " + r.grade; sc.appendChild(av); }
+      if (r.missing.length) { const mm = document.createElement("span"); mm.style.color = "var(--bad)"; mm.textContent = "No key: " + r.missing.join(", "); sc.appendChild(mm); }
+      if (!r.subs.length && !r.missing.length) { const nn = document.createElement("span"); nn.style.color = "var(--dim)"; nn.textContent = "Started " + r.started.join(", ") + " - nothing sent"; sc.appendChild(nn); }
+      left.appendChild(sc);
+      const btns = document.createElement("div"); btns.style.cssText = "display:flex; gap:6px; flex-shrink:0;";
+      if (r.subs.length) { const b = document.createElement("button"); b.className = "btn ghost small"; b.textContent = "PDF"; b.onclick = () => makePdf([r], "INDIGENE-" + tag() + "-" + fileBit(r.name) + ".pdf"); btns.appendChild(b); }
+      if (r.started.length) { const rb = document.createElement("button"); rb.className = "btn ghost small"; rb.textContent = "Reset"; rb.onclick = () => openReset(r); btns.appendChild(rb); }
+      w.append(left, btns); box.appendChild(w);
+    });
+    rSay(rowsNow.length + (rowsNow.length === 1 ? " student" : " students") + (isNeg($("r-group").value) ? " - negative marking: half a mark off per wrong answer" : ""), true);
+  }
+
+  // ---------- Reset a student's subject (phone died, data finished, closed the page) ----------
+  const WINDOW_MS = 3 * 60 * 60 * 1000;
+  function windowState(g, n, code) {
+    if (switches[g + "-" + n] !== true) return { open: false, why: "This mock is switched OFF." };
+    const k = subKey(g, n, code);
+    if (switches[k] !== true) return { open: false, why: code + " is switched OFF." };
+    const t = switches[k + "_at"]; const ms = t && t.toMillis ? t.toMillis() : 0;
+    if (ms && Date.now() > ms + WINDOW_MS) return { open: false, why: "The 3 hours for " + code + " are over, so a reset would not let them back in." };
+    return { open: true, why: "" };
+  }
+  let rsFor = null;
+  function openReset(r) { rsFor = r; $("rs-msg").textContent = ""; drawReset(); $("rs").hidden = false; }
+  function drawReset() {
+    const r = rsFor; if (!r) return;
+    const g = $("r-group").value, m = $("r-mock").value;
+    let whyNot = "";
+    $("rs-t").textContent = r.name; $("rs-s").textContent = r.email + " - " + groupLabel(g) + " - Mock " + m;
+    const box = $("rs-list"); box.innerHTML = "";
+    const done = new Set(r.subs.map(x => x.code).concat(r.missing));
+    const mine = attempts.filter(a => a.group === g && String(a.mock) === m && a.email === r.email).map(a => a.subject).sort();
+    if (!mine.length) { const d = document.createElement("div"); d.className = "sub"; d.textContent = "Nothing to reset."; box.appendChild(d); }
+    mine.forEach(code => {
+      const row = document.createElement("div"); row.className = "rs-row";
+      const l = document.createElement("div"); const b = document.createElement("b"); b.textContent = code;
+      const st = document.createElement("div"); st.className = "sub"; st.textContent = done.has(code) ? "Answers were sent" : "Started, nothing sent"; l.append(b, st);
+      const btn = document.createElement("button"); btn.className = "btn warn small"; btn.textContent = "Reset"; const ws = windowState(g, m, code); btn.disabled = !ws.open; if (!ws.open) whyNot = ws.why;
+      btn.onclick = () => doReset(r, code, btn);
+      row.append(l, btn); box.appendChild(row);
+    });
+    if (whyNot) { const d = document.createElement("div"); d.className = "sub"; d.style.marginTop = "8px"; d.textContent = whyNot; box.appendChild(d); }
+  }
+  async function doReset(r, code, btn) {
+    const g = $("r-group").value, m = $("r-mock").value;
+    if (!confirm("Reset " + code + " for " + r.name + "?\nTheir old answers for it will be deleted and they can start it again.")) return;
+    btn.disabled = true;
+    const id = g + "_" + m + "_" + code + "_" + r.email;
+    try {
+      await setDoc(doc(db, "mockResets", r.email, "items", g + "_" + m + "_" + code), { at: serverTimestamp() });
+      await deleteDoc(doc(db, "mockResults", id));
+      await deleteDoc(doc(db, "mockAttempts", id));
+      attempts = attempts.filter(a => a.id !== id); results = results.filter(x => x.id !== id);
+      $("rs-msg").textContent = code + " reset. " + r.name + " can start it again."; $("rs-msg").className = "msg ok";
+      drawResults();
+      const fresh = currentRows().find(x => x.email === r.email); rsFor = fresh || null;
+      if (fresh) drawReset(); else { $("rs-list").innerHTML = ""; }
+    } catch (e) { $("rs-msg").textContent = "Could not reset. " + (e.code || ""); $("rs-msg").className = "msg bad"; btn.disabled = false; }
+  }
+  $("rs-x").onclick = () => { $("rs").hidden = true; rsFor = null; };
+  $("rs").addEventListener("click", e => { if (e.target === $("rs")) { $("rs").hidden = true; rsFor = null; } });
+
+  let pdfLib = null;
+  function loadPdfLib() {
+    if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+    if (pdfLib) return pdfLib;
+    pdfLib = new Promise((res, rej) => {
+      const s2 = document.createElement("script");
+      s2.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+      s2.onload = () => res(window.jspdf.jsPDF); s2.onerror = () => { pdfLib = null; rej(new Error("pdf lib")); };
+      document.head.appendChild(s2);
+    });
+    return pdfLib;
+  }
+
+  async function makePdf(list, fileName) {
+    rSay("Making PDF...", true);
+    let JsPDF;
+    try { JsPDF = await loadPdfLib(); } catch (e) { return rSay("Could not load the PDF tool. Check your internet and try again.", false); }
+    try {
+      const pdf = new JsPDF({ unit: "mm", format: "a4" });
+      const mock = $("r-mock").value, gl = groupLabel($("r-group").value);
+      list.forEach((r, i) => {
+        if (i > 0) pdf.addPage();
+        pdf.setFont("helvetica", "bold"); pdf.setFontSize(22); pdf.text("INDIGENE", 20, 24);
+        pdf.setFontSize(12); pdf.setFont("helvetica", "normal");
+        pdf.text("Exam Mock " + mock + "  |  " + gl, 20, 32);
+        pdf.setDrawColor(217, 72, 15); pdf.setLineWidth(0.8); pdf.line(20, 36, 190, 36);
+        pdf.setFont("helvetica", "bold"); pdf.setFontSize(16);
+        pdf.text(pdf.splitTextToSize(r.name, 170), 20, 48);
+        pdf.setFont("helvetica", "normal"); pdf.setFontSize(11);
+        const info = [r.dept, r.level ? r.level + " level" : ""].filter(Boolean).join("  |  ");
+        if (info) pdf.text(info, 20, 56);
+        let y = 72;
+        pdf.setFont("helvetica", "bold"); pdf.text("Subject", 20, y); pdf.text("Score (/100)", 110, y); pdf.text("Grade", 160, y);
+        pdf.line(20, y + 2, 190, y + 2); y += 11; pdf.setFont("helvetica", "normal");
+        r.subs.forEach(x => { pdf.text(x.code, 20, y); pdf.text(String(x.pct), 110, y); pdf.text(x.grade, 160, y); y += 10; });
+        pdf.line(20, y - 4, 190, y - 4); y += 4;
+        pdf.setFont("helvetica", "bold");
+        pdf.text("Overall average", 20, y); pdf.text(String(r.avg), 110, y); pdf.text(r.grade, 160, y);
+        pdf.setFont("helvetica", "normal"); pdf.setFontSize(9);
+        pdf.text("A 70-100   B 60-69   C 50-59   D 45-49   E 40-44   F 0-39", 20, 280);
+        if (isNeg($("r-group").value)) pdf.text("Negative marking: half a mark off for each wrong answer.", 20, 274);
+      });
+      pdf.save(fileName);
+      rSay("Downloaded " + fileName, true);
+    } catch (e) { rSay("Could not make the PDF.", false); }
+  }
+
+  function csvCell(v) {
+    let t = String(v == null ? "" : v);
+    if (/^[=+\-@]/.test(t)) t = "'" + t;   // stops spreadsheet formulas running
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+  function downloadCsv() {
+    const list = currentRows().filter(r => r.subs.length); if (!list.length) return;
+    const codes = [...new Set(list.flatMap(r => r.subs.map(x => x.code)))].sort();
+    const head = ["Name", "Email", "Department", "Level", ...codes.map(c => c + " score"), ...codes.map(c => c + " grade"), "Average", "Grade"];
+    const lines = [head.map(csvCell).join(",")];
+    list.forEach(r => {
+      const by = {}; r.subs.forEach(x => { by[x.code] = x; });
+      lines.push([r.name, r.email, r.dept, r.level, ...codes.map(c => by[c] ? by[c].pct : ""), ...codes.map(c => by[c] ? by[c].grade : ""), r.avg, r.grade].map(csvCell).join(","));
+    });
+    const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "INDIGENE-" + tag() + ".csv";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    rSay("Downloaded the sheet.", true);
+  }
+
+  GROUPS.forEach(g => { const o = document.createElement("option"); o.value = g.key; o.textContent = g.label; $("r-group").appendChild(o); });
+  $("r-group").addEventListener("change", drawResults);
+  $("r-mock").addEventListener("change", drawResults);
+  $("r-all").onclick = () => { const l = currentRows().filter(r => r.subs.length); if (l.length) makePdf(l, "INDIGENE-" + tag() + "-ALL.pdf"); };
+  $("r-csv").onclick = downloadCsv;
+  $("r-refresh").onclick = async () => {
+    try {
+      const ks = await getDocs(collection(db, "mockAnswers")); keys = {}; ks.docs.forEach(d => { keys[d.id] = (d.data().key || []); });
+      const rs = await getDocs(collection(db, "mockResults")); results = rs.docs.map(d => Object.assign({ id: d.id }, d.data())); drawResults(); drawQHave();
+    }
+    catch (e) { rSay("Could not refresh. " + (e.code || ""), false); }
+  };
+
+  $("save").onclick = async () => {
+    const email = cleanEmail($("em").value);
+    if (!validEmail(email)) return say("That email does not look right.", false);
+    const keys = ticked();
+    if (!keys.length) return say("Tick at least one level and semester.", false);
+    const groups = {}; keys.forEach(k => { groups[k] = true; });
+    $("save").disabled = true;
+    try {
+      await setDoc(doc(db, "mockUnlocks", email), { email, groups, updatedAt: serverTimestamp() });
+      const i = rows.findIndex(r => r.email === email);
+      if (i >= 0) rows[i].groups = groups; else { rows.push({ email, groups }); rows.sort((a, b) => a.email.localeCompare(b.email)); }
+      drawList(); say("Saved. " + email + " is unlocked.", true);
+      $("em").value = ""; setTicks([]);
+    } catch (e) { say("Could not save. " + (e.code || ""), false); }
+    $("save").disabled = false;
+  };
+  $("clear").onclick = () => { $("em").value = ""; setTicks([]); say("", true); };
+  function bsay(t, ok) { $("bulk-msg").textContent = t; $("bulk-msg").className = "msg" + (ok ? " ok" : " bad"); }
+  $("bulk-go").onclick = async () => {
+    const keys = ticked();
+    if (!keys.length) return bsay("Tick at least one level and semester above first.", false);
+    const raw = $("bulk").value.split(/[\s,;]+/).map(cleanEmail).filter(Boolean);
+    if (!raw.length) return bsay("Paste at least one email.", false);
+    const good = [], bad = []; let dup = 0; const seen = {};
+    raw.forEach(e => { if (!validEmail(e)) bad.push(e); else if (seen[e]) dup++; else { seen[e] = 1; good.push(e); } });
+    if (!good.length) return bsay("None of those look like emails.", false);
+    if (good.length > 1000) return bsay("Paste at most 1000 emails at a time.", false);
+    $("bulk-go").disabled = true;
+    try {
+      const have = {}; rows.forEach(x => { have[x.email] = x.groups || {}; });
+      const out = good.map(e => { const g = Object.assign({}, have[e] || {}); keys.forEach(k => { g[k] = true; }); return { email: e, groups: g }; });
+      for (let i = 0; i < out.length; i += 200) {
+        bsay("Saving " + Math.min(i + 200, out.length) + " of " + out.length + "...", true);
+        const { error } = await supabase.from("docs").upsert(out.slice(i, i + 200).map(x => ({ collection: "mockUnlocks", id: x.email, data: { email: x.email, groups: x.groups, updatedAt: { __t: Date.now() } } })), { onConflict: "collection,id" });
+        if (error) throw error;
+      }
+      out.forEach(x => { const i = rows.findIndex(r => r.email === x.email); if (i >= 0) rows[i].groups = x.groups; else rows.push(x); });
+      rows.sort((p, q) => p.email.localeCompare(q.email)); drawList();
+      bsay(out.length + " unlocked." + (bad.length ? " " + bad.length + " did not look like emails and were skipped: " + bad.slice(0, 5).join(", ") + (bad.length > 5 ? "..." : "") + "." : "") + (dup ? " " + dup + " repeats skipped." : ""), true);
+      $("bulk").value = "";
+    } catch (e) { bsay("Stopped part way. Tap again to finish. " + (e && (e.code || e.message) || ""), false); }
+    $("bulk-go").disabled = false;
+  };
+  $("find").addEventListener("input", drawList);
+  $("out").onclick = () => logout();
+
+  // Tabs: one section at a time, remembered for next visit
+  function showTab(name) {
+    document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+    document.querySelectorAll(".pane").forEach(p => { p.hidden = p.dataset.pane !== name; });
+    try { sessionStorage.setItem("indigene_admin_tab", name); } catch (e) {}
+    window.scrollTo(0, 0);
+    if (window.__tutShow) window.__tutShow(name);
+  }
+  document.querySelectorAll("#tabs button").forEach(b => { b.onclick = () => showTab(b.dataset.tab); });
+  try { const t = sessionStorage.getItem("indigene_admin_tab"); if (t) showTab(t); } catch (e) {}
+
+  buildChecks();
+  // Lock switches, one per level: config/settings.lock100 and config/settings.lock200
+  // (ON = free students in that level get locked out of its full CBTs and past questions)
+  const mon = { 100: false, 200: false }, monArm = { 100: null, 200: null };
+  function paintMon(lv, known) {
+    const on = mon[lv];
+    $("mon-card-" + lv).classList.toggle("locked", known && on);
+    const tg = $("mon-tag-" + lv); tg.textContent = !known ? "Unknown" : on ? "Locked" : "Open"; tg.className = "tag" + (known && !on ? " ok" : "");
+    $("mon-state-" + lv).textContent = !known ? "Could not read the setting. Check your internet." : on ? "Free students get only the free 10. Premium students are open." : "Everything is open to everyone.";
+    const b = $("mon-btn-" + lv); b.textContent = on ? "Open " + lv + " level" : "Lock " + lv + " level"; b.className = "btn" + (on ? " ghost" : ""); b.disabled = !known;
+  }
+  async function loadMon() {
+    try {
+      const s = await getDoc(doc(db, "config", "settings"));
+      const d = s.exists() ? s.data() : {};
+      const legacy = d.monetizationActive === true;
+      mon[100] = typeof d.lock100 === "boolean" ? d.lock100 : legacy;
+      mon[200] = typeof d.lock200 === "boolean" ? d.lock200 : legacy;
+      paintMon(100, true); paintMon(200, true);
+    } catch (e) { paintMon(100, false); paintMon(200, false); }
+  }
+  [100, 200].forEach((lv) => {
+    $("mon-btn-" + lv).addEventListener("click", async () => {
+      const b = $("mon-btn-" + lv);
+      if (!monArm[lv]) { // first tap asks to confirm
+        monArm[lv] = setTimeout(() => { monArm[lv] = null; paintMon(lv, true); }, 4000);
+        b.textContent = "Tap again to " + (mon[lv] ? "OPEN" : "LOCK") + " " + lv + " level"; return;
+      }
+      clearTimeout(monArm[lv]); monArm[lv] = null; b.disabled = true;
+      try {
+        await setDoc(doc(db, "config", "settings"), { ["lock" + lv]: !mon[lv] }, { merge: true });
+        mon[lv] = !mon[lv]; paintMon(lv, true);
+        say(lv + " level is now " + (mon[lv] ? "LOCKED" : "OPEN") + ". Students see it within a minute.", true);
+      } catch (e) { paintMon(lv, true); say("Could not change it. Check your internet and try again.", false); }
+    });
+  });
+
+  // =====================================================================
+  // TUTORIALS: a separate mock for other tutorials. Everything lives in its own collections
+  // (tuts, tutUnlocks, tutPages, tutAnswers, tutAttempts, tutResults) so it never mixes with your own mocks.
+  // =====================================================================
+  const T = { list: [], unlocks: [], attempts: [], results: [], keys: {}, users: null, cur: null, tab: "students", shown: 50, offset: 0, loaded: false, loading: false, pend: {}, find: "" };
+  let tutReady = false, tTick = null;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  const slugOk = s => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s) && s.length >= 2 && s.length <= 60;
+  const slugify = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
+  const tNow = () => Date.now() + T.offset;
+  const curTut = () => T.list.find(t => t.id === T.cur) || null;
+  const pubTut = t => { const o = Object.assign({}, t); delete o.id; return o; };
+  const unlocksOf = id => T.unlocks.filter(u => u.tut === id);
+  const clockText = ms => { const s = Math.max(0, Math.floor(ms / 1000)); const p = n => String(n).padStart(2, "0"); return p(Math.floor(s / 3600)) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); };
+  function tmsg(text, ok) { const m = $("t-msg"); if (!m) return; m.textContent = text || ""; m.className = "msg " + (ok ? "ok" : "bad"); if (text) { clearTimeout(tmsg._t); tmsg._t = setTimeout(() => { m.textContent = ""; }, ok ? 5000 : 9000); } }
+  function terr(e, what) {
+    const c = e && (e.code || e.status || "");
+    const denied = String(c) === "42501" || String(c) === "401" || String(c) === "403" || /row-level|permission|not allowed/i.test((e && e.message) || "");
+    return (what || "Could not do that") + ". " + (denied ? "The database refused it. Run tutorials-setup.sql in Supabase first." : "Check your internet and try again.") + (c ? " (" + c + ")" : "");
+  }
+  async function serverNow() { try { const r = await supabase.rpc("tut_now"); if (!r.error && r.data != null) return Number(r.data); } catch (e) {} return Date.now(); }
+
+  async function loadUsers() {
+    try {
+      const out = {};
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase.from("docs").select("id,email:data->>email,name:data->>name").eq("collection", "users").order("id", { ascending: true }).range(from, from + 999);
+        if (error) throw error;
+        data.forEach(r => { if (r.email) out[String(r.email).trim().toLowerCase()] = r.name || ""; });
+        if (data.length < 1000) break;
+      }
+      T.users = Object.keys(out).length ? out : null;
+    } catch (e) { T.users = null; }
+  }
+
+  async function ensureTuts(force) {
+    if (!tutReady || T.loading || (T.loaded && !force)) return;
+    T.loading = true;
+    $("t-root").innerHTML = "<div class=\"sub\">Loading tutorials...</div>";
+    try {
+      const [a, b, c, d, k] = await Promise.all([getDocs(collection(db, "tuts")), getDocs(collection(db, "tutUnlocks")), getDocs(collection(db, "tutAttempts")), getDocs(collection(db, "tutResults")), getDocs(collection(db, "tutAnswers"))]);
+      T.list = a.docs.map(x => Object.assign({ id: x.id }, x.data())).sort((p, q) => (q.createdAt || 0) - (p.createdAt || 0));
+      T.unlocks = b.docs.map(x => x.data());
+      T.attempts = c.docs.map(x => x.id);
+      T.results = d.docs.map(x => x.id);
+      T.keys = {}; k.docs.forEach(x => { T.keys[x.id] = (x.data().key || []); });
+      const sn = await serverNow(); T.offset = sn - Date.now();
+      await loadUsers();
+      T.loaded = true;
+    } catch (e) { T.loading = false; $("t-root").innerHTML = ""; tmsg(terr(e, "Could not load tutorials"), false); const r = document.createElement("button"); r.className = "btn ghost small"; r.textContent = "Try again"; r.onclick = () => ensureTuts(true); $("t-root").appendChild(r); return; }
+    T.loading = false;
+    if (T.cur && !curTut()) T.cur = null;
+    T.cur ? drawDetail() : drawTutList();
+  }
+
+  // ---------- list ----------
+  function tutState(t) {
+    if (t.started && tNow() < (t.startedAt || 0) + (t.windowH || 3) * 3600000) return { cls: "live", tag: "ok", text: "Live, " + clockText((t.startedAt || 0) + (t.windowH || 3) * 3600000 - tNow()) + " left" };
+    if (t.started) return { cls: "", tag: "dim", text: "Entry closed" };
+    return { cls: "wait", tag: "", text: "Waiting to start" };
+  }
+  function drawTutList() {
+    clearInterval(tTick); T.cur = null;
+    let h = "<div class=\"t-top\"><div class=\"sub\">Mocks you run for other tutorials. Your own mock is in the Mocks tab and never appears here.</div><button class=\"btn small\" type=\"button\" data-a=\"new\">New tutorial</button></div>";
+    if (!T.list.length) h += "<div class=\"card\" style=\"margin-top:12px\"><div class=\"sub\">No tutorial yet. Tap New tutorial to start one.</div></div>";
+    h += "<div class=\"t-tl\">" + T.list.map(t => {
+      const un = unlocksOf(t.id), reg = T.users ? un.filter(u => u.email in T.users).length : null;
+      const fin = new Set(T.results.filter(r => r.split("__")[0] === t.id).map(r => r.split("__")[1])).size;
+      const s = tutState(t);
+      return "<button class=\"t-tut " + s.cls + "\" type=\"button\" data-a=\"open\" data-id=\"" + esc(t.id) + "\"><div class=\"n\">" + esc(t.name) + "</div><div class=\"meta\"><span class=\"sub\">" + (t.host ? "Host: " + esc(t.host) : "No host name") + "</span><span class=\"tag " + s.tag + "\">" + esc(s.text) + "</span></div>"
+        + "<div class=\"t-nums\"><div><b>" + un.length + "</b><span>unlocked</span></div><div><b>" + (reg == null ? "-" : reg) + "</b><span>registered</span></div><div><b>" + fin + "</b><span>finished</span></div></div></button>";
+    }).join("") + "</div>";
+    $("t-root").innerHTML = h;
+  }
+
+  // ---------- create ----------
+  function sheet(html) { $("t-sheet-card").innerHTML = html; $("t-sheet").hidden = false; }
+  function closeSheet() { $("t-sheet").hidden = true; $("t-sheet-card").innerHTML = ""; }
+  function openNew() {
+    sheet("<div class=\"rs-head\"><div><div class=\"rs-t\">New tutorial</div><div class=\"sub\">The link name is what students see in the web address.</div></div><button class=\"btn ghost small\" type=\"button\" data-a=\"close\">Close</button></div>"
+      + "<div class=\"lab\">Tutorial name</div><input type=\"text\" id=\"n-name\" maxlength=\"60\" placeholder=\"Brightway Mock Series\" autocomplete=\"off\" style=\"text-transform:none\">"
+      + "<div class=\"lab\" style=\"margin-top:10px\">Host name</div><input type=\"text\" id=\"n-host\" maxlength=\"60\" placeholder=\"Mr. Adeyemi\" autocomplete=\"off\" style=\"text-transform:none\">"
+      + "<div class=\"lab\" style=\"margin-top:10px\">Link name</div><input type=\"text\" id=\"n-slug\" maxlength=\"60\" placeholder=\"brightway-mock\" autocomplete=\"off\" spellcheck=\"false\" style=\"text-transform:none\">"
+      + "<div class=\"sub\" id=\"n-link\" style=\"margin-top:6px\"></div>"
+      + "<button class=\"btn full\" type=\"button\" data-a=\"create\" style=\"margin-top:14px\">Create tutorial</button><div class=\"msg\" id=\"n-msg\" role=\"status\"></div>");
+    let touched = false;
+    const nm = $("n-name"), sl = $("n-slug"), lk = $("n-link");
+    const paint = () => { lk.textContent = sl.value ? location.origin + "/t/" + sl.value : ""; };
+    nm.addEventListener("input", () => { if (!touched) { sl.value = slugify(nm.value); paint(); } });
+    sl.addEventListener("input", () => { touched = true; sl.value = sl.value.toLowerCase().replace(/[^a-z0-9-]/g, ""); paint(); });
+    nm.focus();
+  }
+  async function createTut(btn) {
+    const name = $("n-name").value.trim(), host = $("n-host").value.trim(), slug = $("n-slug").value.trim();
+    const m = (x) => { $("n-msg").textContent = x; $("n-msg").className = "msg bad"; };
+    if (!name) return m("Type the tutorial name.");
+    if (!slugOk(slug)) return m("The link name needs 2 to 60 letters, numbers or single dashes, like brightway-mock.");
+    if (T.list.some(t => t.id === slug)) return m("That link name is already used by another tutorial.");
+    btn.disabled = true;
+    const t = { name, host, slug, createdAt: Date.now(), started: false, startedAt: 0, windowH: 3, deleteQuestions: true, subjects: [] };
+    try { await setDoc(doc(db, "tuts", slug), t); T.list.unshift(Object.assign({ id: slug }, t)); closeSheet(); openTut(slug); tmsg("Tutorial created.", true); }
+    catch (e) { btn.disabled = false; m(terr(e, "Could not create it")); }
+  }
+
+  // ---------- detail ----------
+  function openTut(id) { T.cur = id; T.tab = "students"; R.rows = null; R.shown = 50; R.pdfDone = false; T.shown = 50; T.find = ""; drawDetail(); window.scrollTo(0, 0); }
+  function drawDetail() {
+    const t = curTut(); if (!t) return drawTutList();
+    const link = location.origin + "/t/" + t.id;
+    $("t-root").innerHTML = "<button class=\"t-back\" type=\"button\" data-a=\"back\">Back to tutorials</button>"
+      + "<div class=\"t-name\">" + esc(t.name) + "</div><div class=\"sub\">" + (t.host ? "Host: " + esc(t.host) : "No host name") + "</div>"
+      + "<div class=\"t-link\"><code>" + esc(link) + "</code><button class=\"btn small\" type=\"button\" data-a=\"copy\">Copy link</button></div>"
+      + "<div class=\"t-start\" id=\"t-start\"></div>"
+      + "<div class=\"t-tabs\" id=\"t-tabs\"><button type=\"button\" data-a=\"tab\" data-t=\"students\">Students</button><button type=\"button\" data-a=\"tab\" data-t=\"subjects\">Subjects</button><button type=\"button\" data-a=\"tab\" data-t=\"results\">Results</button><button type=\"button\" data-a=\"tab\" data-t=\"manage\">Manage</button></div>"
+      + "<div id=\"t-body\"></div>";
+    drawStart(); drawTab();
+    clearInterval(tTick); tTick = setInterval(tickStart, 1000);
+  }
+  function drawStart() {
+    const t = curTut(); if (!t) return; const el = $("t-start"); if (!el) return;
+    const win = (t.windowH || 3) * 3600000, endAt = (t.startedAt || 0) + win, live = t.started && tNow() < endAt, closed = t.started && !live;
+    const un = unlocksOf(t.id), ready = T.users ? un.filter(u => u.email in T.users).length : un.length;
+    el.className = "t-start" + (live ? " live" : "");
+    if (!t.started) {
+      el.innerHTML = "<div class=\"st\"><span class=\"dot\"></span><span>Waiting. Students can see their subjects but cannot start.</span></div><div class=\"big\">" + ready + " ready</div>"
+        + "<div class=\"hint\">" + (T.users ? "Unlocked students who have a Hub account." : "Unlocked students.") + " They open when you press Start.</div>"
+        + "<div class=\"lab\">Students can enter for</div><select id=\"t-win\" style=\"margin-bottom:12px\">" + [1, 2, 3, 4, 5, 6].map(h => "<option value=\"" + h + "\"" + (h === (t.windowH || 3) ? " selected" : "") + ">" + h + (h === 1 ? " hour" : " hours") + "</option>").join("") + "</select>"
+        + "<button class=\"btn full\" type=\"button\" data-a=\"start\">Start mock for everyone</button>";
+    } else {
+      el.innerHTML = "<div class=\"st\"><span class=\"dot\"></span><span>" + (live ? "Live. Students can start now." : "Entry is closed. Students already inside could finish.") + "</span></div><div class=\"big\" id=\"t-big\">" + (live ? clockText(endAt - tNow()) : "Closed") + "</div>"
+        + "<div class=\"hint\">" + (live ? "Time left for students to enter." : "Press Stop to put everything back to waiting.") + "</div>"
+        + "<button class=\"btn warn full\" type=\"button\" data-a=\"stop\">Stop mock</button>";
+    }
+  }
+  function tickStart() {
+    const t = curTut(); if (!t || !t.started) return;
+    const endAt = (t.startedAt || 0) + (t.windowH || 3) * 3600000, big = $("t-big"); if (!big) return;
+    if (tNow() >= endAt) { drawStart(); return; }
+    big.textContent = clockText(endAt - tNow());
+  }
+  function drawTab() {
+    document.querySelectorAll("#t-tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.t === T.tab)));
+    if (T.tab === "students") drawStudents(); else if (T.tab === "subjects") drawSubjects(); else if (T.tab === "results") drawTutResults(); else drawManage();
+  }
+
+  async function saveTut(t, patch) {
+    const nt = Object.assign({}, t, patch);
+    await setDoc(doc(db, "tuts", t.id), pubTut(nt));
+    Object.assign(t, patch);
+  }
+  async function startMock(btn) {
+    const t = curTut(); if (!t) return;
+    if (!(t.subjects || []).some(s => s.hasQ && s.hasKey)) return tmsg("Add at least one subject with its questions and answers first.", false);
+    btn.disabled = true;
+    try { const w = Number(($("t-win") || {}).value) || 3; const now = await serverNow(); T.offset = now - Date.now(); await saveTut(t, { started: true, startedAt: now, windowH: w }); tmsg("Mock started. Unlocked students can enter for " + w + (w === 1 ? " hour." : " hours."), true); }
+    catch (e) { tmsg(terr(e, "Could not start"), false); }
+    drawStart(); drawTab();
+  }
+  async function stopMock(btn) {
+    const t = curTut(); if (!t) return;
+    if (!tapTwice(btn, "Tap again to stop")) return;
+    btn.disabled = true;
+    try {
+      await saveTut(t, { started: false });
+      if (t.deleteQuestions) {
+        for (const s of (t.subjects || [])) { if (s.hasQ) await deleteDoc(doc(db, "tutPages", t.id + "__" + s.code)); s.hasQ = false; }
+        await saveTut(t, { subjects: t.subjects });
+        tmsg("Mock stopped. The questions were deleted, as you chose.", true);
+      } else tmsg("Mock stopped.", true);
+    } catch (e) { tmsg(terr(e, "Could not stop"), false); }
+    drawStart(); drawTab();
+  }
+
+  // ---------- students ----------
+  function drawStudents() {
+    const t = curTut(), un = unlocksOf(t.id), reg = T.users ? un.filter(u => u.email in T.users).length : null;
+    $("t-body").innerHTML = "<h2>Unlock students</h2><div class=\"card\"><div class=\"lab\">Paste the emails the tutor sent, one per line. They must be the emails used to register on the Hub.</div>"
+      + "<textarea id=\"t-paste\" placeholder=\"ada.o@example.com&#10;tunde.b@example.com\" spellcheck=\"false\" autocapitalize=\"off\"></textarea><button class=\"btn full\" type=\"button\" data-a=\"unlock\" style=\"margin-top:10px\">Unlock these emails</button></div>"
+      + "<h2>Unlocked students</h2><div class=\"t-counts\"><div><b>" + un.length + "</b><span>unlocked</span></div>"
+      + (reg == null ? "<div class=\"wt\" style=\"grid-column:span 2\"><span>Registered counts are not available. Admin cannot read the Hub user list.</span></div>" : "<div class=\"ok\"><b>" + reg + "</b><span>registered</span></div><div class=\"wt\"><b>" + (un.length - reg) + "</b><span>not registered yet</span></div>")
+      + "</div><input type=\"search\" id=\"t-find\" placeholder=\"Search email or name\" value=\"" + esc(T.find) + "\"><div class=\"card\" id=\"t-list\" style=\"margin-top:10px\"></div>";
+    drawStudentList();
+  }
+  function drawStudentList() {
+    const t = curTut(), box = $("t-list"); if (!box) return;
+    const q = T.find.trim().toLowerCase(), subs = (t.subjects || []).filter(s => s.hasQ || s.hasKey);
+    let rows = unlocksOf(t.id).slice().sort((a, b) => a.email < b.email ? -1 : 1);
+    if (q) rows = rows.filter(u => u.email.includes(q) || String((T.users && T.users[u.email]) || "").toLowerCase().includes(q));
+    if (!rows.length) { box.innerHTML = "<div class=\"sub\">" + (q ? "No match." : "Nobody unlocked yet.") + "</div>"; return; }
+    const att = new Set(T.attempts), res = new Set(T.results), pre = t.id + "__";
+    box.innerHTML = rows.slice(0, T.shown).map(u => {
+      const known = T.users ? (u.email in T.users) : null, nm = T.users ? T.users[u.email] : "";
+      const chips = subs.map(s => { const k = pre + u.email + "__" + s.code; return res.has(k) ? "<span class=\"good\">" + esc(s.code) + " done</span>" : att.has(k) ? "<span class=\"mid\">" + esc(s.code) + " started</span>" : "<span class=\"todo\">" + esc(s.code) + " not started</span>"; }).join("");
+      const any = subs.some(s => att.has(pre + u.email + "__" + s.code) || res.has(pre + u.email + "__" + s.code));
+      return "<div class=\"t-who\"><div class=\"tw1\"><div><div class=\"nm\">" + (nm ? esc(nm) : esc(u.email)) + "</div>" + (nm ? "<div class=\"em\">" + esc(u.email) + "</div>" : "") + "</div>"
+        + "<span class=\"tag " + (known === null ? "dim" : known ? "ok" : "bad") + "\">" + (known === null ? "Unlocked" : known ? "Registered" : "No Hub account") + "</span></div>"
+        + (chips ? "<div class=\"t-chips\">" + chips + "</div>" : "") + "<div class=\"tw2\">" + (any ? "<button class=\"btn ghost small\" type=\"button\" data-a=\"reset\" data-e=\"" + esc(u.email) + "\">Reset</button>" : "") + "<button class=\"btn ghost small\" type=\"button\" data-a=\"remove\" data-e=\"" + esc(u.email) + "\">Remove</button></div></div>";
+    }).join("") + (rows.length > T.shown ? "<button class=\"btn ghost full\" type=\"button\" data-a=\"more\" style=\"margin-top:10px\">Show more (" + (rows.length - T.shown) + " left)</button>" : "");
+  }
+  async function unlockEmails(btn) {
+    const t = curTut(), raw = $("t-paste").value;
+    const parts = raw.split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+    const good = [], bad = [], seen = new Set();
+    parts.forEach(p => { if (!validEmail(p) || p.indexOf("__") >= 0 || p.length > 120) { bad.push(p); return; } if (seen.has(p)) return; seen.add(p); good.push(p); });
+    if (!good.length) return tmsg(bad.length ? "No valid email found. Not readable: " + bad.slice(0, 3).join(", ") + (bad.length > 3 ? "..." : "") : "Paste the emails first.", false);
+    const have = new Set(unlocksOf(t.id).map(u => u.email)), fresh = good.filter(e => !have.has(e));
+    btn.disabled = true;
+    try {
+      for (let i = 0; i < fresh.length; i += 200) {
+        const rows = fresh.slice(i, i + 200).map(e => ({ collection: "tutUnlocks", id: t.id + "__" + e, data: { tut: t.id, email: e, addedAt: Date.now() } }));
+        const { error } = await supabase.from("docs").upsert(rows, { onConflict: "collection,id" });
+        if (error) throw error;
+      }
+      fresh.forEach(e => T.unlocks.push({ tut: t.id, email: e, addedAt: Date.now() }));
+      $("t-paste").value = "";
+      tmsg(fresh.length + " unlocked" + (good.length - fresh.length ? ", " + (good.length - fresh.length) + " were already in" : "") + (bad.length ? ", " + bad.length + " not readable (" + bad.slice(0, 2).join(", ") + (bad.length > 2 ? "..." : "") + ")" : "") + ".", true);
+    } catch (e) { tmsg(terr(e, "Could not unlock"), false); }
+    btn.disabled = false; drawStudents(); drawStart();
+  }
+  async function removeStudent(btn, email) {
+    if (!tapTwice(btn, "Tap again")) return;
+    const t = curTut(); btn.disabled = true;
+    try {
+      await deleteDoc(doc(db, "tutUnlocks", t.id + "__" + email));
+      for (const s of (t.subjects || [])) { const id = t.id + "__" + email + "__" + s.code; await deleteDoc(doc(db, "tutAttempts", id)); await deleteDoc(doc(db, "tutResults", id)); }
+      T.unlocks = T.unlocks.filter(u => !(u.tut === t.id && u.email === email));
+      const pre = t.id + "__" + email + "__"; T.attempts = T.attempts.filter(x => x.indexOf(pre) !== 0); T.results = T.results.filter(x => x.indexOf(pre) !== 0);
+      tmsg("Removed " + email, true);
+    } catch (e) { tmsg(terr(e, "Could not remove"), false); }
+    drawStudents(); drawStart();
+  }
+  function tOpenReset(email) {
+    const t = curTut(), pre = t.id + "__" + email + "__", att = new Set(T.attempts), res = new Set(T.results);
+    const open = t.started && tNow() < (t.startedAt || 0) + (t.windowH || 3) * 3600000;
+    const rows = (t.subjects || []).filter(s => att.has(pre + s.code) || res.has(pre + s.code));
+    sheet("<div class=\"rs-head\"><div><div class=\"rs-t\">" + esc((T.users && T.users[email]) || email) + "</div><div class=\"sub\">" + esc(email) + "</div></div><button class=\"btn ghost small\" type=\"button\" data-a=\"close\">Close</button></div>"
+      + (open ? "" : "<div class=\"sub\" style=\"margin-bottom:6px\">A reset works only while the entry window is open, so the student can get back in. Press Start first.</div>")
+      + (rows.length ? rows.map(s => "<div class=\"rs-row\"><div><b>" + esc(s.code) + "</b><div class=\"sub\">" + (res.has(pre + s.code) ? "Answers were sent" : "Started, nothing sent") + "</div></div><button class=\"btn warn small\" type=\"button\" data-a=\"doreset\" data-e=\"" + esc(email) + "\" data-c=\"" + esc(s.code) + "\"" + (open ? "" : " disabled") + ">Reset</button></div>").join("") : "<div class=\"sub\">Nothing to reset.</div>")
+      + "<div class=\"msg\" id=\"r-msg\" role=\"status\"></div>");
+  }
+  async function tDoReset(btn, email, code) {
+    const t = curTut(), id = t.id + "__" + email + "__" + code; btn.disabled = true;
+    try {
+      await deleteDoc(doc(db, "tutResults", id)); await deleteDoc(doc(db, "tutAttempts", id));
+      T.attempts = T.attempts.filter(x => x !== id); T.results = T.results.filter(x => x !== id);
+      btn.textContent = "Reset done"; $("r-msg").textContent = code + " cleared. They can take it again."; $("r-msg").className = "msg ok";
+    } catch (e) { btn.disabled = false; $("r-msg").textContent = terr(e, "Could not reset"); $("r-msg").className = "msg bad"; }
+    drawStudentList();
+  }
+
+  // ---------- subjects ----------
+  function drawSubjects() {
+    const t = curTut(), subs = t.subjects || [];
+    $("t-body").innerHTML = "<h2>Subjects in this mock</h2>"
+      + (subs.length ? subs.map(s => {
+        const key = T.keys[t.id + "__" + s.code] || [];
+        const tag = s.hasQ && key.length ? "<span class=\"tag ok\">Ready</span>" : !s.hasQ && !key.length ? "<span class=\"tag dim\">Empty</span>" : "<span class=\"tag bad\">" + (!s.hasQ ? "Questions missing" : "Answers missing") + "</span>";
+        return "<details class=\"t-sub\" data-code=\"" + esc(s.code) + "\"><summary><span class=\"code\">" + esc(s.code) + "</span> " + tag + (s.mins ? " <span class=\"tag dim\">" + esc(s.mins) + " min</span>" : "") + "</summary><div class=\"sb\">"
+          + "<div class=\"two\"><div><div class=\"lab\">Subject title</div><input type=\"text\" data-f=\"title\" maxlength=\"40\" value=\"" + esc(s.title || "") + "\" placeholder=\"Physics\" style=\"text-transform:none\"></div><div><div class=\"lab\">Credit units</div><input type=\"number\" data-f=\"units\" min=\"1\" max=\"12\" inputmode=\"numeric\" value=\"" + esc(s.units || 1) + "\"></div></div>"
+          + "<div class=\"two\" style=\"margin-top:10px\"><div><div class=\"lab\">Timer in minutes</div><input type=\"number\" data-f=\"mins\" min=\"0\" max=\"300\" inputmode=\"numeric\" value=\"" + esc(s.mins || 0) + "\" placeholder=\"0\"></div><div class=\"sub\" style=\"align-self:end\">0 means no timer. Students see a countdown and the paper is stopped at zero.</div></div>"
+          + "<div class=\"lab\" style=\"margin-top:10px\">Questions HTML " + (s.hasQ ? "(saved, choose a file to replace it)" : "") + "</div><label class=\"btn ghost small filebtn\">Choose HTML<input type=\"file\" data-f=\"file\" accept=\".html,.htm,text/html\" hidden></label> <span class=\"sub\" data-f=\"fname\"></span>"
+          + "<div class=\"lab\" style=\"margin-top:10px\">Answers" + (key.length ? " (" + key.length + " saved)" : "") + "</div><textarea data-f=\"key\" placeholder=\"C,A,B,D,...\" spellcheck=\"false\">" + esc(key.join(",")) + "</textarea>"
+          + "<div class=\"t-btns\"><button class=\"btn small\" type=\"button\" data-a=\"ssave\" data-c=\"" + esc(s.code) + "\">Save</button><button class=\"btn ghost small\" type=\"button\" data-a=\"spreview\" data-c=\"" + esc(s.code) + "\"" + (s.hasQ ? "" : " disabled") + ">Preview</button>"
+          + "<button class=\"btn ghost small\" type=\"button\" data-a=\"sdelq\" data-c=\"" + esc(s.code) + "\"" + (s.hasQ ? "" : " disabled") + ">Delete questions</button><button class=\"btn ghost small\" type=\"button\" data-a=\"sdel\" data-c=\"" + esc(s.code) + "\">Delete subject</button></div>"
+          + "<div class=\"msg\" data-f=\"msg\" role=\"status\"></div></div></details>";
+      }).join("") : "<div class=\"card\"><div class=\"sub\">No subject yet. Add the first one below.</div></div>")
+      + "<div class=\"addrow\"><input type=\"text\" id=\"t-newcode\" maxlength=\"10\" placeholder=\"Subject code, like PHY101\" autocapitalize=\"characters\" autocomplete=\"off\" spellcheck=\"false\"><button class=\"btn ghost small\" type=\"button\" data-a=\"sadd\">Add</button></div>"
+      + "<div class=\"t-sw\"><div class=\"tx\"><b>Delete questions after the mock</b><span>When you press Stop, the questions are deleted. The answer key stays until you delete the tutorial.</span></div><button class=\"tg\" type=\"button\" data-a=\"delq\" aria-pressed=\"" + (t.deleteQuestions !== false) + "\" aria-label=\"Delete questions after the mock\"></button></div>"
+      + "<details class=\"how\"><summary>What the HTML file must do</summary><pre>Same file as your own mocks. When the student finishes, the page sends the letters they picked, in the ORIGINAL question order, with \"-\" for a skipped question:\nwindow.parent.postMessage({ type: \"indigene-mock-done\", answers: [\"B\",\"A\",\"-\",\"D\"] }, \"*\");\nType the answer key as C,A,B,D (or CABD) in the original order. No correct answers go inside the HTML. Keep each file under 900 KB.\n\nTimer: if you set minutes for a subject, the page shows a countdown. At zero it sends the page this message, and the page must finish at once, sending what the student has done so far (\"-\" for the rest):\nwindow.addEventListener(\"message\", function (e) { if (e.data && e.data.type === \"indigene-time-up\") finishNow(); });\nfinishNow is your page's own finish function.</pre></details>";
+    document.querySelectorAll("#t-body .t-sub input[data-f=file]").forEach(inp => {
+      inp.onchange = () => {
+        const code = inp.closest(".t-sub").dataset.code, f = inp.files && inp.files[0]; if (!f) return;
+        const fr = new FileReader(); fr.onload = () => { T.pend[code] = String(fr.result || ""); inp.closest(".t-sub").querySelector("[data-f=fname]").textContent = f.name; }; fr.readAsText(f);
+      };
+    });
+  }
+  const subMsg = (box, text, ok) => { const m = box.querySelector("[data-f=msg]"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "bad"); };
+  async function addSubject() {
+    const t = curTut(), code = $("t-newcode").value.trim().toUpperCase();
+    if (!/^[A-Z0-9]{2,10}$/.test(code)) { $("t-newcode").value = ""; $("t-newcode").placeholder = "Letters and numbers only, like PHY101"; return; }
+    if ((t.subjects || []).some(s => s.code === code)) return tmsg(code + " is already in this tutorial.", false);
+    try { await saveTut(t, { subjects: (t.subjects || []).concat([{ code, title: "", units: 1, hasQ: false, hasKey: false }]) }); tmsg(code + " added. Open it to add the questions and answers.", true); }
+    catch (e) { tmsg(terr(e, "Could not add the subject"), false); }
+    drawSubjects();
+  }
+  async function saveSubject(btn, code) {
+    const t = curTut(), box = btn.closest(".t-sub"), s = (t.subjects || []).find(x => x.code === code); if (!s) return;
+    const title = box.querySelector("[data-f=title]").value.trim(), units = Number(box.querySelector("[data-f=units]").value), mins = Number(box.querySelector("[data-f=mins]").value || 0), typed = box.querySelector("[data-f=key]").value.trim(), html = T.pend[code];
+    const errs = []; let pk = null;
+    if (!(units >= 1 && units <= 12)) errs.push("Credit units must be a number from 1 to 12.");
+    if (!(Number.isInteger(mins) && mins >= 0 && mins <= 300)) errs.push("The timer must be a whole number of minutes from 0 to 300.");
+    else if (mins > 0 && html && !/indigene-time-up/.test(html)) errs.push("A timer needs the paper to stop itself at zero. This file does not listen for indigene-time-up. Set the timer to 0, or see 'What the HTML file must do'.");
+    if (typed) { pk = parseKey(typed); if (pk.err) errs.push(pk.err); }
+    if (html) errs.push(...checkHtml(html));
+    if (errs.length) return subMsg(box, errs.join(" "), false);
+    btn.disabled = true;
+    try {
+      if (html) { await setDoc(doc(db, "tutPages", t.id + "__" + code), { tut: t.id, code, html }); s.hasQ = true; delete T.pend[code]; }
+      if (pk) { await setDoc(doc(db, "tutAnswers", t.id + "__" + code), { tut: t.id, code, key: pk.key }); T.keys[t.id + "__" + code] = pk.key; s.hasKey = true; }
+      s.title = title; s.units = units; s.mins = mins;
+      await saveTut(t, { subjects: t.subjects });
+      tmsg(code + " saved.", true);
+    } catch (e) { btn.disabled = false; return subMsg(box, terr(e, "Could not save"), false); }
+    const open = code; drawSubjects(); const d = document.querySelector("#t-body .t-sub[data-code=\"" + open + "\"]"); if (d) d.open = true;
+  }
+  async function previewSubject(code) {
+    const t = curTut();
+    try {
+      const snap = await getDoc(doc(db, "tutPages", t.id + "__" + code)); const html = snap.exists() ? (snap.data().html || "") : "";
+      if (!html) return tmsg("No questions saved for " + code + ".", false);
+      sheet("<div class=\"rs-head\"><div><div class=\"rs-t\">" + esc(code) + " preview</div><div class=\"sub\">Answers sent back by the page show below when you finish.</div></div><button class=\"btn ghost small\" type=\"button\" data-a=\"close\">Close</button></div><iframe id=\"t-pv\" title=\"Preview\" sandbox=\"allow-scripts\"></iframe><div class=\"sub\" id=\"t-pvmsg\" style=\"margin-top:8px\"></div>");
+      $("t-pv").srcdoc = html;
+    } catch (e) { tmsg(terr(e, "Could not open the preview"), false); }
+  }
+  window.addEventListener("message", e => { const m = $("t-pvmsg"), f = $("t-pv"); if (!m || !f || e.source !== f.contentWindow) return; const d = e.data; if (d && d.type === "indigene-mock-done") m.textContent = "The page sent back: " + JSON.stringify(d.answers || []).slice(0, 300); });
+  async function tDeleteQuestions(btn, code) {
+    if (!tapTwice(btn, "Tap again to delete")) return;
+    const t = curTut(), s = (t.subjects || []).find(x => x.code === code); btn.disabled = true;
+    try { await deleteDoc(doc(db, "tutPages", t.id + "__" + code)); s.hasQ = false; await saveTut(t, { subjects: t.subjects }); tmsg("Questions for " + code + " deleted. The answers are kept.", true); }
+    catch (e) { tmsg(terr(e, "Could not delete"), false); }
+    drawSubjects();
+  }
+  async function deleteSubject(btn, code) {
+    if (!tapTwice(btn, "Tap again to delete")) return;
+    const t = curTut(); btn.disabled = true;
+    try {
+      await deleteDoc(doc(db, "tutPages", t.id + "__" + code)); await deleteDoc(doc(db, "tutAnswers", t.id + "__" + code)); delete T.keys[t.id + "__" + code];
+      await saveTut(t, { subjects: (t.subjects || []).filter(x => x.code !== code) });
+      tmsg(code + " deleted.", true);
+    } catch (e) { tmsg(terr(e, "Could not delete"), false); }
+    drawSubjects();
+  }
+  async function toggleDelQ(btn) {
+    const t = curTut(), next = t.deleteQuestions === false; btn.disabled = true;
+    try { await saveTut(t, { deleteQuestions: next }); } catch (e) { tmsg(terr(e, "Could not change it"), false); }
+    drawSubjects();
+  }
+
+  // ---------- manage ----------
+  function drawManage() {
+    const t = curTut(), un = unlocksOf(t.id).length, subs = (t.subjects || []).length;
+    const att = T.attempts.filter(x => x.split("__")[0] === t.id).length + T.results.filter(x => x.split("__")[0] === t.id).length;
+    $("t-body").innerHTML = "<h2>Clean up</h2><div class=\"t-opt\"><h3>Start fresh</h3><p>Clears every attempt and result and puts the mock back to waiting. Keeps the link, the unlocked emails and the subjects, so you can run the same mock again.</p><button class=\"btn ghost full\" type=\"button\" data-a=\"fresh\">Clear attempts and results</button></div>"
+      + "<div class=\"t-opt danger\"><h3>Delete this tutorial</h3><p>Removes everything for this tutorial. This cannot be undone.</p><div class=\"t-gone\"><div class=\"del\"><div class=\"lab\">Deleted</div><ul><li>The link</li><li>" + un + " unlocked emails</li><li>" + subs + " subjects, questions and answers</li><li>" + att + " attempts and results</li></ul></div><div class=\"keep\"><div class=\"lab\">Not touched</div><ul><li>Students' Hub accounts</li><li>Your own INDIGENE mock</li><li>Your other tutorials</li></ul></div></div><button class=\"btn warn full\" type=\"button\" data-a=\"delopen\" style=\"margin-top:14px\">Delete tutorial</button></div>";
+  }
+  async function startFresh(btn) {
+    if (!tapTwice(btn, "Tap again to clear everything")) return;
+    const t = curTut(); btn.disabled = true;
+    try {
+      const r = await supabase.rpc("tut_wipe", { p_tut: t.id, p_everything: false }); if (r.error) throw r.error;
+      T.attempts = T.attempts.filter(x => x.split("__")[0] !== t.id); T.results = T.results.filter(x => x.split("__")[0] !== t.id);
+      await saveTut(t, { started: false, startedAt: 0 });
+      tmsg("Attempts and results cleared. The mock is back to waiting.", true);
+    } catch (e) { tmsg(terr(e, "Could not clear"), false); }
+    drawStart(); drawManage();
+  }
+  function openDelete() {
+    const t = curTut();
+    sheet("<div class=\"rs-head\"><div><div class=\"rs-t\">Delete " + esc(t.name) + "?</div><div class=\"sub\">Everything for this tutorial is removed for good.</div></div><button class=\"btn ghost small\" type=\"button\" data-a=\"close\">Close</button></div>"
+      + "<div class=\"t-opt\" style=\"margin-bottom:12px\"><h3>Keep the results first</h3><p>Once deleted, the results cannot be brought back. Download the PDF now.</p><button class=\"btn small\" type=\"button\" data-a=\"rpdf\">Download results PDF</button>"
+      + "<label class=\"sub\" style=\"display:flex;gap:8px;align-items:center;margin-top:10px\"><input type=\"checkbox\" id=\"d-pdfok\" style=\"width:auto;min-height:0;margin:0\"> I have the PDF or do not need the results</label></div>"
+      + "<div class=\"lab\">Type the tutorial name to confirm</div><input type=\"text\" id=\"d-name\" placeholder=\"" + esc(t.name) + "\" autocomplete=\"off\" style=\"text-transform:none;margin-bottom:12px\">"
+      + "<button class=\"btn warn full\" type=\"button\" id=\"d-go\" data-a=\"dodelete\" disabled>Delete everything</button><div class=\"msg\" id=\"d-msg\" role=\"status\"></div>");
+    const chk = () => { $("d-go").disabled = $("d-name").value.trim().toLowerCase() !== t.name.trim().toLowerCase() || !$("d-pdfok").checked; };
+    $("d-name").addEventListener("input", chk); $("d-pdfok").addEventListener("change", chk);
+  }
+  async function doDelete(btn) {
+    const t = curTut(); btn.disabled = true;
+    try {
+      const r = await supabase.rpc("tut_wipe", { p_tut: t.id, p_everything: true }); if (r.error) throw r.error;
+      T.list = T.list.filter(x => x.id !== t.id); T.unlocks = T.unlocks.filter(u => u.tut !== t.id);
+      T.attempts = T.attempts.filter(x => x.split("__")[0] !== t.id); T.results = T.results.filter(x => x.split("__")[0] !== t.id);
+      Object.keys(T.keys).forEach(k => { if (k.split("__")[0] === t.id) delete T.keys[k]; });
+      closeSheet(); drawTutList(); tmsg("Tutorial deleted. The link, emails, questions and results are gone.", true);
+    } catch (e) { btn.disabled = false; $("d-msg").textContent = terr(e, "Could not delete"); $("d-msg").className = "msg bad"; }
+  }
+
+  // ---------- results: marking, ranking, CGPA, PDF ----------
+  const R = { rows: null, loading: false, weight: "equal", missing: "zero", shown: 50, pdfDone: false };
+  const tGrade = p => { const r = Math.round(p * 10) / 10; return r >= 70 ? { g: "A", gp: 5 } : r >= 60 ? { g: "B", gp: 4 } : r >= 50 ? { g: "C", gp: 3 } : r >= 45 ? { g: "D", gp: 2 } : r >= 40 ? { g: "E", gp: 1 } : { g: "F", gp: 0 }; };
+  async function loadTutResData(force) {
+    if (R.loading || (R.rows && !force)) return;
+    R.loading = true;
+    try {
+      const s = await getDocs(collection(db, "tutResults"));
+      R.rows = s.docs.map(x => x.data()).filter(x => x && x.tut && Array.isArray(x.answers));
+    } catch (e) { R.rows = null; R.loading = false; tmsg(terr(e, "Could not load the answers"), false); return; }
+    R.loading = false;
+  }
+  function tNameOf(t, email) {
+    const u = unlocksOf(t.id).find(x => x.email === email);
+    const n = (T.users && T.users[email]) || (u && u.name) || "";
+    return n || email.split("@")[0];
+  }
+  // returns { subs, list, classCgpa } for the open tutorial
+  function tRanking(t) {
+    const rows = (R.rows || []).filter(r => r.tut === t.id);
+    const keyOf = c => T.keys[t.id + "__" + c] || [];
+    const subs = (t.subjects || []).filter(s => keyOf(s.code).length && rows.some(r => r.code === s.code));
+    const by = {};
+    rows.forEach(r => { const s = subs.find(x => x.code === r.code); if (!s) return; const k = keyOf(r.code); let ok = 0; k.forEach((a, i) => { if (String(r.answers[i] == null ? "-" : r.answers[i]).trim().toUpperCase() === String(a).trim().toUpperCase()) ok++; }); (by[r.email] = by[r.email] || {})[r.code] = { ok, total: k.length, pct: ok / k.length * 100 }; });
+    const list = Object.keys(by).map(email => {
+      let sw = 0, sg = 0, sp = 0; const per = {};
+      subs.forEach(s => {
+        const w = R.weight === "units" ? (Number(s.units) || 1) : 1, m = by[email][s.code];
+        if (!m && R.missing === "skip") return;
+        const pct = m ? Math.round(m.pct * 10) / 10 : 0, g = tGrade(pct);
+        per[s.code] = { pct, g: g.g, gp: g.gp, ok: m ? m.ok : 0, total: m ? m.total : 0, taken: !!m };
+        sw += w; sg += g.gp * w; sp += pct * w;
+      });
+      return { email, name: tNameOf(t, email), per, cgpa: sw ? Math.round(sg / sw * 100) / 100 : 0, avg: sw ? Math.round(sp / sw * 10) / 10 : 0 };
+    });
+    list.sort((a, b) => b.cgpa - a.cgpa || b.avg - a.avg || a.name.localeCompare(b.name));
+    list.forEach((x, i) => { const p = list[i - 1]; x.rank = p && p.cgpa === x.cgpa && p.avg === x.avg ? p.rank : i + 1; });
+    const classCgpa = list.length ? Math.round(list.reduce((s, x) => s + x.cgpa, 0) / list.length * 100) / 100 : 0;
+    return { subs, list, classCgpa };
+  }
+  async function drawTutResults() {
+    const t = curTut(); if (!t) return;
+    $("t-body").innerHTML = "<div class=\"sub\">Loading results...</div>";
+    await loadTutResData(true);
+    if (T.tab !== "results" || !curTut()) return;
+    if (!R.rows) { $("t-body").innerHTML = "<button class=\"btn ghost small\" type=\"button\" data-a=\"rrefresh\">Try again</button>"; return; }
+    const c = tRanking(t), noKey = (t.subjects || []).filter(s => !(T.keys[t.id + "__" + s.code] || []).length && R.rows.some(r => r.tut === t.id && r.code === s.code));
+    let h = "<h2>Results</h2>";
+    if (noKey.length) h += "<div class=\"note\" style=\"margin-bottom:10px\">No answers saved for " + noKey.map(s => esc(s.code)).join(", ") + ", so it is left out. Add the answers in Subjects.</div>";
+    if (!c.list.length) { $("t-body").innerHTML = h + "<div class=\"card\"><div class=\"sub\">No finished students yet. Results appear here as students submit.</div></div><button class=\"btn ghost small\" type=\"button\" data-a=\"rrefresh\" style=\"margin-top:10px\">Refresh</button>"; return; }
+    const top = c.list[0];
+    h += "<div class=\"t-counts\"><div><b>" + c.list.length + "</b><span>students ranked</span></div><div class=\"ok\"><b>" + c.classCgpa.toFixed(2) + "</b><span>class CGPA</span></div><div class=\"wt\"><b>" + top.cgpa.toFixed(2) + "</b><span>top CGPA</span></div></div>"
+      + "<div class=\"card\"><div class=\"two\"><div><div class=\"lab\">Weight subjects by</div><select data-r=\"weight\"><option value=\"equal\"" + (R.weight === "equal" ? " selected" : "") + ">Equal</option><option value=\"units\"" + (R.weight === "units" ? " selected" : "") + ">Credit units</option></select></div>"
+      + "<div><div class=\"lab\">Not taken</div><select data-r=\"missing\"><option value=\"zero\"" + (R.missing === "zero" ? " selected" : "") + ">Counts 0</option><option value=\"skip\"" + (R.missing === "skip" ? " selected" : "") + ">Left out</option></select></div></div>"
+      + "<div class=\"sub\" style=\"margin-top:8px\">A 70 and above is 5, B 60 to 69 is 4, C 50 to 59 is 3, D 45 to 49 is 2, E 40 to 44 is 1, below 40 is 0. Ties are split by average percentage.</div>"
+      + "<div class=\"t-btns\" style=\"margin-top:10px\"><button class=\"btn small\" type=\"button\" data-a=\"rpdf\">Download PDF</button><button class=\"btn ghost small\" type=\"button\" data-a=\"rcsv\">Download CSV</button><button class=\"btn ghost small\" type=\"button\" data-a=\"rrefresh\">Refresh</button></div></div>";
+    h += "<div class=\"card\" style=\"margin-top:10px\">" + c.list.slice(0, R.shown).map(x =>
+      "<details class=\"t-rk\"><summary><span class=\"rk\">" + x.rank + "</span><span class=\"nm\">" + esc(x.name) + "</span><span class=\"cg\">" + x.cgpa.toFixed(2) + "</span></summary><div class=\"rb\"><div class=\"sub\">Average " + x.avg.toFixed(1) + "%</div>"
+      + c.subs.map(s => { const p = x.per[s.code]; return "<div class=\"rl\"><span>" + esc(s.code) + "</span><span>" + (p ? (p.taken ? p.pct.toFixed(1) + "% (" + p.ok + "/" + p.total + ")" : "Not taken") + "</span><b>" + p.g + "</b>" : "Left out</span><b>-</b>") + "</div>"; }).join("") + "</div></details>").join("")
+      + (c.list.length > R.shown ? "<button class=\"btn ghost small\" type=\"button\" data-a=\"rmore\" style=\"margin-top:10px\">Show more</button>" : "") + "</div>";
+    $("t-body").innerHTML = h;
+  }
+  const tPdfText = s => String(s == null ? "" : s).replace(/[^\x20-\x7E\u00A0-\u00FF]/g, "?");
+  async function tResultsPdf(btn) {
+    const t = curTut(); if (!t) return;
+    if (!R.rows) await loadTutResData(true);
+    const c = tRanking(t); if (!c.list.length) return tmsg("There are no results to put in a PDF yet.", false);
+    let J; try { J = await loadPdfLib(); } catch (e) { return tmsg("Could not load the PDF tool. Check your internet and try again.", false); }
+    if (btn) btn.disabled = true;
+    const land = c.subs.length > 4, d = new J({ orientation: land ? "landscape" : "portrait", unit: "mm", format: "a4" });
+    const W = land ? 297 : 210, H = land ? 210 : 297, M = 12;
+    const nameW = Math.max(40, W - 2 * M - 14 - c.subs.length * 20 - 36), cols = [];
+    let x = M; cols.push({ k: "rank", x, w: 14 }); x += 14; cols.push({ k: "name", x, w: nameW }); x += nameW;
+    c.subs.forEach(s => { cols.push({ k: s.code, x, w: 20, c: 1 }); x += 20; }); cols.push({ k: "avg", x, w: 18, c: 1 }); x += 18; cols.push({ k: "cgpa", x, w: 18, c: 1 });
+    const dateTxt = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const rowH = 7; let y = 0, page = 0;
+    const head = first => {
+      page++; if (page > 1) d.addPage(); y = M + 4;
+      d.setFont("helvetica", "bold"); d.setFontSize(first ? 22 : 13); d.setTextColor(20, 12, 8);
+      const nm = d.splitTextToSize(tPdfText(t.name).toUpperCase(), W - 2 * M); d.text(nm.slice(0, 2), M, y + (first ? 6 : 2)); y += (first ? 6 + (nm.length > 1 ? 9 : 0) : 2);
+      d.setDrawColor(255, 122, 26); d.setLineWidth(0.9); d.line(M, y + 3, M + 34, y + 3); y += 9;
+      if (first) {
+        d.setFont("helvetica", "bold"); d.setFontSize(12); d.setTextColor(217, 72, 15); d.text("Mock results", M, y); y += 5.5;
+        d.setFont("helvetica", "normal"); d.setFontSize(9.5); d.setTextColor(90, 80, 72);
+        d.text(tPdfText((t.host ? "Host: " + t.host + "    " : "") + dateTxt + "    " + c.list.length + " students    Class CGPA " + c.classCgpa.toFixed(2)), M, y); y += 8;
+      }
+      d.setFillColor(20, 12, 8); d.rect(M, y - 5, W - 2 * M, rowH, "F"); d.setTextColor(255, 255, 255); d.setFont("helvetica", "bold"); d.setFontSize(8.5);
+      cols.forEach(cl => { const lab = cl.k === "rank" ? "Rank" : cl.k === "name" ? "Name" : cl.k === "avg" ? "Avg %" : cl.k === "cgpa" ? "CGPA" : cl.k; d.text(tPdfText(lab), cl.c ? cl.x + cl.w / 2 : cl.x + 1.5, y - 0.4, cl.c ? { align: "center" } : undefined); });
+      y += rowH - 1;
+    };
+    head(true);
+    c.list.forEach((s, i) => {
+      if (y + rowH > H - 22) head(false);
+      if (i % 2 === 0) { d.setFillColor(250, 244, 238); d.rect(M, y - 4.6, W - 2 * M, rowH, "F"); }
+      d.setFont("helvetica", s.rank <= 3 ? "bold" : "normal"); d.setFontSize(9); d.setTextColor(20, 12, 8);
+      cols.forEach(cl => {
+        let v = "";
+        if (cl.k === "rank") v = String(s.rank); else if (cl.k === "name") v = d.splitTextToSize(tPdfText(s.name), cl.w - 3)[0];
+        else if (cl.k === "avg") v = s.avg.toFixed(1); else if (cl.k === "cgpa") v = s.cgpa.toFixed(2);
+        else { const p = s.per[cl.k]; v = p ? (p.taken ? Math.round(p.pct) + " " + p.g : "-") : "-"; }
+        d.text(v, cl.c ? cl.x + cl.w / 2 : cl.x + 1.5, y, cl.c ? { align: "center" } : undefined);
+      });
+      y += rowH;
+    });
+    const n = d.getNumberOfPages();
+    for (let p = 1; p <= n; p++) {
+      d.setPage(p); d.setFont("helvetica", "normal"); d.setFontSize(7.5); d.setTextColor(120, 108, 98);
+      d.text("Grades: A 70-100 = 5   B 60-69 = 4   C 50-59 = 3   D 45-49 = 2   E 40-44 = 1   F below 40 = 0.   " + (R.weight === "units" ? "Weighted by credit units." : "Every subject counts equally.") + (R.missing === "zero" ? " A subject not taken counts as 0." : " A subject not taken is left out."), M, H - 11);
+      d.text(tPdfText(t.name) + "    Page " + p + " of " + n, M, H - 7);
+    }
+    d.save(tPdfText(slugify(t.name) || "results") + "-results.pdf");
+    R.pdfDone = true; if (btn) btn.disabled = false;
+    const dg = $("d-pdfok"); if (dg) { dg.checked = true; dg.dispatchEvent(new Event("change")); }
+    tmsg("PDF downloaded.", true);
+  }
+  function tResultsCsv() {
+    const t = curTut(); if (!t) return; const c = tRanking(t); if (!c.list.length) return tmsg("There are no results yet.", false);
+    const q = v => "\"" + String(v == null ? "" : v).replace(/"/g, "\"\"") + "\"";
+    const lines = [["Rank", "Name", "Email"].concat(c.subs.map(s => s.code + " %"), ["Average %", "CGPA"]).map(q).join(",")];
+    c.list.forEach(s => lines.push([s.rank, s.name, s.email].concat(c.subs.map(x => s.per[x.code] ? (s.per[x.code].taken ? s.per[x.code].pct : "") : ""), [s.avg, s.cgpa]).map(q).join(",")));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" })); a.download = (slugify(t.name) || "results") + "-results.csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  // ---------- one click handler for the whole tab ----------
+  function tutClick(e) {
+    const el = e.target.closest("[data-a]"); if (!el) return;
+    const a = el.dataset.a;
+    if (a === "new") openNew();
+    else if (a === "close") closeSheet();
+    else if (a === "create") createTut(el);
+    else if (a === "open") openTut(el.dataset.id);
+    else if (a === "back") { drawTutList(); window.scrollTo(0, 0); }
+    else if (a === "copy") { const l = location.origin + "/t/" + T.cur; try { navigator.clipboard.writeText(l); tmsg("Link copied.", true); } catch (x) { tmsg(l, true); } }
+    else if (a === "start") startMock(el);
+    else if (a === "stop") stopMock(el);
+    else if (a === "tab") { T.tab = el.dataset.t; drawTab(); }
+    else if (a === "unlock") unlockEmails(el);
+    else if (a === "remove") removeStudent(el, el.dataset.e);
+    else if (a === "reset") tOpenReset(el.dataset.e);
+    else if (a === "doreset") tDoReset(el, el.dataset.e, el.dataset.c);
+    else if (a === "more") { T.shown += 50; drawStudentList(); }
+    else if (a === "sadd") addSubject();
+    else if (a === "ssave") saveSubject(el, el.dataset.c);
+    else if (a === "spreview") previewSubject(el.dataset.c);
+    else if (a === "sdelq") tDeleteQuestions(el, el.dataset.c);
+    else if (a === "sdel") deleteSubject(el, el.dataset.c);
+    else if (a === "delq") toggleDelQ(el);
+    else if (a === "fresh") startFresh(el);
+    else if (a === "delopen") openDelete();
+    else if (a === "dodelete") doDelete(el);
+    else if (a === "rpdf") tResultsPdf(el);
+    else if (a === "rcsv") tResultsCsv();
+    else if (a === "rrefresh") drawTutResults();
+    else if (a === "rmore") { R.shown += 50; drawTutResults(); }
+  }
+  $("t-root").addEventListener("click", tutClick);
+  $("t-root").addEventListener("change", e => { const k = e.target && e.target.dataset && e.target.dataset.r; if (k === "weight" || k === "missing") { R[k] = e.target.value; R.pdfDone = false; drawTutResults(); } });
+  $("t-sheet").addEventListener("click", e => { if (e.target.id === "t-sheet") closeSheet(); else tutClick(e); });
+  $("t-root").addEventListener("input", e => { if (e.target.id === "t-find") { T.find = e.target.value; T.shown = 50; drawStudentList(); } });
+
+  window.__tutShow = name => { if (name === "tutorials") ensureTuts(); };
+  let started = false;
+  watchAuthState(user => {
+    if (!user) { started = false; return gate("Sign in with the admin Google account.", "Sign in with Google", async () => { try { await loginWithGoogle("/admin.html"); } catch (e) {} }); }
+    const ok = (user.email || "").toLowerCase() === ADMIN_EMAIL && user.emailVerified;
+    if (!ok) {
+      return gate("This account is not the admin: " + (user.email || "") + ". Log out and sign in with the admin Google account.", "Log out", () => logout());
+    }
+    $("gate").hidden = true; $("panel").hidden = false;
+    $("who-am-i").textContent = user.email;
+    if (!started) { started = true; loadAll(); loadMon(); tutReady = true; const cur = document.querySelector("#tabs [aria-selected=true]"); if (cur && cur.dataset.tab === "tutorials") ensureTuts(); }
+  });
+</script>
+</body>
+</html>
