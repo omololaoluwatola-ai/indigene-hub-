@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0706">
+<title>Lock check</title>
+<style>
+  @font-face{font-family:'Big Shoulders Display'; font-weight:900; font-display:swap; src:url(./bigshoulders-900.woff2) format('woff2');}
+  @font-face{font-family:'Schibsted Grotesk'; font-weight:500; font-display:swap; src:url(./schibsted-500.woff2) format('woff2');}
+  @font-face{font-family:'Schibsted Grotesk'; font-weight:600; font-display:swap; src:url(./schibsted-600.woff2) format('woff2');}
+  :root{--bg:#0b0706; --char:#120b09; --line:rgba(255,122,26,.18); --ember:#ff7a1a; --hot:#ffb066; --deep:#d9480f; --text:#f6e9db; --dim:#a89888; --ok:#7ddc8a; --bad:#ff7a6a;}
+  *{box-sizing:border-box; margin:0;}
+  html,body{background:var(--bg); color:var(--text);}
+  body{font-family:'Schibsted Grotesk',system-ui,sans-serif; font-weight:500; line-height:1.45; padding:22px 16px 60px; max-width:520px; margin:0 auto; overflow-x:hidden;}
+  h1{font-family:'Big Shoulders Display','Arial Narrow',Impact,sans-serif; font-weight:900; font-size:clamp(2.4rem,12vw,3.4rem); line-height:.92; text-transform:uppercase; background:linear-gradient(180deg,#fff6ea,var(--hot) 55%,var(--deep)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .lead{color:var(--dim); margin-top:8px; font-size:.95rem;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px;}
+  .box{border:1px solid var(--line); background:var(--char); border-radius:8px; padding:14px; min-height:112px;}
+  .box .n{font-family:'Big Shoulders Display','Arial Narrow',Impact,sans-serif; font-weight:900; font-size:2.2rem; line-height:1;}
+  .box .n small{font-size:1rem; font-weight:700; color:var(--dim); margin-left:4px;}
+  .box .s{margin-top:10px; font-weight:600; color:var(--dim);}
+  .box.locked{border-color:rgba(255,122,106,.5);} .box.locked .s{color:var(--bad);}
+  .box.open{border-color:rgba(125,220,138,.4);} .box.open .s{color:var(--ok);}
+  .row{display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid rgba(246,233,219,.1);}
+  .row:first-child{border-top:none;} .row span{color:var(--dim);} .row b{font-weight:600; text-align:right; overflow-wrap:anywhere;}
+  .card{border:1px solid var(--line); background:var(--char); border-radius:8px; padding:4px 14px; margin-top:12px;}
+  .good{color:var(--ok);} .warn{color:var(--bad);}
+  .btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; margin-top:16px; border:none; border-radius:999px; font:600 1rem 'Schibsted Grotesk',system-ui,sans-serif; color:#fff; cursor:pointer; background:linear-gradient(135deg,var(--ember),var(--deep));}
+  details{margin-top:16px;} summary{cursor:pointer; color:var(--dim); min-height:44px; display:flex; align-items:center;}
+  pre{white-space:pre-wrap; word-break:break-all; background:var(--char); border:1px solid var(--line); padding:12px; border-radius:8px; font-size:.8rem; color:var(--dim);}
+  :focus-visible{outline:2px solid var(--ember); outline-offset:2px;}
+</style>
+</head><body>
+<h1>Lock check</h1>
+<p class="lead" id="lead">Checking this phone. Wait about 8 seconds.</p>
+
+<div class="two">
+  <div class="box" id="b100"><div class="n">100<small>level</small></div><div class="s" id="s100">Checking...</div></div>
+  <div class="box" id="b200"><div class="n">200<small>level</small></div><div class="s" id="s200">Checking...</div></div>
+</div>
+
+<div class="card">
+  <div class="row"><span>Logged in as</span><b id="who">...</b></div>
+  <div class="row"><span>Premium</span><b id="prem">...</b></div>
+  <div class="row"><span>Settings reached</span><b id="cfg">...</b></div>
+</div>
+
+<button class="btn" type="button" onclick="location.reload()">Check again</button>
+
+<details><summary>Technical details</summary><pre id="log">loading...</pre></details>
+
+<script type="module">
+const $ = (i) => document.getElementById(i);
+const log = $("log"); const L = [];
+const say = (s) => { L.push(s); log.textContent = L.join("\n"); };
+const ls = (k) => { try { return localStorage.getItem(k); } catch (e) { return "ERR"; } };
+const mark = (n, locked) => { const b = $("b" + n); b.className = "box " + (locked ? "locked" : "open"); $("s" + n).textContent = locked ? "Locked for free students" : "Open for everyone"; };
+try {
+  const A = await import("./auth.js");
+  const P = await import("./premium.js");
+  say("page time: " + new Date().toISOString());
+  say("saved lock levels (before): " + ls("indigene_lock_levels"));
+  say("saved trial until: " + ls("indigene_trial_until"));
+  say("saved premium copy: " + ls("indigene_premium_ent"));
+  const user = await P.waitForUser();
+  $("who").textContent = user ? user.email : "Nobody. Log in first.";
+  if (!user) $("who").className = "warn";
+  say("logged in as: " + (user ? user.email : "NOBODY"));
+  try {
+    const s = await A.getDoc(A.doc(A.db, "config", "settings"));
+    $("cfg").textContent = s.exists() ? (s.metadata.fromCache ? "Yes, from saved copy" : "Yes, live") : "No settings found";
+    $("cfg").className = s.exists() ? "good" : "warn";
+    say("config read: exists=" + s.exists() + " fromCache=" + s.metadata.fromCache + " data=" + JSON.stringify(s.exists() ? s.data() : null));
+  } catch (e) { $("cfg").textContent = "Failed"; $("cfg").className = "warn"; say("config read FAILED: " + (e.code || "") + " " + e.message); }
+  await new Promise((r) => setTimeout(r, 3500));
+  say("saved lock levels (after): " + ls("indigene_lock_levels"));
+  const l100 = await P.isMonetizationActive(100), l200 = await P.isMonetizationActive(200);
+  mark(100, l100); mark(200, l200);
+  say("100 level locked: " + l100); say("200 level locked: " + l200);
+  const st = await P.getPremiumState();
+  say("premium state: " + JSON.stringify(st));
+  const acc = await P.checkPremiumAccess();
+  say("checkPremiumAccess(): " + JSON.stringify(acc));
+  const active = !!(st && st.premium);
+  $("prem").textContent = active ? (st.until ? "Active until " + new Date(st.until).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Active") : "Not premium";
+  $("prem").className = active ? "good" : "";
+  try { say("service worker cache names: " + (await caches.keys()).join(", ")); } catch (e) { say("service worker cache names: not available"); }
+  $("lead").textContent = "This is what this phone sees right now.";
+} catch (e) { say("ERROR: " + (e && e.message)); $("lead").textContent = "Something failed. Open Technical details and send me a screenshot."; $("lead").className = "lead warn"; }
+</script>
+</body></html>
